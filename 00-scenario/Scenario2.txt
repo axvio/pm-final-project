@@ -1,0 +1,4 @@
+RouteLogic · B2B
+You're a Product Manager at RouteLogic, a logistics platform used by regional delivery fleets. It handles everything from global shipping compliance to executive reporting, but field teams barely touch it: they use phone photos and group texts instead.
+The challenge: the platform enterprise teams depend on has never reached the job site. You make RouteLogic indispensable to field teams while keeping the enterprise depth your largest customers pay for.
+Your goal: lead the RouteLogic Foundations initiative and build the case for where RouteLogic should play and how it wins in the field.

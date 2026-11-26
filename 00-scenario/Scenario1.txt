@@ -1,0 +1,4 @@
+StreamLine · B2C
+You're a Product Manager at StreamLine, a global streaming platform with over 15,000 titles. That "more is better" library strategy is losing ground: subscriber churn is rising and smaller, curated services are winning the viewers who care most about discovery.
+The challenge: the library keeps growing while StreamLine's authority as a place for discovery declines. You decide whether a more curated experience can close the engagement gap without giving up mass-market scale.
+Your goal: lead the development of StreamLine Spotlight, a premium space dedicated to curated cinema.

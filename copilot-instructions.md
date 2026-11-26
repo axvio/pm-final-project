@@ -1,0 +1,2 @@
+- keep answers synthetic to start with
+- I will work on scenario 1 - the streaming platform
