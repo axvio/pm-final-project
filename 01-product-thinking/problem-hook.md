@@ -10,31 +10,31 @@
 
 It's close to my day job (fulfilment and replenishment planning at scale), so I can judge a usability crisis in an ops tool from experience.
 
-> _All numbers below are illustrative assumptions, to be validated with research and data in Module 2._
+> _Grounded in Module 2 user research (`UXR-01`–`UXR-12`) and bug reports (`BUG-2031`–`BUG-2090`). The evidence is qualitative. Anything marked **To verify** still needs quantitative data._
 
 ## 2. The strategic crisis
 
-> If we do nothing for 12 months, the company will lose its enterprise base to leaner rivals. Renewals slip (assume ~15–20% of enterprise ARR at risk), "powerful but slow" becomes the market narrative, and RouteLogic shrinks to a back-office system of record while daily execution, which is where the stickiness comes from, moves to faster tools.
+> If we do nothing for 12 months, we lose the enterprise accounts that bought RouteLogic for its reporting. Low adoption of the daily driver experience is already putting a renewal at risk (UXR-10), and an enterprise account is evaluating a leaner competitor that "just does routing well" (UXR-04). Daily execution, which is where the stickiness comes from, has already moved to WhatsApp, phone calls and paper (UXR-02, UXR-03, UXR-12). RouteLogic is shrinking to a back-office system of record, and it is likely being fed incomplete field data (_inference_).
 
 ## 3. The moment of misery
 
-> The user is currently forced to leave RouteLogic when a driver calls in sick or a truck breaks down. They rebuild the day's stops in a spreadsheet and reassign drivers by phone or WhatsApp, because a same-day re-route takes ~12+ screens and ~15 min in the product while customers wait. The plan in RouteLogic is then out of date, so dispatch data and customer ETAs are wrong for the rest of the day.
+> Dispatchers and drivers are currently forced to leave RouteLogic whenever the plan changes or the signal drops. A dispatcher's reassignment takes 8–15 minutes to reach the driver, with no push alert, so the driver has already driven the wrong way (UXR-02, BUG-2044). In the other direction, a driver's completed stops take 20–60 minutes to appear on the dispatcher board (UXR-09, BUG-2072). Some completions never get recorded at all: marking a stop delivered takes three screens (UXR-01, BUG-2055), the app can crash mid-route and lose the remaining stops (UXR-03, BUG-2031), and the route goes blank without signal (UXR-06, BUG-2050). So both sides run the day on WhatsApp, texts, phone calls, screenshots and paper manifests (UXR-01, UXR-02, UXR-03, UXR-06, UXR-12), and the plan in RouteLogic stops matching what is happening on the road.
 
 ## 4. Problem hook
 
-> We must stop enterprise accounts churning to leaner rivals by making same-day disruption re-routing faster in RouteLogic than in a spreadsheet and a phone, so coordinators never have to leave the product when the day goes wrong.
+> We must stop enterprise accounts churning to leaner rivals by making RouteLogic the fastest and most reliable way for dispatchers and drivers to keep each other in sync during the day, so neither side needs WhatsApp, a phone call or a paper manifest to know where things stand.
 
 ## 5. Value proposition
 
-> For **frontline dispatch coordinators at enterprise logistics accounts**, we will **turn a disruption re-route into a one-screen, under-2-minute flow that keeps the plan, drivers and customer ETAs in sync** because **every workaround today teaches our users that rivals are faster, and the next renewal cycle is where that lesson turns into churn**.
+> For **dispatchers and drivers at regional delivery fleets**, we will **make every route change and every stop completion reach the other side in near real time, and keep the driver's route working offline and through a crash** because **when the two sides can't trust what they see, the real system becomes WhatsApp and paper, and the enterprise buyer ends up renewing reporting built on data that never arrived**.
 
 ## 6. Cold-read self-review
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. Enterprise ARR is at stake at renewal, and so is the daily-execution surface that makes us sticky. **To verify:** speed or complexity shows up in churn and downgrade reasons. |
-| Is the moment of misery systemic, or just an edge case? | Systemic. Disruptions happen every day in every fleet, and the re-route is the highest-pressure moment in a coordinator's day. **To verify:** how often re-routes happen outside the product, and how long they take in it. |
-| Does the value proposition actually remove the obstacle? | Partly. It closes the speed gap for the most painful job. **Risk:** the slowness may be broader (navigation and configuration bloat), so Velocity must also audit the full coordinator flow, not just re-routing. |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. One renewal is explicitly at risk because of driver adoption (UXR-10), and one enterprise account is evaluating a leaner competitor (UXR-04). **To verify:** the ARR of the at-risk accounts, and whether sync, reliability or speed appear in churn and downgrade reasons. |
+| Is the moment of misery systemic, or just an edge case? | Systemic in the qualitative evidence. Dispatchers run a WhatsApp group as "the real system" (UXR-02), 5 of 7 drivers keep a paper manifest (UXR-12), and the two Critical bugs both break this loop (BUG-2031, BUG-2044). **Caveats:** only 12 interviews, and how many drivers hit the crash is unknown (it needs Android 12/13 and ~40+ stops). **To verify:** the share of stops completed in-app versus off-platform, and the distribution of route sizes and devices. |
+| Does the value proposition actually remove the obstacle? | Partly. Sync plus offline and crash resilience remove the main reason to keep a backup channel. **Risks:** core-action friction (UXR-01, BUG-2055, BUG-2079) also drives workarounds, so Velocity must include one-tap completion or drivers will keep texting dispatch. Routing quality (UXR-05, BUG-2068) is out of scope, and it is exactly where the competitor wins (UXR-04). |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 

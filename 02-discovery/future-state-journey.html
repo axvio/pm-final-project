@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future-State Journey · RouteLogic Velocity</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dee7;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --accent: #2457c5;
+    --driver: #1f7a5a;
+    --driver-bg: #e3f4ec;
+    --dispatcher: #b5541a;
+    --dispatcher-bg: #fbeadf;
+    --manager: #5a4fb0;
+    --manager-bg: #ebe9fa;
+    --pain: #a3263b;
+    --pain-bg: #fbe8eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .page { max-width: 1400px; margin: 0 auto; padding: 24px 28px 20px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -0.2px; }
+  .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .meta .box { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 180px; }
+  .meta .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .meta .value { font-weight: 600; }
+
+  .chip { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
+  .chip.driver { color: var(--driver); background: var(--driver-bg); }
+  .chip.dispatcher { color: var(--dispatcher); background: var(--dispatcher-bg); }
+  .chip.manager { color: var(--manager); background: var(--manager-bg); }
+
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 34px; }
+  .timeline::before {
+    content: ""; position: absolute; top: 15px; left: 12.5%; right: 12.5%;
+    height: 3px; background: linear-gradient(90deg, var(--accent), #6b8fe0);
+    border-radius: 2px;
+  }
+  .stage { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .node {
+    position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+    width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .stage-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .stage-phase { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); font-weight: 700; }
+  .stage-name { font-size: 16px; font-weight: 700; margin-top: 2px; }
+
+  .section-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  li { padding-left: 0; }
+  .arrow { color: var(--accent); font-weight: 700; margin: 0 2px; }
+  .benefit { font-weight: 600; }
+
+  .state li { font-style: italic; }
+  .pain { background: var(--pain-bg); border-radius: 8px; padding: 8px 10px; }
+  .pain .section-title { color: var(--pain); }
+  .ev { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+  .advantages { margin-top: 18px; }
+  .advantages h2 { font-size: 15px; margin: 0 0 8px; }
+  .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .adv { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; }
+  .adv strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+
+  footer { margin-top: 12px; color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .legend .chip { margin-right: 2px; }
+
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { background: #fff; font-size: 10.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { padding: 0; max-width: none; }
+    .node { box-shadow: 0 0 0 4px #fff; }
+    h1 { font-size: 19px; }
+    .stage-name { font-size: 14px; }
+  }
+  @media (max-width: 900px) {
+    .timeline, .adv-grid { grid-template-columns: 1fr; }
+    .timeline { gap: 48px; }
+    .timeline::before { display: none; }
+    header { flex-direction: column; align-items: flex-start; }
+    .meta { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Future-State Journey · RouteLogic Velocity</h1>
+      <p class="subtitle">One day in the dispatcher–driver loop, with RouteLogic as the single source of truth instead of WhatsApp and paper.</p>
+    </div>
+    <div class="meta">
+      <div class="box">
+        <div class="label">Personas</div>
+        <div class="value"><span class="chip dispatcher">Dispatcher</span><span class="chip driver">Mid-Route Driver</span></div>
+      </div>
+      <div class="box">
+        <div class="label">Shared goal</div>
+        <div class="value">Stay in sync, run routes effectively</div>
+      </div>
+      <div class="box">
+        <div class="label">Strategy</div>
+        <div class="value">Strip legacy noise; fastest for everyday work</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="timeline">
+
+    <article class="stage">
+      <div class="node">1</div>
+      <div class="stage-head">
+        <div class="stage-phase">Start of Day</div>
+        <div class="stage-name">Load and Go</div>
+      </div>
+      <div>
+        <div class="section-title">User Action</div>
+        <ul>
+          <li><span class="chip driver">Driver</span>Taps Start Route on a stripped-down home screen <span class="arrow">→</span> <span class="benefit">no menu hunting</span></li>
+          <li><span class="chip driver">Driver</span>Route caches on the device <span class="arrow">→</span> <span class="benefit">works offline and survives a crash</span></li>
+        </ul>
+      </div>
+      <div class="state">
+        <div class="section-title">Internal State</div>
+        <ul>
+          <li><span class="chip driver">Driver</span>Leaves without a screenshot or paper <span class="arrow">→</span> <span class="benefit">confident the app holds the day</span></li>
+        </ul>
+      </div>
+      <div class="pain">
+        <div class="section-title">Pain Point Addressed</div>
+        <ul>
+          <li>Offline cache and local persistence <span class="arrow">→</span> <span class="benefit">no more blank routes or lost stops</span> <span class="ev">BUG-2050 · BUG-2031</span></li>
+          <li>Core actions on the home screen <span class="arrow">→</span> <span class="benefit">Start Route no longer buried</span> <span class="ev">BUG-2079 · UXR-11</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="stage">
+      <div class="node">2</div>
+      <div class="stage-head">
+        <div class="stage-phase">Mid-Route</div>
+        <div class="stage-name">The Plan Changes</div>
+      </div>
+      <div>
+        <div class="section-title">User Action</div>
+        <ul>
+          <li><span class="chip dispatcher">Dispatcher</span>Reassigns stops once in RouteLogic <span class="arrow">→</span> <span class="benefit">driver gets an instant push alert</span></li>
+          <li><span class="chip driver">Driver</span>Taps to accept the change <span class="arrow">→</span> <span class="benefit">dispatcher sees the confirmation on the board</span></li>
+        </ul>
+      </div>
+      <div class="state">
+        <div class="section-title">Internal State</div>
+        <ul>
+          <li><span class="chip dispatcher">Dispatcher</span>Posts once and moves on <span class="arrow">→</span> <span class="benefit">no double entry, no chasing replies</span></li>
+          <li><span class="chip driver">Driver</span>Follows the updated route <span class="arrow">→</span> <span class="benefit">no driving the wrong way</span></li>
+        </ul>
+      </div>
+      <div class="pain">
+        <div class="section-title">Pain Point Addressed</div>
+        <ul>
+          <li>Push-based sync replaces the 8–15 min lag <span class="arrow">→</span> <span class="benefit">WhatsApp group no longer needed</span> <span class="ev">BUG-2044 · UXR-02</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="stage">
+      <div class="node">3</div>
+      <div class="stage-head">
+        <div class="stage-phase">At the Doorstep</div>
+        <div class="stage-name">Complete the Stop</div>
+      </div>
+      <div>
+        <div class="section-title">User Action</div>
+        <ul>
+          <li><span class="chip driver">Driver</span>Marks the stop delivered with one tap, one-handed <span class="arrow">→</span> <span class="benefit">seconds, not three screens</span></li>
+          <li><span class="chip driver">Driver</span>Takes the proof photo <span class="arrow">→</span> <span class="benefit">instant "saved" tick, uploads when signal returns</span></li>
+        </ul>
+      </div>
+      <div class="state">
+        <div class="section-title">Internal State</div>
+        <ul>
+          <li><span class="chip driver">Driver</span>Sees the stop is recorded <span class="arrow">→</span> <span class="benefit">no retakes, no text to dispatch</span></li>
+        </ul>
+      </div>
+      <div class="pain">
+        <div class="section-title">Pain Point Addressed</div>
+        <ul>
+          <li>One-tap completion <span class="arrow">→</span> <span class="benefit">replaces the three-screen flow</span> <span class="ev">BUG-2055 · UXR-01</span></li>
+          <li>Retry queue with confirmation <span class="arrow">→</span> <span class="benefit">ends the silent ~35% photo failures</span> <span class="ev">BUG-2061 · UXR-07</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="stage">
+      <div class="node">4</div>
+      <div class="stage-head">
+        <div class="stage-phase">Close the Loop</div>
+        <div class="stage-name">Trust the Board</div>
+      </div>
+      <div>
+        <div class="section-title">User Action</div>
+        <ul>
+          <li><span class="chip dispatcher">Dispatcher</span>Runs the day from the live board <span class="arrow">→</span> <span class="benefit">statuses match the road</span></li>
+          <li><span class="chip manager">Manager</span>Pulls the daily report <span class="arrow">→</span> <span class="benefit">every stop captured in-app, no gaps</span></li>
+        </ul>
+      </div>
+      <div class="state">
+        <div class="section-title">Internal State</div>
+        <ul>
+          <li><span class="chip dispatcher">Dispatcher</span>Acts on the board instead of cross-checking <span class="arrow">→</span> <span class="benefit">"I can trust the board."</span></li>
+        </ul>
+      </div>
+      <div class="pain">
+        <div class="section-title">Pain Point Addressed</div>
+        <ul>
+          <li>Real-time status <span class="arrow">→</span> <span class="benefit">ends the 20–60 min dashboard lag</span> <span class="ev">BUG-2072 · UXR-09</span></li>
+          <li>Complete field data <span class="arrow">→</span> <span class="benefit">the reporting buyers paid for becomes reliable</span> <span class="ev">UXR-10</span></li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="advantages">
+    <h2>3 Competitive Advantages Over the Manual Workaround</h2>
+    <div class="adv-grid">
+      <div class="adv">
+        <strong>1 · Always current</strong>
+        Reassignments reach the driver's live route, while paper and screenshots stay frozen.
+      </div>
+      <div class="adv">
+        <strong>2 · Enter once</strong>
+        One tap updates driver, dispatcher and reporting; texted updates must be re-keyed.
+      </div>
+      <div class="adv">
+        <strong>3 · Proof built in</strong>
+        Timestamped stops and confirmed photos replace unsearchable chats and calls.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span class="chip dispatcher">Dispatcher</span> UXR-02, UXR-09
+      &nbsp;·&nbsp; <span class="chip driver">Driver</span> UXR-01, UXR-03, UXR-06
+      &nbsp;·&nbsp; <span class="chip manager">Manager</span> UXR-10
+    </div>
+    <div>Design proposals, not evidence: push-to-accept and "instant" timings are targets to set in the Module 3 hypothesis. Routing quality (UXR-05) is out of scope.</div>
+  </footer>
+
+</div>
+</body>
+</html>
