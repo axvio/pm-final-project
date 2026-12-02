@@ -10,35 +10,35 @@
 
 It's close to my day job (fulfilment and replenishment planning at scale), so I can judge a usability crisis in an ops tool from experience.
 
-> _Grounded in Module 2 user research (`UXR-01`–`UXR-12`) and bug reports (`BUG-2031`–`BUG-2090`). The evidence is qualitative. Anything marked **To verify** still needs quantitative data._
+> _Grounded in Module 2 user research (`UXR-01`–`UXR-12`), bug reports (`BUG-2031`–`BUG-2090`) and the Module 3 data snapshots. The hook was first framed around dispatcher–driver sync. The Module 3 data showed the frontline rates Core Dispatch as Strong (CSAT 4.3 for drivers, 4.1 for coordinators), so it now targets proof-of-delivery compliance, the largest measured friction._
 
 ## 2. The strategic crisis
 
-> If we do nothing for 12 months, we lose the enterprise accounts that bought RouteLogic for its reporting. Low adoption of the daily driver experience is already putting a renewal at risk (UXR-10), and an enterprise account is evaluating a leaner competitor that "just does routing well" (UXR-04). Daily execution, which is where the stickiness comes from, has already moved to WhatsApp, phone calls and paper (UXR-02, UXR-03, UXR-12). RouteLogic is shrinking to a back-office system of record, and it is likely being fed incomplete field data (_inference_).
+> If we do nothing for 12 months, we lose the enterprise accounts that bought RouteLogic for its reporting. Coordinator NPS has fallen 30 points in two years (+18 → −12), and 4 of 5 churning accounts now cite complexity, up from 1 of 8. Frontline teams lose 31 minutes a day to manual workarounds, 3.4× more than two years ago. Low adoption of the daily driver experience is already putting a renewal at risk (UXR-10), and an enterprise account is evaluating a leaner competitor (UXR-04). RouteLogic is shrinking to a back-office system of record fed by incomplete field data (_inference_).
 
 ## 3. The moment of misery
 
-> Dispatchers and drivers are currently forced to leave RouteLogic whenever the plan changes or the signal drops. A dispatcher's reassignment takes 8–15 minutes to reach the driver, with no push alert, so the driver has already driven the wrong way (UXR-02, BUG-2044). In the other direction, a driver's completed stops take 20–60 minutes to appear on the dispatcher board (UXR-09, BUG-2072). Some completions never get recorded at all: marking a stop delivered takes three screens (UXR-01, BUG-2055), the app can crash mid-route and lose the remaining stops (UXR-03, BUG-2031), and the route goes blank without signal (UXR-06, BUG-2050). So both sides run the day on WhatsApp, texts, phone calls, screenshots and paper manifests (UXR-01, UXR-02, UXR-03, UXR-06, UXR-12), and the plan in RouteLogic stops matching what is happening on the road.
+> Dispatch coordinators are forced to leave RouteLogic when they close out the day's proof of delivery. Drivers tap through three screens to mark a stop delivered, so some drivers text their dispatcher instead (UXR-01, BUG-2055). Proof photos fail silently about 35% of the time on weak signal, so drivers retake them up to three times without knowing whether any worked (UXR-07, BUG-2061). Coordinators then piece the record together from WhatsApp messages and screenshots (_inference from the workflow funnel_). Logging compliance checks takes 14.6 minutes against a 3-minute benchmark, only 48% of coordinators complete it in-app, and they rate it 2.2 out of 5.
 
 ## 4. Problem hook
 
-> We must stop enterprise accounts churning to leaner rivals by making RouteLogic the fastest and most reliable way for dispatchers and drivers to keep each other in sync during the day, so neither side needs WhatsApp, a phone call or a paper manifest to know where things stand.
+> We must stop enterprise accounts churning over complexity by making proof-of-delivery compliance a fast, confirmed step inside RouteLogic, so coordinators no longer rebuild the day's record from WhatsApp messages and screenshots.
 
 ## 5. Value proposition
 
-> For **dispatchers and drivers at regional delivery fleets**, we will **make every route change and every stop completion reach the other side in near real time, and keep the driver's route working offline and through a crash** because **when the two sides can't trust what they see, the real system becomes WhatsApp and paper, and the enterprise buyer ends up renewing reporting built on data that never arrived**.
+> For **dispatch coordinators and their drivers at regional delivery fleets**, we will **make confirming a delivery and its proof photo a single, confirmed in-app step, and halve the time coordinators spend on compliance** because **when proof of delivery is slow and fails silently, the frontline moves it to texts, coordinators lose time reconciling it, and complexity becomes the reason accounts churn**.
 
 ## 6. Cold-read self-review
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. One renewal is explicitly at risk because of driver adoption (UXR-10), and one enterprise account is evaluating a leaner competitor (UXR-04). **To verify:** the ARR of the at-risk accounts, and whether sync, reliability or speed appear in churn and downgrade reasons. |
-| Is the moment of misery systemic, or just an edge case? | Systemic in the qualitative evidence. Dispatchers run a WhatsApp group as "the real system" (UXR-02), 5 of 7 drivers keep a paper manifest (UXR-12), and the two Critical bugs both break this loop (BUG-2031, BUG-2044). **Caveats:** only 12 interviews, and how many drivers hit the crash is unknown (it needs Android 12/13 and ~40+ stops). **To verify:** the share of stops completed in-app versus off-platform, and the distribution of route sizes and devices. |
-| Does the value proposition actually remove the obstacle? | Partly. Sync plus offline and crash resilience remove the main reason to keep a backup channel. **Risks:** core-action friction (UXR-01, BUG-2055, BUG-2079) also drives workarounds, so Velocity must include one-tap completion or drivers will keep texting dispatch. Routing quality (UXR-05, BUG-2068) is out of scope, and it is exactly where the competitor wins (UXR-04). |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Coordinator NPS fell 30 points, 4 of 5 churning accounts cite complexity, one renewal is at risk because of driver adoption (UXR-10), and one enterprise account is evaluating a leaner competitor (UXR-04). **Caveat:** the churn figures are very small samples. **To verify:** the ARR of the at-risk accounts. |
+| Is the moment of misery systemic, or just an edge case? | Systemic. The Compliance Checklist is used daily by 77% of coordinators and 64% of drivers, takes about 5× the benchmark, and fewer than half of coordinators complete it in-app. **Caveat:** the data doesn't define what the checklist contains. Treating it as proof of delivery is an assumption, and no interview mentioned compliance by name. **To verify:** what's on the checklist and where the time goes, through about 5 coordinator interviews. |
+| Does the value proposition actually remove the obstacle? | Partly. One-tap completion and confirmed photo upload remove the two driver-side causes. If the checklist covers more than proof of delivery, the coordinator-side work isn't fully addressed. **Out of scope:** dispatcher–driver sync (BUG-2044, BUG-2072) and routing quality (UXR-05). Routing is a strong candidate for later: 72% of drivers use the Route Optimizer, and route assignment takes 8.2 minutes against a 4.0 benchmark. |
 
-## 7. Finalized hypothesis _(complete in Module 3)_
+## 7. Finalized hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on driver interviews showing delivery confirmation takes three screens and proof photos fail and get retaken three times (UXR-01, UXR-07), and on data showing coordinators spend 14.6 min on compliance checks against a 3-min benchmark, with only 48% completing them and a CSAT of 2.2, I believe that making proof-of-delivery compliance a fast, confirmed, in-app step for frontline dispatch coordinators and their drivers will result in compliance being completed inside RouteLogic instead of abandoned or moved to texts. This will be measured by a 50% reduction in average compliance-check time (14.6 → ≤7.3 min). I will protect the dispatch team's Core Dispatch CSAT (≥4.0) and will make a go/no-go decision after a 3-week pilot on dispatch clusters (each a dispatch team and its drivers) covering 10% of drivers, compared with similar clusters outside the pilot and following at least 2 weeks of baseline measurement, scaling only if time falls at least 50% and in-app completion reaches at least 65%.
 
 ## Link to full artifact
 

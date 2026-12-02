@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · Roadmap</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #dde2ea;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --brand: #1f4fb8;
+    --now: #1f4fb8;
+    --next: #0f7a6c;
+    --later: #7a5a12;
+    --qw: #1f7a4a;  --qw-bg: #e2f4ea;
+    --mp: #1f4fb8;  --mp-bg: #e3ebfb;
+    --fi: #8a6a00;  --fi-bg: #fbf1d6;
+    --ts: #a3263b;  --ts-bg: #fbe5e8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 14px; line-height: 1.45; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 24px 28px 32px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--brand); }
+  h1 { margin: 2px 0 4px; font-size: 26px; letter-spacing: -0.3px; }
+  .subtitle { margin: 0; color: var(--muted); }
+  .team { display: flex; gap: 8px; flex-wrap: wrap; }
+  .team span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 600; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filters .label { font-size: 12px; color: var(--muted); margin-right: 4px; font-weight: 600; }
+  .filter { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--ink); }
+  .filter[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .search { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; min-width: 220px; }
+
+  .lanes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lane { background: #eaeef4; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .lane-head { border-left: 5px solid; padding: 4px 0 4px 10px; }
+  .lane.now .lane-head { border-color: var(--now); }
+  .lane.next .lane-head { border-color: var(--next); }
+  .lane.later .lane-head { border-color: var(--later); }
+  .lane-title { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+  .lane.now .lane-title { color: var(--now); }
+  .lane.next .lane-title { color: var(--next); }
+  .lane.later .lane-title { color: var(--later); }
+  .lane-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: box-shadow .15s, transform .15s; }
+  .card:hover, .card:focus-visible { box-shadow: 0 4px 14px rgba(29,36,51,.10); transform: translateY(-1px); outline: none; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-id { font-family: Consolas, "Courier New", monospace; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .card-name { font-weight: 700; font-size: 15px; margin-top: 1px; }
+  .card-rationale { margin: 8px 0 0; color: #333c4d; }
+  .card-detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); }
+  .card.open .card-detail { display: block; }
+  .scores { display: flex; gap: 14px; margin-bottom: 4px; }
+  .scores b { color: var(--ink); }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .card.open .hint { display: none; }
+
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge.qw { color: var(--qw); background: var(--qw-bg); }
+  .badge.mp { color: var(--mp); background: var(--mp-bg); }
+  .badge.fi { color: var(--fi); background: var(--fi-bg); }
+  .badge.ts { color: var(--ts); background: var(--ts-bg); }
+
+  .hidden { display: none !important; }
+  .empty { color: var(--muted); font-size: 12.5px; font-style: italic; padding: 6px 2px; }
+
+  .cut { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .cut h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .cut h2 .count { font-size: 12px; background: var(--ts-bg); color: var(--ts); border-radius: 999px; padding: 2px 9px; }
+  .cut-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cut-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fafbfc; }
+  .cut-item .card-name { text-decoration: line-through; text-decoration-color: #b8bfcc; color: #4a5263; }
+  .cut-item p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .cut-item .badge { margin-left: auto; }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: var(--muted); align-items: center; }
+  footer { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+
+  @media (max-width: 960px) { .lanes, .cut-grid { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { background: #fff; font-size: 11px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { padding: 0; max-width: none; }
+    .toolbar, .hint { display: none; }
+    .card-detail { display: block !important; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="brand">RouteLogic Velocity</div>
+      <h1>Product Roadmap · Proof-of-Delivery Compliance</h1>
+      <p class="subtitle">Primary metric: average compliance-check time per coordinator, 14.6 → ≤7.3 min · Guardrail: dispatch team Core Dispatch CSAT ≥4.0</p>
+    </div>
+    <div class="team" aria-label="Team">
+      <span>2 engineers</span><span>1 designer</span><span>1 CS lead</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter by quadrant">
+      <span class="label">Quadrant:</span>
+      <button class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="qw" aria-pressed="false">Quick Win</button>
+      <button class="filter" data-filter="mp" aria-pressed="false">Major Project</button>
+      <button class="filter" data-filter="fi" aria-pressed="false">Fill-In</button>
+      <button class="filter" data-filter="ts" aria-pressed="false">Time Sinker</button>
+    </div>
+    <input class="search" type="search" placeholder="Search features…" aria-label="Search features">
+  </div>
+
+  <section class="lanes" id="lanes"></section>
+
+  <section class="cut">
+    <h2>Cut List <span class="count" id="cut-count"></span></h2>
+    <div class="cut-grid" id="cut-list"></div>
+  </section>
+
+  <div class="legend">
+    <span><span class="badge qw">Quick Win</span> high value, low effort</span>
+    <span><span class="badge mp">Major Project</span> high value, high effort</span>
+    <span><span class="badge fi">Fill-In</span> low value, low effort</span>
+    <span><span class="badge ts">Time Sinker</span> low value, high effort</span>
+  </div>
+  <footer>Value 1–5: 5 = directly moves the primary metric. Effort 1–5: 1 = days, 5 = months. Effort scores are PM estimates without engineering input. Click a card for scores.</footer>
+
+</div>
+
+<script>
+  const QUADRANTS = {
+    qw: "Quick Win",
+    mp: "Major Project",
+    fi: "Fill-In",
+    ts: "Time Sinker"
+  };
+
+  const LANES = [
+    { key: "now", title: "NOW", sub: "Pilot (4 weeks, 3 accounts)" },
+    { key: "next", title: "NEXT", sub: "GA Release (weeks 5–8)" },
+    { key: "later", title: "LATER", sub: "Backlog" }
+  ];
+
+  const FEATURES = [
+    { id: "B1", lane: "now", name: "One-Click Compliance Checklist", q: "qw", value: 5, effort: 3,
+      rationale: "Directly targets the primary metric (14.6 → ≤7.3 min)." },
+    { id: "B6", lane: "now", name: "Driver Alert Notifications", q: "fi", value: 3, effort: 2,
+      rationale: "The only feature on the list that reaches drivers about missing or failed proof while they're still at the stop. Cheap." },
+    { id: "B3", lane: "next", name: "Shift Handoff Wizard", q: "fi", value: 3, effort: 3,
+      rationale: "Second-largest time gap (+6.8 min, 31% complete). It comes right after compliance in the funnel, so it's the natural next step." },
+    { id: "B4", lane: "next", name: "Mobile-First Coordinator Dashboard", q: "mp", value: 4, effort: 5,
+      rationale: "Compliance in 2 taps, but too big for the pilot. Build it once B1 shows where the time actually goes, and watch the Core Dispatch CSAT guardrail." },
+    { id: "B2", lane: "later", name: "Smart Daily Report Auto-Fill", q: "ts", value: 3, effort: 4,
+      rationale: "The gap is real (+6.7 min, 18% complete, CSAT 1.3), but it's costly, and report completion may rise on its own if compliance and handoff get faster." },
+    { id: "B9", lane: "later", name: "Compliance Audit Trail Export", q: "fi", value: 2, effort: 2,
+      rationale: "Cheap and protects the buyer side, but it doesn't speed up compliance logging." },
+    { id: "B5", lane: "cut", name: "Step Progress Indicator", q: "fi", value: 2, effort: 1,
+      rationale: "Coordinators drop off because steps are slow, not because they're lost." },
+    { id: "B7", lane: "cut", name: "Contextual AI ETA Display", q: "fi", value: 1, effort: 2,
+      rationale: "Unrelated to compliance, 11% adoption, and it clutters the screen the guardrail protects." },
+    { id: "B8", lane: "cut", name: "Fleet Analytics Manager View", q: "ts", value: 1, effort: 4,
+      rationale: "A Sales request; reporting already rates 4.5 with managers." },
+    { id: "B10", lane: "cut", name: "In-App Coordinator Training", q: "fi", value: 1, effort: 2,
+      rationale: "Teaches the current slow flow, and no interview supports it for coordinators. Revisit after B4." }
+  ];
+
+  const state = { filter: "all", query: "" };
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const badge = q => `<span class="badge ${q}">${QUADRANTS[q]}</span>`;
+
+  function matches(f) {
+    const byQuadrant = state.filter === "all" || f.q === state.filter;
+    const text = `${f.id} ${f.name} ${f.rationale}`.toLowerCase();
+    return byQuadrant && text.includes(state.query);
+  }
+
+  function renderLanes() {
+    const root = document.getElementById("lanes");
+    root.innerHTML = LANES.map(lane => {
+      const items = FEATURES.filter(f => f.lane === lane.key);
+      const visible = items.filter(matches);
+      const cards = items.map(f => `
+        <article class="card${matches(f) ? "" : " hidden"}" tabindex="0" role="button" aria-expanded="false" data-id="${f.id}">
+          <div class="card-top">
+            <div>
+              <div class="card-id">${f.id}</div>
+              <div class="card-name">${esc(f.name)}</div>
+            </div>
+            ${badge(f.q)}
+          </div>
+          <p class="card-rationale">${esc(f.rationale)}</p>
+          <div class="card-detail">
+            <div class="scores"><span>Value <b>${f.value}/5</b></span><span>Effort <b>${f.effort}/5</b></span></div>
+          </div>
+          <div class="hint">Click for scores</div>
+        </article>`).join("");
+      return `
+        <div class="lane ${lane.key}">
+          <div class="lane-head">
+            <div class="lane-title">${lane.title}</div>
+            <div class="lane-sub">${lane.sub}</div>
+          </div>
+          ${cards}
+          ${visible.length ? "" : '<div class="empty">No features match this filter.</div>'}
+        </div>`;
+    }).join("");
+  }
+
+  function renderCut() {
+    const cut = FEATURES.filter(f => f.lane === "cut");
+    document.getElementById("cut-count").textContent = `${cut.length} cut`;
+    document.getElementById("cut-list").innerHTML = cut.map(f => `
+      <div class="cut-item${matches(f) ? "" : " hidden"}">
+        <div>
+          <div class="card-id">${f.id}</div>
+          <div class="card-name">${esc(f.name)}</div>
+          <p>${esc(f.rationale)}</p>
+        </div>
+        ${badge(f.q)}
+      </div>`).join("");
+  }
+
+  function render() { renderLanes(); renderCut(); }
+
+  document.querySelectorAll(".filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      render();
+    });
+  });
+
+  document.querySelector(".search").addEventListener("input", e => {
+    state.query = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  function toggle(card) {
+    const open = card.classList.toggle("open");
+    card.setAttribute("aria-expanded", String(open));
+  }
+  document.getElementById("lanes").addEventListener("click", e => {
+    const card = e.target.closest(".card");
+    if (card) toggle(card);
+  });
+  document.getElementById("lanes").addEventListener("keydown", e => {
+    const card = e.target.closest(".card");
+    if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(card); }
+  });
+
+  render();
+</script>
+</body>
+</html>
