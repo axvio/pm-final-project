@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic · Mobile Pre-Departure Check (Prototype v2)</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #dde2ea; --bg: #eef1f5; --card: #fff;
+    --brand: #1f4fb8; --brand-bg: #e3ebfb;
+    --ok: #1f7a4a; --ok-bg: #e2f4ea;
+    --warn: #8a5a00; --warn-bg: #fbf1d6;
+    --bad: #a3263b; --bad-bg: #fbe5e8;
+    --idle: #4a5263; --idle-bg: #e8ebf0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.45; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 14px; min-height: 44px; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  button.link { border: none; background: none; color: var(--brand); padding: 0; min-height: 0; font-weight: 600; }
+  select, input { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; min-height: 44px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .brand { font-weight: 800; color: var(--brand); }
+  .brand small { color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .roles { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .roles button { border: none; border-radius: 0; min-width: 120px; }
+  .roles button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+
+  .chip { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .s-pending { color: var(--idle); background: var(--idle-bg); }
+  .s-cleared { color: var(--ok); background: var(--ok-bg); }
+  .s-damage { color: var(--warn); background: var(--warn-bg); }
+  .s-blocked { color: var(--bad); background: var(--bad-bg); }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+
+  /* Driver: mobile */
+  .phone { max-width: 420px; margin: 16px auto 40px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 8px 30px rgba(29,36,51,.10); }
+  .phone-head { padding: 16px 16px 8px; }
+  .phone-head h1 { font-size: 21px; margin: 2px 0 0; }
+  .phone-body { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .dep { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .dep-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .dep-van { font-weight: 800; font-size: 16px; }
+  .section { border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .section h2 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13.5px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .safety-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .safety-row:first-of-type { border-top: none; }
+  .hint { display: block; font-size: 12px; color: var(--muted); }
+  .seg { display: inline-flex; gap: 6px; }
+  .seg button { min-width: 62px; }
+  .seg button.suggest { border-style: dashed; border-color: #9aa6bb; }
+  .seg button.on.ok { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
+  .seg button.on.fail { background: var(--bad); border-color: var(--bad); color: #fff; font-weight: 700; }
+  .reason { grid-column: 1 / -1; width: 100%; border-color: var(--bad); }
+  .full { width: 100%; }
+  .van { width: 100%; max-width: 260px; display: block; margin: 4px auto 8px; touch-action: manipulation; }
+  .van .body { fill: #eef1f6; stroke: #7d889c; stroke-width: 2; }
+  .van .glass { fill: none; stroke: #9fb3d6; stroke-width: 5; stroke-linecap: round; }
+  .van .cab { stroke: #b8c0cf; stroke-dasharray: 4 4; }
+  .van .area, .van .hit { fill: transparent; stroke: transparent; }
+  .van .wheel { fill: #3b4558; }
+  .van .tappable { cursor: pointer; }
+  .van .tappable:hover .area, .van .active .area { fill: rgba(31,79,184,.10); stroke: var(--brand); stroke-dasharray: 3 3; }
+  .van .tappable:hover .wheel, .van .active .wheel { fill: var(--brand); }
+  .van .zlabel, .van .dir { font-size: 10px; fill: #7d889c; text-anchor: middle; pointer-events: none; }
+  .van .dir { font-weight: 700; letter-spacing: 1px; }
+  .van .dot { stroke: #fff; stroke-width: 2; pointer-events: none; }
+  .van .dot.old { fill: #8a94a6; }
+  .van .dot.new { fill: #d23a3a; }
+  .legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .dmg-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .dmg-list li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; background: #f7f8fa; border-radius: 8px; }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; align-self: center; }
+  .tag.old { background: var(--idle-bg); color: var(--idle); }
+  .tag.new { background: var(--bad-bg); color: var(--bad); }
+  .tag.pend { background: var(--warn-bg); color: var(--warn); }
+  .sheet { border: 2px solid var(--brand); border-radius: 14px; padding: 12px; background: #f7f9fe; display: flex; flex-direction: column; gap: 10px; }
+  .sheet h3 { margin: 0; font-size: 15px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choices button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  .sticky { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px 14px; border-radius: 0 0 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .progress { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+  .progress b.done { color: var(--ok); }
+  .banner { border-radius: 14px; padding: 18px 16px; }
+  .banner h1 { margin: 0 0 4px; font-size: 22px; }
+  .banner.cleared { background: var(--ok-bg); color: var(--ok); }
+  .banner.damage { background: var(--warn-bg); color: var(--warn); }
+  .banner.blocked { background: var(--bad-bg); color: var(--bad); }
+  .banner p { margin: 0; color: var(--ink); }
+  .notice { font-size: 13px; background: var(--brand-bg); border-radius: 10px; padding: 10px 12px; }
+
+  /* Dispatcher: desktop */
+  .desk { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+  .desk h1 { font-size: 22px; margin: 0 0 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .tile .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .tile .value { font-size: 24px; font-weight: 800; }
+  .tile.bad .value { color: var(--bad); }
+  .tile.warn .value { color: var(--warn); }
+  .split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); background: #fafbfc; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f7f9fe; }
+  tbody tr.sel { background: var(--brand-bg); }
+  tbody tr:last-child td { border-bottom: none; }
+  .release { display: block; font-size: 11.5px; color: var(--bad); font-weight: 700; margin-top: 2px; }
+  .detail { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .detail h2 { margin: 0; font-size: 17px; }
+  .fail-list { margin: 0; padding-left: 18px; color: var(--bad); font-size: 14px; }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .phone { margin: 0; border: none; border-radius: 0; box-shadow: none; }
+    .sticky { border-radius: 0; }
+  }
+  @media (max-width: 980px) {
+    .split { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState } = React;
+
+const SAFETY = [
+  { key: "tyres", label: "Tyres & pressure" },
+  { key: "lights", label: "Lights & indicators" },
+  { key: "brakes", label: "Brakes" },
+  { key: "fluids", label: "Fluids & leaks" },
+  { key: "mirrors", label: "Mirrors & windows" },
+  { key: "horn", label: "Horn & wipers" },
+];
+
+// Top-down van, front at the top. viewBox 0 12 220 336.
+const ZONES = [
+  { key: "front", label: "Front", x: 40, y: 22, w: 140, h: 62, cx: 110, cy: 53 },
+  { key: "left", label: "Left side", x: 40, y: 84, w: 38, h: 196, cx: 59, cy: 182 },
+  { key: "roof", label: "Roof / cargo", x: 78, y: 84, w: 64, h: 196, cx: 110, cy: 182 },
+  { key: "right", label: "Right side", x: 142, y: 84, w: 38, h: 196, cx: 161, cy: 182 },
+  { key: "rear", label: "Rear", x: 40, y: 280, w: 140, h: 58, cx: 110, cy: 309 },
+  { key: "wheel_fl", label: "Front-left wheel", x: 12, y: 44, w: 26, h: 46, cx: 25, cy: 67 },
+  { key: "wheel_fr", label: "Front-right wheel", x: 182, y: 44, w: 26, h: 46, cx: 195, cy: 67 },
+  { key: "wheel_rl", label: "Rear-left wheel", x: 12, y: 268, w: 26, h: 46, cx: 25, cy: 291 },
+  { key: "wheel_rr", label: "Rear-right wheel", x: 182, y: 268, w: 26, h: 46, cx: 195, cy: 291 },
+];
+const ZONE = Object.fromEntries(ZONES.map(z => [z.key, z]));
+const SHORT = { front: "FRONT", left: "L", roof: "ROOF / CARGO", right: "R", rear: "REAR" };
+const DAMAGE_TYPES = ["Scratch", "Dent", "Crack", "Broken part", "Other"];
+const SEVERITIES = ["Minor", "Moderate", "Severe"];
+const DRIVERS = ["Diego", "Elena", "Priti", "Sam"];
+const TARGET_REVIEW = 438; // 7.3 min (target)
+
+const STATUS = {
+  pending: { label: "Not checked", cls: "s-pending" },
+  cleared: { label: "Cleared", cls: "s-cleared" },
+  damage: { label: "New damage", cls: "s-damage" },
+  blocked: { label: "Blocked", cls: "s-blocked" },
+};
+
+const pad = n => String(n).padStart(2, "0");
+const clock = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const fmt = s => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+const allOk = () => Object.fromEntries(SAFETY.map(s => [s.key, "ok"]));
+let counter = 100;
+const uid = p => `${p}${++counter}`;
+
+const INITIAL_VANS = {
+  "VAN-12": { id: "VAN-12", plate: "RL 12 KXT", odometer: 48210, lastSafety: allOk(),
+    lastCheck: { by: "Sam", at: "Yesterday 17:40", route: "Route F · Evening" },
+    damages: [
+      { id: "d1", zone: "rear", type: "Scratch", severity: "Minor", by: "Sam", at: "Yesterday 17:40", signedOff: true },
+      { id: "d2", zone: "left", type: "Dent", severity: "Moderate", by: "Elena", at: "Mon 08:05", signedOff: true },
+    ] },
+  "VAN-07": { id: "VAN-07", plate: "RL 07 BNM", odometer: 61877, lastSafety: allOk(),
+    lastCheck: { by: "Elena", at: "Yesterday 08:10", route: "Route C · East" },
+    damages: [{ id: "d3", zone: "front", type: "Crack", severity: "Minor", by: "Elena", at: "Tue 07:58", signedOff: true }] },
+  "VAN-03": { id: "VAN-03", plate: "RL 03 PQR", odometer: 30455, lastSafety: allOk(),
+    lastCheck: { by: "Priti", at: "Yesterday 07:41", route: "Route D · Rural West" }, damages: [] },
+  "VAN-15": { id: "VAN-15", plate: "RL 15 ZTA", odometer: 1204, lastSafety: null, lastCheck: null, damages: [] },
+};
+
+const INITIAL_DEPARTURES = [
+  { id: "D1", van: "VAN-12", route: "Route A · North", time: "08:00", driver: "Diego", status: "pending" },
+  { id: "D2", van: "VAN-12", route: "Route B · Afternoon", time: "13:30", driver: "Diego", status: "pending" },
+  { id: "D3", van: "VAN-07", route: "Route C · East", time: "08:15", driver: "Elena", status: "pending" },
+  { id: "D4", van: "VAN-03", route: "Route D · Rural West", time: "07:45", driver: "Priti", status: "pending" },
+  { id: "D5", van: "VAN-15", route: "Route E · Spare van", time: "09:00", driver: "Sam", status: "pending" },
+];
+
+function StatusChip({ status, label }) {
+  const s = STATUS[status];
+  return <span className={`chip ${s.cls}`}>{label || s.label}</span>;
+}
+
+function VanDiagram({ damages, isNew, onZone, active }) {
+  const byZone = {};
+  damages.forEach(d => { (byZone[d.zone] = byZone[d.zone] || []).push(d); });
+  return (
+    <svg className="van" viewBox="0 12 220 336" role="img" aria-label="Top-down van diagram, front at the top">
+      <rect x="40" y="22" width="140" height="316" rx="24" className="body" />
+      <path d="M54 72 Q110 54 166 72" className="glass" />
+      <line x1="40" y1="96" x2="180" y2="96" className="cab" />
+      {ZONES.map(z => {
+        const wheel = z.key.startsWith("wheel");
+        const narrow = z.w < 40;
+        const list = byZone[z.key] || [];
+        return (
+          <g key={z.key} data-zone={z.key} aria-label={z.label}
+             className={`zone${onZone ? " tappable" : ""}${active === z.key ? " active" : ""}`}
+             onClick={onZone ? () => onZone(z.key) : undefined}>
+            {wheel && <rect x={z.x - 8} y={z.y - 4} width={z.w + 16} height={z.h + 8} className="hit" />}
+            <rect x={z.x} y={z.y} width={z.w} height={z.h} rx={wheel ? 7 : 4} className={wheel ? "wheel" : "area"} />
+            {!wheel && <text x={z.cx} y={narrow ? z.y + 22 : z.y + 18} className="zlabel">{SHORT[z.key]}</text>}
+            {list.map((d, i) => {
+              const off = (i - (list.length - 1) / 2) * 16;
+              return <circle key={d.id} cx={narrow ? z.cx : z.cx + off} cy={narrow ? z.cy + off : z.cy + 8} r="7"
+                             className={`dot ${isNew(d) ? "new" : "old"}`} />;
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function DiagramLegend({ newLabel }) {
+  return (
+    <div className="legend">
+      <span><i style={{ background: "#8a94a6" }} />Carried over</span>
+      <span><i style={{ background: "#d23a3a" }} />{newLabel}</span>
+    </div>
+  );
+}
+
+function lastSummary(van) {
+  if (!van.lastCheck) return "No previous check for this van";
+  const n = van.damages.length;
+  return `Checked ${van.lastCheck.at} by ${van.lastCheck.by} · ${n} known damage${n === 1 ? "" : "s"}`;
+}
+
+/* ---------------- Driver screens ---------------- */
+
+function DeparturesScreen({ driver, setDriver, departures, vans, onStart }) {
+  const mine = departures.filter(d => d.driver === driver).sort((a, b) => a.time.localeCompare(b.time));
+  return (
+    <>
+      <div className="phone-head">
+        <div className="muted small">Signed in as (mock)</div>
+        <select aria-label="Driver" value={driver} onChange={e => setDriver(e.target.value)}>
+          {DRIVERS.map(d => <option key={d}>{d}</option>)}
+        </select>
+        <h1 style={{ marginTop: 10 }}>Pre-departure checks</h1>
+        <div className="muted small">{new Date().toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</div>
+      </div>
+      <div className="phone-body">
+        {mine.map(dep => {
+          const van = vans[dep.van];
+          const blocker = departures.find(o => o.van === dep.van && o.id !== dep.id && o.status === "pending" && o.time < dep.time);
+          return (
+            <div className="dep" key={dep.id} data-dep={dep.id}>
+              <div className="dep-top">
+                <div>
+                  <div className="dep-van">{van.id} <span className="muted small">{van.plate}</span></div>
+                  <div>{dep.route} · {dep.time}</div>
+                </div>
+                <StatusChip status={dep.status} />
+              </div>
+              <div className="muted small">{lastSummary(van)}</div>
+              {dep.status === "pending" && (blocker
+                ? <button disabled className="full">Available after {blocker.route} check</button>
+                : <button className="primary full" onClick={() => onStart(dep.id)}>Start check</button>)}
+              {dep.status === "blocked" && <button className="primary full" onClick={() => onStart(dep.id)}>Re-check</button>}
+              {(dep.status === "cleared" || dep.status === "damage") && <div className="small muted">Checked at {dep.checkedAt}</div>}
+            </div>
+          );
+        })}
+        {mine.length === 0 && <div className="muted">No departures today.</div>}
+      </div>
+    </>
+  );
+}
+
+function CheckScreen({ dep, van, onBack, onSubmit }) {
+  const [startedAt] = useState(() => Date.now());
+  const [answers, setAnswers] = useState(() => Object.fromEntries(SAFETY.map(s => [s.key, null])));
+  const [reasons, setReasons] = useState({});
+  const [newDamages, setNewDamages] = useState([]);
+  const [noNew, setNoNew] = useState(false);
+  const [sheet, setSheet] = useState(null);
+  const [form, setForm] = useState({ type: null, severity: null, photo: false });
+  const [dirty, setDirty] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const last = van.lastSafety;
+  const answered = SAFETY.filter(s => answers[s.key]).length;
+  const fails = SAFETY.filter(s => answers[s.key] === "fail");
+  const missingReason = fails.some(s => !(reasons[s.key] || "").trim());
+  const damageDone = noNew || newDamages.length > 0;
+  const canSubmit = answered === SAFETY.length && !missingReason && damageDone && !sheet && !submitting;
+  const newIds = new Set(newDamages.map(d => d.id));
+  const shown = [...van.damages, ...newDamages];
+
+  const touch = () => setDirty(true);
+  const setAnswer = (k, v) => { setAnswers(a => ({ ...a, [k]: v })); touch(); };
+  const confirmAll = () => { setAnswers(Object.fromEntries(SAFETY.map(s => [s.key, "ok"]))); touch(); };
+  const tapZone = key => {
+    const existing = van.damages.some(d => d.zone === key);
+    setSheet({ zone: key, step: existing ? "same" : "form" });
+    setForm({ type: null, severity: null, photo: false });
+  };
+  const saveDamage = () => {
+    setNewDamages(ds => [...ds, { id: uid("n"), zone: sheet.zone, type: form.type, severity: form.severity, photo: form.photo }]);
+    setNoNew(false);
+    setSheet(null);
+    touch();
+  };
+  const removeNew = id => { setNewDamages(ds => ds.filter(d => d.id !== id)); touch(); };
+  const back = () => {
+    if (dirty && !window.confirm("Leave this check? Your answers will be lost.")) return;
+    onBack();
+  };
+  const submit = () => {
+    if (!canSubmit) return;
+    setSubmitting(true);
+    onSubmit({ answers, reasons, newDamages, seconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)) });
+  };
+
+  return (
+    <>
+      <div className="phone-head">
+        <button className="link" onClick={back}>← Back</button>
+        <h1>{van.id} · {dep.route}</h1>
+        <div className="muted small">Departure {dep.time} · driver {dep.driver}</div>
+      </div>
+      <div className="phone-body">
+        <div className="section">
+          <h2>Vehicle <span className="tag old">Carried over</span></h2>
+          <div className="kv">
+            <span>Plate</span><span>{van.plate}</span>
+            <span>Odometer</span><span>{van.odometer.toLocaleString()} km at last check</span>
+            <span>Last check</span><span>{van.lastCheck ? `${van.lastCheck.at} by ${van.lastCheck.by} (${van.lastCheck.route})` : "First check for this van"}</span>
+          </div>
+        </div>
+
+        <div className="section" data-section="safety">
+          <h2>Safety · every departure <span className="muted small">{answered}/{SAFETY.length}</span></h2>
+          <button className="primary full" onClick={confirmAll}>Confirm all OK</button>
+          <div style={{ marginTop: 6 }}>
+            {SAFETY.map(s => {
+              const prev = last ? last[s.key] : null;
+              return (
+                <div className="safety-row" key={s.key} data-item={s.key}>
+                  <div>{s.label}<span className="hint">{prev ? `Last: ${prev === "ok" ? "OK" : "Fail"}` : "No previous answer"}</span></div>
+                  <div className="seg">
+                    <button className={`${answers[s.key] === "ok" ? "on ok" : ""}${!answers[s.key] && prev === "ok" ? " suggest" : ""}`}
+                            aria-pressed={answers[s.key] === "ok"} onClick={() => setAnswer(s.key, "ok")}>OK</button>
+                    <button className={`${answers[s.key] === "fail" ? "on fail" : ""}${!answers[s.key] && prev === "fail" ? " suggest" : ""}`}
+                            aria-pressed={answers[s.key] === "fail"} onClick={() => setAnswer(s.key, "fail")}>Fail</button>
+                  </div>
+                  {answers[s.key] === "fail" && (
+                    <input className="reason" placeholder="What's wrong? (required)" value={reasons[s.key] || ""}
+                           onChange={e => { setReasons(r => ({ ...r, [s.key]: e.target.value })); touch(); }} />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="section" data-section="damage">
+          <h2>Damage <span className="muted small">tap a zone to report</span></h2>
+          <VanDiagram damages={shown} isNew={d => newIds.has(d.id)} onZone={tapZone} active={sheet && sheet.zone} />
+          <DiagramLegend newLabel="New this check" />
+
+          {sheet && sheet.step === "same" && (
+            <div className="sheet" data-sheet="same">
+              <h3>{ZONE[sheet.zone].label} already has damage</h3>
+              <div className="small">{van.damages.filter(d => d.zone === sheet.zone).map(d => `${d.type} (${d.severity})`).join(", ")}</div>
+              <div className="row">
+                <button onClick={() => setSheet(null)}>Same as before</button>
+                <button className="primary" onClick={() => setSheet({ ...sheet, step: "form" })}>New damage</button>
+              </div>
+            </div>
+          )}
+
+          {sheet && sheet.step === "form" && (
+            <div className="sheet" data-sheet="form">
+              <h3>New damage · {ZONE[sheet.zone].label}</h3>
+              <div className="choices" aria-label="Damage type">
+                {DAMAGE_TYPES.map(t => <button key={t} aria-pressed={form.type === t} onClick={() => setForm({ ...form, type: t })}>{t}</button>)}
+              </div>
+              <div className="choices" aria-label="Severity">
+                {SEVERITIES.map(s => <button key={s} aria-pressed={form.severity === s} onClick={() => setForm({ ...form, severity: s })}>{s}</button>)}
+              </div>
+              <button onClick={() => setForm({ ...form, photo: !form.photo })}>{form.photo ? "Photo attached ✓ (placeholder)" : "Add photo"}</button>
+              <div className="row">
+                <button onClick={() => setSheet(null)}>Cancel</button>
+                <button className="primary" disabled={!form.type || !form.severity} onClick={saveDamage}>Save damage</button>
+              </div>
+            </div>
+          )}
+
+          {!sheet && newDamages.length === 0 && (
+            <button className={`full${noNew ? "" : " primary"}`} aria-pressed={noNew} style={{ marginTop: 8 }}
+                    onClick={() => { setNoNew(true); touch(); }}>
+              {noNew ? "No new damage ✓" : "No new damage"}
+            </button>
+          )}
+
+          {shown.length > 0 && (
+            <ul className="dmg-list">
+              {shown.map(d => (
+                <li key={d.id}>
+                  <span>{ZONE[d.zone].label} · {d.type} · {d.severity}{d.photo ? " · photo" : ""}</span>
+                  {newIds.has(d.id)
+                    ? <span><span className="tag new">New</span> <button className="link small" onClick={() => removeNew(d.id)}>Remove</button></span>
+                    : <span className={`tag ${d.signedOff ? "old" : "pend"}`}>{d.signedOff ? "Carried over" : "Awaiting sign-off"}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div className="sticky">
+        <div className="progress">
+          <span>Safety <b className={answered === SAFETY.length && !missingReason ? "done" : ""}>{answered}/{SAFETY.length}</b></span>
+          <span>Damage <b className={damageDone ? "done" : ""}>{damageDone ? "confirmed" : "not confirmed"}</b></span>
+        </div>
+        <button className="primary full" disabled={!canSubmit} onClick={submit}>Submit check</button>
+      </div>
+    </>
+  );
+}
+
+function ResultScreen({ check, dep, van, nextDep, onBack }) {
+  const text = {
+    cleared: ["Cleared", "Safe to depart."],
+    damage: ["Cleared · new damage reported", "Safe to depart. Dispatch will sign off the new damage."],
+    blocked: ["Blocked: do not depart", "A safety item failed. Dispatch has been notified."],
+  }[check.status];
+  const fails = SAFETY.filter(s => check.answers[s.key] === "fail");
+  return (
+    <>
+      <div className="phone-head">
+        <div className={`banner ${check.status}`} data-result={check.status}>
+          <h1>{text[0]}</h1>
+          <p>{text[1]}</p>
+        </div>
+      </div>
+      <div className="phone-body">
+        <div className="section">
+          <div className="kv">
+            <span>Vehicle</span><span>{van.id} · {dep.route}</span>
+            <span>Safety</span><span>{SAFETY.length - fails.length}/{SAFETY.length} OK{fails.length ? ` · failed: ${fails.map(f => f.label).join(", ")}` : ""}</span>
+            <span>New damage</span><span>{check.newDamageCount}</span>
+            <span>Check time</span><span data-seconds={check.seconds}>{check.seconds} s</span>
+            <span>Saved at</span><span>{check.at}</span>
+          </div>
+        </div>
+        <div className="notice">
+          Saved. This becomes the starting point for {nextDep ? `${nextDep.route} (${nextDep.time})` : "the next departure"} in {van.id}.
+        </div>
+        <button className="primary full" onClick={onBack}>Back to departures</button>
+      </div>
+    </>
+  );
+}
+
+/* ---------------- Dispatcher screen ---------------- */
+
+function DispatcherScreen({ departures, vans, checks, review, selectedId, setSelectedId, onSignOff }) {
+  const rows = departures.map(dep => {
+    const van = vans[dep.van];
+    const check = checks.find(c => c.id === dep.checkId);
+    const newDmg = van.damages.filter(d => d.checkId && d.checkId === dep.checkId && !d.signedOff);
+    const fails = check ? SAFETY.filter(s => check.answers[s.key] === "fail") : [];
+    const order = dep.status === "blocked" ? 0 : newDmg.length ? 1 : dep.status === "pending" ? 2 : 3;
+    return { dep, van, check, newDmg, fails, order };
+  }).sort((a, b) => a.order - b.order || a.dep.time.localeCompare(b.dep.time));
+
+  const checked = departures.filter(d => d.status !== "pending").length;
+  const blocked = departures.filter(d => d.status === "blocked").length;
+  const awaiting = Object.values(vans).reduce((n, v) => n + v.damages.filter(d => !d.signedOff).length, 0);
+  const sel = rows.find(r => r.dep.id === selectedId);
+  const vanAwaiting = sel ? sel.van.damages.filter(d => !d.signedOff) : [];
+
+  return (
+    <div className="desk">
+      <h1>Fleet departures · today</h1>
+      <div className="muted">Every van's last known state. Review the exceptions; you don't need to search paper or chat.</div>
+      <div className="tiles">
+        <div className="tile"><div className="label">Vans checked</div><div className="value" data-tile="checked">{checked}/{departures.length}</div></div>
+        <div className={`tile${blocked ? " bad" : ""}`}><div className="label">Blocked</div><div className="value" data-tile="blocked">{blocked}</div></div>
+        <div className={`tile${awaiting ? " warn" : ""}`}><div className="label">Damage awaiting sign-off</div><div className="value" data-tile="awaiting">{awaiting}</div></div>
+        <div className="tile"><div className="label">Review time / target</div>
+          <div className="value"><span style={{ color: review.seconds <= TARGET_REVIEW ? "var(--ok)" : "var(--bad)" }}>{fmt(review.seconds)}</span>
+            <span className="muted" style={{ fontSize: 14 }}> / {fmt(TARGET_REVIEW)}</span></div>
+        </div>
+      </div>
+      <div className="split">
+        <div className="card">
+          <table>
+            <thead><tr><th>Van</th><th>Route</th><th>Driver</th><th>Status</th><th>Checked</th><th>New damage</th><th>Safety fails</th></tr></thead>
+            <tbody>
+              {rows.map(r => {
+                const signed = r.dep.status === "damage" && r.newDmg.length === 0;
+                return (
+                  <tr key={r.dep.id} data-row={r.dep.id} className={r.dep.id === selectedId ? "sel" : ""} onClick={() => setSelectedId(r.dep.id)}>
+                    <td><b>{r.van.id}</b></td>
+                    <td>{r.dep.route}</td>
+                    <td>{r.dep.driver}</td>
+                    <td>
+                      {signed ? <StatusChip status="cleared" label="Cleared · signed off" /> : <StatusChip status={r.dep.status} />}
+                      {r.dep.status === "blocked" && <span className="release">Do not release</span>}
+                    </td>
+                    <td>{r.dep.checkedAt || "–"}</td>
+                    <td>{r.check ? r.newDmg.length : "–"}</td>
+                    <td>{r.check ? r.fails.length : "–"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="card">
+          {!sel ? <div className="empty">Select a van to see its state.</div> : (
+            <div className="detail" data-detail={sel.dep.id}>
+              <h2>{sel.van.id} · {sel.dep.route}</h2>
+              <div className="muted small">
+                {sel.check ? `Checked ${sel.check.at} by ${sel.dep.driver} in ${sel.check.seconds} s` : `Not checked yet. Last known state: ${lastSummary(sel.van)}.`}
+              </div>
+              <VanDiagram damages={sel.van.damages} isNew={d => !d.signedOff} />
+              <DiagramLegend newLabel="Awaiting sign-off" />
+              {sel.van.damages.length > 0 && (
+                <ul className="dmg-list">
+                  {sel.van.damages.map(d => (
+                    <li key={d.id}>
+                      <span>{ZONE[d.zone].label} · {d.type} · {d.severity}<span className="hint">by {d.by}, {d.at}</span></span>
+                      <span className={`tag ${d.signedOff ? "old" : "new"}`}>{d.signedOff ? "Carried over" : "New"}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {sel.fails.length > 0 && (
+                <div>
+                  <b className="small">Failed safety items</b>
+                  <ul className="fail-list">
+                    {sel.fails.map(f => <li key={f.key}>{f.label}: {sel.check.reasons[f.key]}</li>)}
+                  </ul>
+                </div>
+              )}
+              {vanAwaiting.length > 0 && (
+                <button className="primary" onClick={() => onSignOff(sel.van.id)}>Sign off damage ({vanAwaiting.length})</button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <p className="muted small">Prototype with mock data, no backend or login. Review time counts from opening this view to each sign-off. 7.3 min is the target (half the 14.6-min baseline).</p>
+    </div>
+  );
+}
+
+/* ---------------- App ---------------- */
+
+function App() {
+  const [role, setRole] = useState("driver");
+  const [driver, setDriver] = useState("Diego");
+  const [vans, setVans] = useState(INITIAL_VANS);
+  const [departures, setDepartures] = useState(INITIAL_DEPARTURES);
+  const [checks, setChecks] = useState([]);
+  const [screen, setScreen] = useState({ name: "list" });
+  const [selectedId, setSelectedId] = useState(null);
+  const [review, setReview] = useState({ seconds: 0, since: null });
+
+  function switchRole(r) {
+    setRole(r);
+    if (r === "dispatcher") setReview(v => ({ ...v, since: Date.now() }));
+  }
+
+  function handleSubmit(dep, data) {
+    const fails = Object.values(data.answers).filter(a => a === "fail").length;
+    const status = fails ? "blocked" : data.newDamages.length ? "damage" : "cleared";
+    const at = clock();
+    const check = { id: uid("c"), depId: dep.id, at, seconds: data.seconds, answers: data.answers,
+      reasons: data.reasons, newDamageCount: data.newDamages.length, status };
+    setChecks(cs => [...cs, check]);
+    setVans(vs => {
+      const v = vs[dep.van];
+      return { ...vs, [dep.van]: { ...v, lastSafety: data.answers,
+        lastCheck: { by: dep.driver, at: `Today ${at}`, route: dep.route },
+        damages: [...v.damages, ...data.newDamages.map(d => ({ ...d, by: dep.driver, at: `Today ${at}`, checkId: check.id, signedOff: false }))] } };
+    });
+    setDepartures(ds => ds.map(d => (d.id === dep.id ? { ...d, status, checkId: check.id, checkedAt: at } : d)));
+    setScreen({ name: "result", depId: dep.id, check });
+  }
+
+  function signOff(vanId) {
+    setVans(vs => ({ ...vs, [vanId]: { ...vs[vanId], damages: vs[vanId].damages.map(d => ({ ...d, signedOff: true })) } }));
+    setReview(v => {
+      const now = Date.now();
+      return { seconds: v.seconds + (v.since ? Math.round((now - v.since) / 1000) : 0), since: now };
+    });
+  }
+
+  let driverView;
+  const dep = screen.depId && departures.find(d => d.id === screen.depId);
+  if (screen.name === "check") {
+    driverView = <CheckScreen key={screen.nonce} dep={dep} van={vans[dep.van]}
+      onBack={() => setScreen({ name: "list" })} onSubmit={data => handleSubmit(dep, data)} />;
+  } else if (screen.name === "result") {
+    const nextDep = departures.find(d => d.van === dep.van && d.status === "pending" && d.id !== dep.id);
+    driverView = <ResultScreen check={screen.check} dep={dep} van={vans[dep.van]} nextDep={nextDep}
+      onBack={() => setScreen({ name: "list" })} />;
+  } else {
+    driverView = <DeparturesScreen driver={driver} setDriver={setDriver} departures={departures} vans={vans}
+      onStart={id => setScreen({ name: "check", depId: id, nonce: Date.now() })} />;
+  }
+
+  return (
+    <>
+      <div className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">RouteLogic<small>Pre-departure check · prototype</small></div>
+          <div className="roles" role="group" aria-label="Role">
+            <button aria-pressed={role === "driver"} onClick={() => switchRole("driver")}>Driver</button>
+            <button aria-pressed={role === "dispatcher"} onClick={() => switchRole("dispatcher")}>Dispatcher</button>
+          </div>
+        </div>
+      </div>
+      <div style={{ display: role === "driver" ? "block" : "none" }}>
+        <div className="phone">{driverView}</div>
+      </div>
+      <div style={{ display: role === "dispatcher" ? "block" : "none" }}>
+        <DispatcherScreen departures={departures} vans={vans} checks={checks} review={review}
+          selectedId={selectedId} setSelectedId={setSelectedId} onSignOff={signOff} />
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
