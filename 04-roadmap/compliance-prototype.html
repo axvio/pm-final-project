@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic · One-Click Compliance Checklist (Prototype)</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #dde2ea; --bg: #f4f6f9; --card: #fff;
+    --brand: #1f4fb8;
+    --ready: #1f7a4a; --ready-bg: #e2f4ea;
+    --mp: #a3263b; --mp-bg: #fbe5e8;
+    --nc: #8a5a00; --nc-bg: #fbf1d6;
+    --done: #3b4558; --done-bg: #e8ebf0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 14px; line-height: 1.45; }
+  .app { max-width: 1180px; margin: 0 auto; padding: 20px 24px 110px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .brand { font-weight: 800; color: var(--brand); letter-spacing: .3px; }
+  .user { color: var(--muted); font-size: 13px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { padding: 12px 14px; }
+  .stat .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .stat .value { font-size: 22px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); background: #fafbfc; }
+  tr:last-child td { border-bottom: none; }
+  tr.locked td { color: var(--muted); background: #fafbfc; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.ready { color: var(--ready); background: var(--ready-bg); }
+  .chip.mp { color: var(--mp); background: var(--mp-bg); }
+  .chip.nc { color: var(--nc); background: var(--nc-bg); }
+  .chip.done { color: var(--done); background: var(--done-bg); }
+  .note { display: block; font-size: 11.5px; color: var(--mp); margin-top: 2px; }
+  .nodata { color: var(--muted); font-style: italic; }
+  .edited { font-size: 10.5px; font-weight: 700; color: var(--brand); background: #e3ebfb; border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+  .thumb { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 26px; border-radius: 4px; background: #cfd6e2; color: #4a5263; font-size: 9.5px; font-weight: 700; margin-right: 6px; vertical-align: middle; }
+  .muted { color: var(--muted); }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: #fff; padding: 7px 14px; color: var(--ink); }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 700; padding: 10px 18px; }
+  button.primary:disabled { background: #aab4c6; border-color: #aab4c6; cursor: not-allowed; }
+  button.link { border: none; background: none; color: var(--brand); padding: 0; font-weight: 600; }
+  .row-actions { text-align: right; }
+  .editor td { background: #f7f9fd; }
+  .editor-grid { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; }
+  .editor label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .editor input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .footer { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(29,36,51,.06); }
+  .footer-inner { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .counts { color: var(--muted); }
+  .counts b { color: var(--ink); }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+  .success-head { padding: 20px 22px; margin-bottom: 16px; border-left: 6px solid var(--ready); }
+  .success-head h1 { font-size: 26px; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .meta div { font-size: 13px; }
+  .meta span { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+  .actions { display: flex; gap: 10px; margin-top: 16px; }
+  .section-title { font-size: 15px; margin: 18px 0 8px; }
+  .target-ok { color: var(--ready); font-weight: 700; }
+  .target-miss { color: var(--mp); font-weight: 700; }
+  .proto { margin-top: 18px; font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState } = React;
+
+const COORDINATOR = "Alex M. · Dispatch, North cluster";
+const TARGET_SECONDS = 438; // 7.3 min: half the 14.6-min baseline
+const STREETS = ["Harbour Rd", "Mill Lane", "Station St", "Kings Ave", "Oak Close", "Bridge St",
+  "Market Sq", "Elm Grove", "Quarry Rd", "Church Lane", "Riverside Dr", "Park View"];
+
+// 64 stops, 22 incomplete (~35%, matching the BUG-2061 photo failure rate)
+const ROUTE_DEFS = [
+  { id: "A", name: "Route A · North", driver: "Diego", vehicle: "Van 12", start: "08:00", offset: 0,
+    stops: 24, missing: [3, 7, 12, 16, 21], notConfirmed: [5, 14, 19], predates: 12 },
+  { id: "B", name: "Route B · East", driver: "Elena", vehicle: "Van 07", start: "08:15", offset: 4,
+    stops: 22, missing: [2, 6, 11, 15, 20], notConfirmed: [8, 13, 18], predates: null },
+  { id: "C", name: "Route C · Rural West", driver: "Priti", vehicle: "Van 03", start: "07:45", offset: 8,
+    stops: 18, missing: [4, 9, 13, 16], notConfirmed: [6, 11], predates: null },
+  { id: "D", name: "Route D · Spare van", driver: "Unassigned", vehicle: "Van 15", start: "08:00", offset: 0,
+    stops: 0, missing: [], notConfirmed: [], predates: null },
+];
+
+const pad = n => String(n).padStart(2, "0");
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fromMin = m => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+const fmtDuration = s => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+
+function buildStops(def) {
+  const stops = [];
+  for (let i = 1; i <= def.stops; i++) {
+    const delivered = toMin(def.start) + i * 14;
+    const notConfirmed = def.notConfirmed.includes(i);
+    let photos;
+    if (i === def.predates) photos = [{ time: fromMin(delivered - 30), ok: true }];
+    else if (def.missing.includes(i)) photos = [{ time: fromMin(delivered + 1), ok: false }, { time: fromMin(delivered + 3), ok: false }];
+    else if (notConfirmed) photos = [];
+    else if (i % 5 === 0) photos = [{ time: fromMin(delivered + 1), ok: false }, { time: fromMin(delivered + 2), ok: false }, { time: fromMin(delivered + 3), ok: true }];
+    else photos = [{ time: fromMin(delivered + 1), ok: true }];
+    stops.push({
+      id: `${def.id}-${pad(i)}`, seq: i,
+      address: `${10 + i * 7} ${STREETS[(i + def.offset) % STREETS.length]}`,
+      driver: def.driver, vehicle: def.vehicle,
+      deliveredAt: notConfirmed ? null : fromMin(delivered),
+      photos, edited: {}, confirmed: null,
+    });
+  }
+  return stops;
+}
+
+// FR2: Ready only if delivered in-app AND a successful photo that doesn't predate delivery.
+function proofStatus(stop) {
+  if (!stop.deliveredAt) return { key: "nc", label: "Not confirmed" };
+  const ok = stop.photos.filter(p => p.ok);
+  if (!ok.length) return { key: "mp", label: "Missing photo" };
+  const latest = ok[ok.length - 1];
+  if (latest.time && toMin(latest.time) < toMin(stop.deliveredAt)) {
+    return { key: "mp", label: "Missing photo", note: "Photo predates delivery" };
+  }
+  return { key: "ready", label: "Ready" };
+}
+
+const isOpen = s => !s.confirmed;
+const isReady = s => isOpen(s) && proofStatus(s).key === "ready";
+
+function routeCounts(stops) {
+  const ready = stops.filter(isReady).length;
+  const confirmed = stops.filter(s => s.confirmed).length;
+  return { total: stops.length, ready, confirmed, open: stops.length - ready - confirmed };
+}
+
+function StatusChip({ stop }) {
+  if (stop.confirmed) return <span className="chip done">Confirmed</span>;
+  const st = proofStatus(stop);
+  return <span><span className={`chip ${st.key}`}>{st.label}</span>{st.note && <span className="note">{st.note}</span>}</span>;
+}
+
+function PhotoCell({ stop }) {
+  const ok = stop.photos.filter(p => p.ok);
+  if (!ok.length) {
+    return <span className="nodata">No data{stop.photos.length ? ` · ${stop.photos.length} failed uploads` : ""}</span>;
+  }
+  const latest = ok[ok.length - 1];
+  return (
+    <span>
+      <span className="thumb">IMG</span>{latest.time || "manual"}
+      {stop.photos.length > 1 && <span className="muted"> · {stop.photos.length} uploads</span>}
+      {stop.edited.photo && <span className="edited">Edited</span>}
+    </span>
+  );
+}
+
+function EntryScreen({ routes, totalSeconds, recordCount, onStart }) {
+  const all = ROUTE_DEFS.map(d => routeCounts(routes[d.id]));
+  const sum = k => all.reduce((a, c) => a + c[k], 0);
+  return (
+    <div>
+      <h1>Today's Compliance</h1>
+      <p className="sub">{new Date().toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })} · proof-of-delivery check for your dispatch cluster</p>
+      <div className="summary">
+        <div className="card stat"><div className="label">Total stops</div><div className="value">{sum("total")}</div></div>
+        <div className="card stat"><div className="label">Ready</div><div className="value">{sum("ready")}</div></div>
+        <div className="card stat"><div className="label">Open</div><div className="value">{sum("open")}</div></div>
+        <div className="card stat"><div className="label">Confirmed</div><div className="value">{sum("confirmed")}</div></div>
+        <div className="card stat"><div className="label">Time today / target</div>
+          <div className="value">
+            <span className={totalSeconds <= TARGET_SECONDS ? "target-ok" : "target-miss"}>{fmtDuration(totalSeconds)}</span>
+            <span className="muted" style={{ fontSize: 14 }}> / {fmtDuration(TARGET_SECONDS)}</span>
+          </div>
+        </div>
+      </div>
+      <div className="card">
+        <table>
+          <thead><tr><th>Route</th><th>Driver</th><th>Stops</th><th>Ready</th><th>Open</th><th>Confirmed</th><th></th></tr></thead>
+          <tbody>
+            {ROUTE_DEFS.map((d, i) => {
+              const c = all[i];
+              const done = c.total > 0 && c.ready === 0 && c.open === 0;
+              return (
+                <tr key={d.id}>
+                  <td><b>{d.name}</b></td>
+                  <td>{d.driver}</td>
+                  <td>{c.total}</td>
+                  <td>{c.total ? c.ready : "–"}</td>
+                  <td>{c.total ? c.open : "–"}</td>
+                  <td>{c.total ? c.confirmed : "–"}</td>
+                  <td className="row-actions">
+                    {c.total === 0 ? <span className="muted">No stops today</span>
+                      : done ? <button onClick={() => onStart(d.id)}>View</button>
+                      : <button className="primary" onClick={() => onStart(d.id)}>Start check</button>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="proto">Saved compliance records: {recordCount} · Prototype with mock data, no backend.</p>
+    </div>
+  );
+}
+
+function ChecklistScreen({ def, stops, initialEditId, onBack, onConfirm }) {
+  const [draft, setDraft] = useState(() => stops.map(s => ({ ...s, photos: [...s.photos], edited: { ...s.edited } })));
+  const [editingId, setEditingId] = useState(initialEditId || null);
+  const [dirty, setDirty] = useState(false);
+  const [startedAt] = useState(() => Date.now());
+  const [confirming, setConfirming] = useState(false);
+
+  const c = routeCounts(draft);
+
+  function update(id, fn) {
+    setDraft(d => d.map(s => (s.id === id ? fn(s) : s)));
+    setDirty(true);
+  }
+  const setDelivered = (id, value) =>
+    update(id, s => ({ ...s, deliveredAt: value || null, edited: { ...s.edited, deliveredAt: true } }));
+  const attachPhoto = id =>
+    update(id, s => ({ ...s, photos: [...s.photos, { time: s.deliveredAt, ok: true, manual: true }], edited: { ...s.edited, photo: true } }));
+
+  function back() {
+    if (dirty && !window.confirm("You have unconfirmed edits on this route. Leave and lose them?")) return;
+    onBack();
+  }
+
+  function confirm() {
+    if (confirming) return; // FR7: ignore double clicks
+    const ids = draft.filter(isReady).map(s => s.id);
+    if (!ids.length) return;
+    setConfirming(true);
+    onConfirm(draft, ids, Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+  }
+
+  let label;
+  if (c.ready === 0 && c.open === 0) label = "All stops confirmed";
+  else if (c.ready === 0) label = "No stops ready: edit open stops";
+  else if (c.open === 0) label = `Confirm all ${c.ready} stops`;
+  else label = `Confirm ${c.ready} ready stops`;
+
+  return (
+    <div>
+      <div className="header-row">
+        <div>
+          <button className="link" onClick={back}>← Back to routes</button>
+          <h1 style={{ marginTop: 6 }}>{def.name}</h1>
+          <p className="sub" style={{ margin: 0 }}>Driver {def.driver} · {def.vehicle} · {c.total} stops</p>
+        </div>
+      </div>
+      <div className="card">
+        <table>
+          <thead>
+            <tr><th>Stop</th><th>Address</th><th>Delivered at</th><th>Driver</th><th>Vehicle</th><th>Proof photo</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            {draft.map(s => {
+              const ready = proofStatus(s).key === "ready";
+              return (
+                <React.Fragment key={s.id}>
+                  <tr className={s.confirmed ? "locked" : ""}>
+                    <td><b>{s.id}</b></td>
+                    <td>{s.address}</td>
+                    <td>{s.deliveredAt || <span className="nodata">No data</span>}{s.edited.deliveredAt && <span className="edited">Edited</span>}</td>
+                    <td>{s.driver}</td>
+                    <td>{s.vehicle}</td>
+                    <td><PhotoCell stop={s} /></td>
+                    <td><StatusChip stop={s} /></td>
+                    <td className="row-actions">
+                      {!s.confirmed && !ready && (
+                        <button className="link" onClick={() => setEditingId(editingId === s.id ? null : s.id)}>
+                          {editingId === s.id ? "Close" : "Edit"}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                  {editingId === s.id && !s.confirmed && (
+                    <tr className="editor">
+                      <td colSpan={8}>
+                        <div className="editor-grid">
+                          <label>Delivered at
+                            <input type="time" value={s.deliveredAt || ""} onChange={e => setDelivered(s.id, e.target.value)} />
+                          </label>
+                          <label>Proof photo
+                            <button onClick={() => attachPhoto(s.id)} disabled={!s.deliveredAt}
+                              title={s.deliveredAt ? "" : "Enter the delivery time first"}>
+                              Attach photo
+                            </button>
+                          </label>
+                          <span className="muted" style={{ fontSize: 12 }}>
+                            Manual entries are labelled "Edited". The stop becomes Ready once it has a delivery time and a valid photo.
+                          </span>
+                          <button onClick={() => setEditingId(null)}>Done</button>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="footer">
+        <div className="footer-inner">
+          <div className="counts"><b>{c.ready}</b> ready · <b>{c.open}</b> open · <b>{c.confirmed}</b> confirmed</div>
+          <button className="primary" disabled={c.ready === 0 || confirming} onClick={confirm}>{label}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SuccessScreen({ def, stops, result, totalSeconds, nextRouteId, onEdit, onNext, onBack }) {
+  const openStops = stops.filter(s => isOpen(s) && !isReady(s));
+  return (
+    <div>
+      <div className="card success-head">
+        <h1>{result.ids.length} stops confirmed</h1>
+        <p className="sub" style={{ margin: 0 }}>Saved to the compliance record for {def.name}, in the standard format.</p>
+        <div className="meta">
+          <div><span>Route</span>{def.name}</div>
+          <div><span>Confirmed by</span>{result.meta.by}</div>
+          <div><span>Confirmed at · method</span>{result.meta.at} · {result.meta.method}</div>
+          <div><span>Time on task (route / today)</span>
+            {fmtDuration(result.seconds)} / <span className={totalSeconds <= TARGET_SECONDS ? "target-ok" : "target-miss"}>{fmtDuration(totalSeconds)}</span>
+            <span className="muted"> (target ≤{fmtDuration(TARGET_SECONDS)})</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="section-title">Still open ({openStops.length})</h2>
+      {openStops.length === 0 ? <p className="muted">Every stop on this route is confirmed.</p> : (
+        <div className="card">
+          <table>
+            <thead><tr><th>Stop</th><th>Address</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              {openStops.map(s => (
+                <tr key={s.id}>
+                  <td><b>{s.id}</b></td>
+                  <td>{s.address}</td>
+                  <td><StatusChip stop={s} /></td>
+                  <td className="row-actions"><button className="link" onClick={() => onEdit(s.id)}>Edit</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div className="actions">
+        {nextRouteId && <button className="primary" onClick={onNext}>Next route</button>}
+        <button onClick={onBack}>Back to routes</button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [routes, setRoutes] = useState(() => Object.fromEntries(ROUTE_DEFS.map(d => [d.id, buildStops(d)])));
+  const [records, setRecords] = useState([]);
+  const [times, setTimes] = useState({});
+  const [screen, setScreen] = useState({ name: "entry" });
+
+  const totalSeconds = Object.values(times).reduce((a, b) => a + b, 0);
+  const openRoute = (routeId, editId) => setScreen({ name: "checklist", routeId, editId, nonce: Date.now() });
+
+  function handleConfirm(routeId, draft, ids, seconds) {
+    // Safety guard: re-check the Ready rule on every stop just before saving.
+    const valid = ids.filter(id => { const s = draft.find(x => x.id === id); return s && isReady(s); });
+    const meta = { by: COORDINATOR, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }), method: "bulk" };
+    const updated = draft.map(s => (valid.includes(s.id) ? { ...s, confirmed: meta } : s));
+    setRoutes(r => ({ ...r, [routeId]: updated }));
+    setRecords(rs => {
+      const existing = new Set(rs.map(r => r.stopId));
+      const fresh = valid.filter(id => !existing.has(id)).map(id => {
+        const s = updated.find(x => x.id === id);
+        const photo = s.photos.filter(p => p.ok).slice(-1)[0];
+        return { stopId: s.id, route: routeId, address: s.address, driver: s.driver, vehicle: s.vehicle,
+          deliveredAt: s.deliveredAt, photoTime: photo.time, editedFields: Object.keys(s.edited),
+          confirmedBy: meta.by, confirmedAt: meta.at, method: meta.method };
+      });
+      return [...rs, ...fresh];
+    });
+    setTimes(t => ({ ...t, [routeId]: (t[routeId] || 0) + seconds }));
+    setScreen({ name: "success", routeId, result: { ids: valid, seconds, meta } });
+  }
+
+  function nextRouteAfter(routeId) {
+    const idx = ROUTE_DEFS.findIndex(d => d.id === routeId);
+    for (let k = 1; k < ROUTE_DEFS.length; k++) {
+      const d = ROUTE_DEFS[(idx + k) % ROUTE_DEFS.length];
+      if (routes[d.id].some(isOpen)) return d.id;
+    }
+    return null;
+  }
+
+  let body;
+  if (screen.name === "checklist") {
+    const def = ROUTE_DEFS.find(d => d.id === screen.routeId);
+    body = <ChecklistScreen key={screen.nonce} def={def} stops={routes[def.id]} initialEditId={screen.editId}
+      onBack={() => setScreen({ name: "entry" })}
+      onConfirm={(draft, ids, seconds) => handleConfirm(def.id, draft, ids, seconds)} />;
+  } else if (screen.name === "success") {
+    const def = ROUTE_DEFS.find(d => d.id === screen.routeId);
+    const next = nextRouteAfter(def.id);
+    body = <SuccessScreen def={def} stops={routes[def.id]} result={screen.result} totalSeconds={totalSeconds}
+      nextRouteId={next} onEdit={id => openRoute(def.id, id)} onNext={() => openRoute(next)}
+      onBack={() => setScreen({ name: "entry" })} />;
+  } else {
+    body = <EntryScreen routes={routes} totalSeconds={totalSeconds} recordCount={records.length} onStart={id => openRoute(id)} />;
+  }
+
+  return (
+    <div className="app">
+      <div className="topbar">
+        <div className="brand">RouteLogic · Compliance</div>
+        <div className="user">{COORDINATOR}</div>
+      </div>
+      {body}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
