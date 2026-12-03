@@ -14,4 +14,4 @@ Save to the existing compliance record format, unchanged.
 
 ## Prompt-to-prototype sprint
 - **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
-- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/axvio/pm-final-project/blob/main/04-roadmap/compliance-prototype.html
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/axvio/pm-final-project/blob/main/04-roadmap/compliance-prototype-v0.1.html

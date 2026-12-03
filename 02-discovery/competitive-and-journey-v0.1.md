@@ -12,4 +12,4 @@ Why these two: your hook is about the two sides keeping each other in sync. The 
 - **The process, the 3 to 5 manual steps the user takes to get the job done:** Everything has to be entered twice, in the system and whatsapp
 - **Core frustration, the exact moment the process feels most “broken”:** if there is a app crash, then the dispatcher has to spend dedicated time on the driver to reshare the route.
 - **The evidence, a specific quote or behavior from the research that proves this:** "The app crashed mid-route and lost my remaining stops. I had to call the office to read them to me off a screen. Twenty minutes gone."
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/axvio/pm-final-project/blob/main/02-discovery/future-state-journey.html
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/axvio/pm-final-project/blob/main/02-discovery/future-state-journey-v0.1.html
