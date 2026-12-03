@@ -1,14 +1,17 @@
-# PRD & Prototype Sprint
+# PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 2 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It deepens the top feature from your `roadmap-prd-prototype.md` and feeds the **Roadmap, PRD & Prototype** slide of your Module 6 deck.
+## Pick & scope with MoSCoW
+- **The “Now” feature I’m scoping (name + one-line core description):** one-click compliance checklist
+- **My finalized Must-Haves (after overriding the AI):** Pre-fill each stop's compliance record from data RouteLogic already holds: stop, driver, vehicle, delivery status, timestamp and attached proof photo.
 
-## Responses
+Confirm all "ready" stops in one action, and resolve exceptions one by one.
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+Save to the existing compliance record format, unchanged.
+- **What I demoted from Must → Should/Won’t, and why:** Exception view: stops with complete proof are grouped as "ready", and stops with missing or failed proof are flagged at the top.
+
+## Generate your Simplified PRD
+- **One thing my PRD makes explicit that a vague brief would have missed:** edge cases and evaluation results
+
+## Prompt-to-prototype sprint
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/axvio/pm-final-project/blob/main/04-roadmap/compliance-prototype.html
