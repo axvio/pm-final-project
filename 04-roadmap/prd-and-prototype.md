@@ -12,7 +12,7 @@
   - **M5:** A dispatcher overview of every van's status, new damage and safety fails, with damage sign-off.
 - **What I demoted from Must → Should/Won't, and why:**
   - **Offline capture (Should):** depots are assumed to have signal. Rural signal gaps (UXR-06) matter for routes more than for the depot check.
-  - **"Request re-check" for dispatchers (Should):** B6 alerts cover the urgent case, a blocked van.
+  - **"Request re-check" for dispatchers (Should):** no data shows coordinators need it. A blocked van is already visible to the driver on screen and to dispatch in the overview.
   - **Four-side-view diagram (Could):** more design time and more taps than the top-down view. It would put the ≤2 min driver guardrail (target) at risk.
   - **Full carry-over of safety answers (rejected):** it would turn "no change" back into silence, which is the exact problem behind assumption A1.
 

@@ -30,9 +30,9 @@
 | | **M3:** Damage map: a top-down van diagram with tappable zones. New damage records zone, type, severity and a photo placeholder. "No new damage" is one tap. |
 | | **M4:** Submitting sets the van to Cleared, New damage or Blocked, saves a timestamped check record, and that record becomes the van's new last known state. |
 | | **M5:** Dispatcher overview: every van's status, new damage and safety fails, plus a sign-off action for new damage. |
-| **Should** | **S1:** "Same or new?" prompt when the driver taps a zone that already has damage. **S2:** B6 alert to the driver when a van is blocked or a re-check is requested. **S3:** Dispatcher "Request re-check" action. **S4:** Offline capture with later sync, since depots and rural routes can lack signal (data: UXR-06, BUG-2050). |
+| **Should** | **S1:** "Same or new?" prompt when the driver taps a zone that already has damage. **S2:** Dispatcher "Request re-check" action. **S3:** Offline capture with later sync, since depots and rural routes can lack signal (data: UXR-06, BUG-2050). |
 | **Could** | **C1:** Real camera capture with annotation. **C2:** Per-van history timeline. **C3:** Checklists configurable per vehicle type or customer. **C4:** Four-side-view diagram. **C5:** Driver signature. |
-| **Won't (now)** | Proof-of-delivery changes · route assignment changes · Core Dispatch board changes · AI damage detection · telematics integration · maintenance ticketing · B2, B3, B4 and B9 · login. |
+| **Won't (now)** | Proof-of-delivery changes · route assignment changes · Core Dispatch board changes · AI damage detection · telematics integration · maintenance ticketing · B2, B3, B4, B6 and B9 · login. |
 
 ### User stories
 
@@ -123,7 +123,7 @@ The template asks for exactly 3 screens. They're the driver's mobile flow. The d
 - **Route assignment and Core Dispatch board changes.** The board is guardrail territory.
 - **AI damage detection** from photos, and **telematics integration** (automatic odometer, fuel, fault codes).
 - **Maintenance or workshop ticketing** for blocked vans.
-- **B2, B3, B4 and B9:** later roadmap items.
+- **B2, B3, B4, B6 and B9:** later roadmap items. B6 (driver alerts) isn't needed for the check, because a blocked van already shows on the driver's screen and on the dispatcher overview.
 - **Login and user management.**
 
 ### Edge cases

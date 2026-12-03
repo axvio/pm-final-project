@@ -10,7 +10,7 @@ _A concise overview of your launch plan: channels, launch size, and overall stra
 
 > **Labelling rule:** **(data: source)** = input data, **(target)** / **(assumption)** = ours.
 
-**Feature:** Mobile Pre-Departure Check (B1) with Driver Alert Notifications (B6). Drivers check the van on mobile, starting from its last known state, and coordinators review only the exceptions. See [prd.md](../04-roadmap/prd.md) and [predeparture-prototype.html](../04-roadmap/predeparture-prototype.html).
+**Feature:** Mobile Pre-Departure Check (B1). Drivers check the van on mobile, starting from its last known state, and coordinators review only the exceptions. See [prd.md](../04-roadmap/prd.md) and [predeparture-prototype.html](../04-roadmap/predeparture-prototype.html).
 
 **Goal: adoption, not awareness.** Pilot drivers replace the paper checklist with the in-app check (assumption A1), so coordinator compliance time falls from 14.6 min (data: Snapshot 2) toward ≤7.3 min (target). The longer-term aim is retention, because 4 of 5 churning accounts cite complexity (data: Snapshot 3).
 
@@ -26,7 +26,6 @@ _A concise overview of your launch plan: channels, launch size, and overall stra
 1. **Owned, in-app:**
    - a first-run walkthrough on the driver's phone the first time they open a van
    - a banner on the dispatcher overview
-   - a B6 alert when a van is blocked
 2. **Owned, depot:**
    - a 15-minute briefing by the CS lead at each pilot depot
    - a QR poster and a laminated one-page card where vans are collected

@@ -155,8 +155,6 @@
   const FEATURES = [
     { id: "B1", lane: "now", name: "Mobile Pre-Departure Check", q: "mp", value: 5, effort: 4,
       rationale: "The initiative itself: carried-over vehicle state, one-tap \"no change\", van damage map and dispatcher overview. Targets 14.6 → ≤7.3 min." },
-    { id: "B6", lane: "now", name: "Driver Alert Notifications", q: "fi", value: 3, effort: 2,
-      rationale: "Re-aimed: a block or re-check request from dispatch reaches the driver before they leave. Cheap." },
     { id: "B4", lane: "next", name: "Mobile-First Coordinator Dashboard", q: "mp", value: 4, effort: 5,
       rationale: "Brings B1's dispatcher overview to coordinators in the yard. Build once B1 shows which exceptions matter; watch the Core Dispatch CSAT guardrail." },
     { id: "B3", lane: "next", name: "Shift Handoff Wizard", q: "ts", value: 3, effort: 3,
@@ -165,6 +163,8 @@
       rationale: "B1 creates a per-vehicle check history worth exporting for audits. Waits until the pilot proves the data." },
     { id: "B2", lane: "later", name: "Smart Daily Report Auto-Fill", q: "ts", value: 3, effort: 4,
       rationale: "Real gap (+6.7 min, 18% reach, CSAT 1.3) but costly, and it may improve as earlier steps speed up." },
+    { id: "B6", lane: "later", name: "Driver Alert Notifications", q: "fi", value: 2, effort: 2,
+      rationale: "Not needed for the check: a blocked driver already sees it on screen and dispatch sees it in the overview. Its interview evidence (UXR-02) is about route-change alerts, which is out of scope." },
     { id: "B5", lane: "cut", name: "Step Progress Indicator", q: "fi", value: 2, effort: 1,
       rationale: "Coordinators drop off because steps are slow, not because they're lost." },
     { id: "B7", lane: "cut", name: "Contextual AI ETA Display", q: "fi", value: 1, effort: 2,

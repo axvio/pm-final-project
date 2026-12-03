@@ -24,7 +24,7 @@
 | B3 Shift Handoff Wizard | 3 | 3 | Time Sinker | Next | Second-largest gap (+6.8 min, 31% reach, data: Snapshot 2). Borderline: carried-over vehicle state from B1 makes it cheaper and more valuable after the pilot. |
 | B4 Mobile-First Coordinator Dashboard | 4 | 5 | Major Project | Next | Extends B1's dispatcher overview to coordinators in the yard. Too big for the pilot, so build it once B1 shows which exceptions matter. Watch the Core Dispatch CSAT guardrail. |
 | B5 Step Progress Indicator | 2 | 1 | Fill-In | Cut | Coordinators drop off because steps are slow, not because they're lost. B1's checklist already shows its own progress. |
-| B6 Driver Alert Notifications | 3 | 2 | Fill-In | Now | Re-aimed: tells the driver when a van is blocked or dispatch requests a re-check, closing the loop B1 opens. It doesn't move coordinator time directly. Cheap. |
+| B6 Driver Alert Notifications | 2 | 2 | Fill-In | Later | Not needed for the check: a driver whose safety item fails already sees "Blocked: do not depart" on screen, and dispatch sees it in the overview (M5). The only interview behind it (data: UXR-02) is about route-change alerts, which is sync and out of scope. It doesn't move coordinator time or driver check time. |
 | B7 Contextual AI ETA Display | 1 | 2 | Fill-In | Cut | Unrelated to vehicle checks, with 11% driver adoption (data: Snapshot 1), and it clutters the screen the guardrail protects. |
 | B8 Fleet Analytics Manager View | 1 | 4 | Time Sinker | Cut | A Sales request. Reporting already rates 4.5 with managers (data: Snapshot 3). |
 | B9 Compliance Audit Trail Export | 3 | 2 | Fill-In | Later | Value up from 2: B1 creates a per-vehicle check history worth exporting for regulatory audits. It still doesn't cut coordinator time, so it waits until the pilot proves the data. |
@@ -33,7 +33,6 @@
 ## Roadmap
 ### NOW, Pilot (2-week baseline + 3 weeks, dispatch clusters covering 10% of drivers)
 - **B1 Mobile Pre-Departure Check:** carried-over vehicle state, one-tap "no change", a van damage map and a dispatcher overview. It targets 14.6 → ≤7.3 min.
-- **B6 Driver Alert Notifications:** a block or re-check request reaches the driver before they leave. Cheap.
 - **Before launch:** about 5 driver and coordinator interviews plus depot observation to validate assumption A1. If the checklist turns out not to be a vehicle check, re-scope before building.
 
 ### NEXT, GA Release (weeks 6–9)
@@ -43,6 +42,7 @@
 ### LATER, backlog
 - **B9 Compliance Audit Trail Export:** exports the vehicle check history for audits once the pilot proves the data is complete.
 - **B2 Smart Daily Report Auto-Fill:** a real gap but costly, and it may improve on its own.
+- **B6 Driver Alert Notifications:** no role in the check itself. Revisit only if the pilot shows departures leaving without a check; a "check not done" reminder is an untested assumption.
 
 ### ✂ Cut List
 - **B5 Step Progress Indicator:** slowness, not navigation, causes the drop-off.
