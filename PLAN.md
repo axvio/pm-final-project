@@ -142,10 +142,11 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Answer the 4 prompts.
 - **Output:** `01-product-thinking/routelogic-mindmap.md` holds the V3 map with one-tap close-out under Now, plus the V1 baseline in its appendix. `strategic-map.md` answers the 4 prompts.
 
-### Step 3 · Module 1, problem hook → `01-product-thinking/problem-hook.md`
+### Step 3 · Module 1, problem hook → `01-product-thinking/problem-hook.md` · Done (draft, to review)
 - Write in order: crisis (NPS, churn, 31 min: data) → moment of misery (Diego, data: UXR-01) → hook → value proposition → self-review → draft hypothesis.
 - Show how the driver's problem reaches coordinators and churn: drivers text the dispatcher instead of closing out the stop (data: UXR-01), and the board can't be trusted (data: BUG-2072, UXR-09). The link to churn is (assumption).
 - **Done when:** the self-review answers yes to all 3 questions, with caveats labelled.
+- **Output:** v0.3 hook on one-tap close-out. The self-review answers yes for the driver and partly for the coordinator: dashboard lag (data: BUG-2072) can keep drivers texting, so it's named as a risk, not fixed.
 
 ### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md`
 - Re-run the synthesis on the Step 0 evidence.
