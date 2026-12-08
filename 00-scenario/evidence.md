@@ -1,8 +1,9 @@
 # Evidence base: RouteLogic (Scenario 2)
 
-> Course input data, copied verbatim. Everything in sections 1–2 is fact: cite it as (data: UXR-xx) or (data: BUG-xxxx).
-> Section 3 is our index and analysis, not course data.
-> Still missing: Snapshots 1–3, the backlog B1–B10 and the course PRD template.
+> Course input data, copied verbatim. Everything in sections 1–3 is fact: cite it as (data: UXR-xx), (data: BUG-xxxx) or (data: B1).
+> Section 4 is our index and analysis, not course data.
+> The course PRD template is in [`prd-template.md`](./prd-template.md).
+> Still missing: Snapshots 1–3.
 
 ## 1. User research notes
 
@@ -57,7 +58,22 @@
 | BUG-2085 | Low | GPS pin drifts up to 200m in dense urban areas, causing incorrect "arrived at stop" auto-detection. |
 | BUG-2090 | Low | New-user onboarding tutorial cannot be re-opened after first launch; no in-app help for "report failed delivery." |
 
-## 3. Index: who feels which pain (our grouping)
+## 3. Backlog: Scenario B · RouteLogic Velocity
+
+| # | Feature | What it does | Origin |
+|---|---|---|---|
+| B1 | One-Click Compliance Checklist | Collapse the 14.6-min compliance step into a smart pre-filled form | M3 Data |
+| B2 | Smart Daily Report Auto-Fill | AI auto-populates the daily report; review & submit in one click | M3 Data |
+| B3 | Shift Handoff Wizard | Guided handoff flow, saves ~6.8 min/day | M2 UXR |
+| B4 | Mobile-First Coordinator Dashboard | Core dispatch/compliance/handoff in 2 taps | M2 Journey |
+| B5 | Step Progress Indicator | Show where you are in the dispatch workflow | M3 Funnel |
+| B6 | Driver Alert Notifications | Push alerts on route changes/compliance flags | M2 Interview |
+| B7 | Contextual AI ETA Display | Surface predictive ETA inline (current adoption 11%) | M3 Adoption |
+| B8 | Fleet Analytics Manager View | Exec dashboard with drill-down | Sales |
+| B9 | Compliance Audit Trail Export | One-click PDF for regulatory audits | Legal/CS |
+| B10 | In-App Coordinator Training | Guided onboarding for new Coordinators | CS |
+
+## 4. Index: who feels which pain (our grouping)
 
 | Theme | Persona | Pain (data) | Sources |
 |---|---|---|---|
@@ -75,3 +91,11 @@
 - No note or bug report mentions vehicle checks, pre-departure checks, compliance or shift handoff.
 - Every count here is small and qualitative: 12 notes, 10 bugs and one focus group of 7. The only rates are ~35% upload failure (BUG-2061), 5 of 7 drivers keeping paper (UXR-12) and "maybe 5%" of features used (UXR-04).
 - The two upload-failure figures disagree: ~35% (BUG-2061) vs "half fail" (UXR-07). Use the bug report's figure; the quote is an estimate.
+
+**Backlog against the notes and bugs (fact, from comparing sections 1–3):**
+- No backlog item targets the top driver complaints: 3-tap "mark delivered" (BUG-2055), failed photo uploads (BUG-2061), routing quality (BUG-2068), crashes (BUG-2031) or offline mode (BUG-2050).
+- B1 says what the compliance step costs (14.6 min) but not what the checklist contains.
+- B3's origin is "M2 UXR", yet none of UXR-01–12 mentions shift handoff.
+- B6 matches UXR-02 and BUG-2044 (route changes take 8–15 min, no push notification).
+- B4 and B10 target coordinators. The navigation and onboarding pain in UXR-08, UXR-11 and BUG-2079 comes from drivers.
+- The backlog's 14.6 min (B1), ~6.8 min (B3) and 11% (B7) match the Snapshot figures quoted in v0.1/v0.2. The Snapshots themselves still need checking.
