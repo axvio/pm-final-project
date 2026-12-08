@@ -154,9 +154,10 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Keep the critique that the AI rated routing only Medium (data: `ai-synthesis-v0.2.md`). "A bad route costs an hour" is (assumption).
 - **Output:** fresh run on sections 1–2 of `evidence.md`. It caught BUG-2055 but ranked it High, below the crash (BUG-2031). AI errors: severity copied from bug labels, and single quotes turned into general facts. The prompt is in the appendix.
 
-### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + journey HTML
+### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + journey HTML · Done (draft, to review)
 - Follow the driver through one stop: persona → goal → friction → tools → 3–5 manual steps → the broken moment (close-out) → a real quote (UXR-01) → a future-state map.
 - **Done when:** the evidence field quotes an interview note, not an assumption.
+- **Output:** one stop, today vs future. The evidence field quotes UXR-01 and BUG-2055. The map is `02-discovery/future-state-journey.html`, with 4 stages: hand over, one tap with the photo kept, a status instead of a text, repeated ~30 times. Dashboard lag (BUG-2072) and photo failures (BUG-2061) are out of scope.
 
 ### Step 6 · Module 3, hypothesis and metrics → `03-analytics/hypothesis-and-metrics.md`
 - Test the hook against Snapshots 1–3.
