@@ -33,6 +33,15 @@ ___
 - In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights and download your presentation as an HTML file.
 - You have **7 days** from the day your cohort ends to submit your presentation and the link to this repo on the learning platform.
 
+## Versions
+
+The unsuffixed files are the **working version (v0.3)**, started from blank templates. Earlier iterations sit next to them and are kept for reference only:
+
+- `-v0.1`: first pass (dispatcher–driver sync, then proof-of-delivery compliance).
+- `-v0.2`: mobile pre-departure vehicle check, including the PRD (`prd-v0.2.md`), mindmap, journey map, roadmap and prototype HTML.
+
+The step-by-step plan for v0.3 is in [PLAN.md](./PLAN.md).
+
 ## Repo structure
 
 ```
