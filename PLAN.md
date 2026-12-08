@@ -159,12 +159,13 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - **Done when:** the evidence field quotes an interview note, not an assumption.
 - **Output:** one stop, today vs future. The evidence field quotes UXR-01 and BUG-2055. The map is `02-discovery/future-state-journey.html`, with 4 stages: hand over, one tap with the photo kept, a status instead of a text, repeated ~30 times. Dashboard lag (BUG-2072) and photo failures (BUG-2061) are out of scope.
 
-### Step 6 · Module 3, hypothesis and metrics → `03-analytics/hypothesis-and-metrics.md`
+### Step 6 · Module 3, hypothesis and metrics → `03-analytics/hypothesis-and-metrics.md` · Done (draft, to review)
 - Test the hook against Snapshots 1–3.
 - **Primary metric:** close-out time per stop. Baseline from the 2-week baseline; the 4 s extra per stop is (assumption: A6). Set the target after the baseline.
 - **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target).
 - **Decision window:** 2-week baseline + 3-week pilot on 10% of drivers (target, carried over from v0.2), with scale, pivot and kill rules.
 - **Gate:** if the data contradicts the hook, or the baseline shows a saving of 1 s or less per stop (A6 false), go back to Step 1.
+- **Output:** the Snapshots neither confirm nor contradict the hook, because none measures close-out, so the gate isn't triggered. Core Dispatch is read as not covering close-out (assumption: A12). Rules (target, proposed): scale at ≥4 s saved per stop with guardrails held; pivot at 1–4 s by extending to "start route" (BUG-2079); kill at ≤1 s or a guardrail breach.
 
 ### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + roadmap HTML
 - Anchors = the golden thread.
