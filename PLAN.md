@@ -14,14 +14,15 @@
 |---|---|---|
 | Scenario brief | `00-scenario/Scenario2.txt` | In the repo |
 | Working rules | `.github/copilot-instructions.md` | In the repo |
-| Interview notes UXR-01–12, bug reports BUG-2031–2090, Snapshots 1–3 | none | **Not in the repo.** Only quoted in the v0.1/v0.2 files |
+| Interview notes UXR-01–12, bug reports BUG-2031–2090 | `00-scenario/evidence.md` | In the repo, verbatim |
+| Snapshots 1–3 | none | **Not in the repo.** Only quoted in the v0.1/v0.2 files |
 | Backlog B1–B10 | `04-roadmap/roadmap-prd-prototype-v0.2.md` | Names and scores only; original course descriptions not in the repo |
 | AI synthesis, mindmap | `02-discovery/ai-synthesis-v0.2.md`, `01-product-thinking/routelogic-mindmap-v0.2.md` | Use as reference |
 | Pilot design, guardrails, PRD structure, evals | `03-analytics/hypothesis-and-metrics-v0.2.md`, `04-roadmap/prd-v0.2.md` | Reuse the structure, not the content |
 
 ## 2. Evidence already quoted in the repo
 
-All of it is (data), as quoted in the v0.1/v0.2 files. The raw sources aren't in the repo, so check each number again in Step 0.
+All of it is (data). The interview and bug figures below have been checked against `00-scenario/evidence.md` and match. The Snapshot figures are still only quoted from the v0.1/v0.2 files, so check them once the Snapshots are added.
 
 - **Snapshot 1, adoption:**
   - Compliance Checklist used daily by 64% of drivers and 77% of coordinators.
@@ -53,7 +54,7 @@ All of it is (data), as quoted in the v0.1/v0.2 files. The raw sources aren't in
   - Drivers and dispatchers work around the app with WhatsApp, screenshots and paper manifests; 5 of 7 drivers keep paper (UXR-02, UXR-06, UXR-12).
   - An enterprise account is evaluating a rival that "just does routing well" (UXR-04), and a renewal is "at risk" (UXR-10).
 - **Gaps (fact):**
-  - No interview or bug report mentions vehicle or pre-departure checks.
+  - No interview or bug report mentions vehicle or pre-departure checks, compliance or shift handoff (`evidence.md`).
   - The data never says what the Compliance Checklist contains.
 
 ## 3. Lessons from v0.1 and v0.2
@@ -81,7 +82,7 @@ All of it is (data), as quoted in the v0.1/v0.2 files. The raw sources aren't in
 ## 5. Steps
 
 ### Step 0 · Evidence base
-- Import the raw interview notes, bug reports, Snapshots 1–3, the B1–B10 backlog and the course PRD template into `00-scenario/evidence.md`.
+- Interview notes and bug reports are in `00-scenario/evidence.md`. Still to add: Snapshots 1–3, the B1–B10 backlog and the course PRD template.
 - Table columns: ID · persona · pain · number · source.
 - **Done when:** every number in section 2 points to a line in that file.
 
@@ -94,7 +95,7 @@ Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data:
 | B. Pre-departure check (v0.2) | None | Same compliance data | B1, reframed | Reject: rests on A1 (assumption) |
 | C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09 | Contradicted: Core Dispatch CSAT 4.1–4.3 | B6 only | Reject |
 | D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach | None | Bold alternative. Needs a case for adding it to the backlog. |
-| E. Shift handoff | None quoted in the repo | 6.8 min over benchmark, 31% reach | B3 | Check the raw notes first |
+| E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 6.8 min over benchmark, 31% reach | B3 | Weak: snapshot data only |
 | F. Crash and offline reliability | BUG-2031, BUG-2050, UXR-03, UXR-06 | None | None | A must-fix, not the initiative |
 
 - **Output:** a short decision note covering the problem, why it was chosen, what was rejected, and the one assumption with its test.
