@@ -195,7 +195,12 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Publish it with GitHub Pages or Netlify Drop (GitHub shows `.html` files as source code), and link it in `prd-and-prototype.md`.
 - **Done when:** the test targets pass and the PRD matches what was built.
 
-## 6. Before Module 5
+### Step 10 · Module 5, experimentation plan → `05-experimentation/experimentation-plan.md` · Skipped
+- Out of scope for v0.3. Leave the file as the blank template.
+- The pilot's scale, pivot and kill rules stay in Step 6 (Module 3).
+- The Final Presentation Generator still reads this file for its Validation slide (data: Module 6 generator page), so that card will show as "still the template".
+
+## 6. Before Module 6
 - Check the golden thread across the 8 deliverable files.
 - Check that all links work.
 - Check that every number is labelled.
