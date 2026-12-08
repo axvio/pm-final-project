@@ -60,16 +60,17 @@ All of it is (data), checked against `00-scenario/evidence.md`. Full tables are 
 - **Gaps (fact):**
   - No interview or bug report mentions vehicle or pre-departure checks, compliance or shift handoff (`evidence.md`).
   - The data never says what the Compliance Checklist contains.
+  - No Snapshot measures stop close-out time or taps. The 2-week baseline has to.
 
 ## 3. Lessons from v0.1 and v0.2
 
 - **The problem changed 3 times** (dispatcher–driver sync → proof of delivery → pre-departure check). Each time it was chosen in Module 1, before the Module 3 data was checked.
   - **Sync:** contradicted by Core Dispatch CSAT of 4.1–4.3 (data: Snapshot 3).
   - **Proof of delivery and pre-departure check:** both depend on what the Compliance Checklist contains, which the data never says.
-- **v0.2 rests on one untested assumption,** A1: vehicle checks happen on paper and in chat (assumption).
+- **v0.2 rests on one untested assumption,** v0.2-A1: vehicle checks happen on paper and in chat (assumption). Not the same as A1 in `evidence.md`, section 6.
 - **Keep from v0.1/v0.2:**
   - the labelling rule
-  - one primary metric on one workflow step
+  - one primary metric on one step
   - two guardrails, one on driver effort
   - scale, pivot and kill rules, plus a 2-week baseline
   - the self-review, decision log and test targets ("evals")
@@ -89,14 +90,14 @@ All of it is (data), checked against `00-scenario/evidence.md`. Full tables are 
 - **Done.** Interview notes, bug reports, the B1–B10 backlog and Snapshots 1–3 are in `00-scenario/evidence.md`; the PRD template is in `00-scenario/prd-template.md`.
 - Every number in section 2 points to that file.
 
-### Step 1 · Choose the problem (gate)
-Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data: Snapshot 3).
+### Step 1 · Choose the problem (gate) · Done
+Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data: Snapshot 3). Hours per month are from the table below (assumptions A1–A11).
 
 | Candidate | Interview / bug evidence (data) | Snapshot evidence (data) | Backlog | Call |
 |---|---|---|---|---|
-| **A. Stop close-out and proof of delivery, which feed the compliance step** | UXR-01, UXR-07, UXR-12, BUG-2055, BUG-2061 | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | None directly. B1 only if close-out feeds compliance (assumption) | **Recommended.** The pain is backed by data, but no backlog item targets it. The link to the Compliance Checklist is (assumption). |
-| B. Pre-departure check (v0.2) | None | Same compliance data | B1, reframed | Reject: rests on A1 (assumption) |
-| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Contradicted: Core Dispatch CSAT 4.1–4.3 | B6 | Reject |
+| **A. Stop close-out: "mark delivered" takes 3 taps on 3 screens** | UXR-01, UXR-12, BUG-2055 | None. Gap: close-out time is measured in the 2-week baseline | None. Needs a new item | **Chosen.** 700 h a month (assumption: A6), the largest pool of lost time. See Decision. |
+| B. Pre-departure check (v0.2) | None | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | B1, reframed | Reject: rests on v0.2-A1 (assumption). Compliance costs 97–156 h a month |
+| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Core Dispatch CSAT 4.1–4.3 | B6 | **Runner-up.** High CSAT, but reassignment delays cost 140–525 h a month (assumption: A2) |
 | D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach; Velocity pilot already +34% | None | Bold alternative. Needs a case for adding it to the backlog. |
 | E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 11.3 vs 4.5 min, 31% reach | B3 | Weak: snapshot data only |
 | F. Crash and offline reliability | BUG-2031, BUG-2050, UXR-03, UXR-06 | None | None | A must-fix, not the initiative |
@@ -104,38 +105,73 @@ Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data:
 - **Output:** a short decision note covering the problem, why it was chosen, what was rejected, and the one assumption with its test.
 - **Done when:** the chosen problem has both interview and snapshot data, or the gap is labelled (assumption) with a validation plan.
 
+#### Time lost per problem, per month
+
+Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops per route (assumption: A3), 21 working days (assumption: A4). Assumptions are in `00-scenario/evidence.md`, section 6. Rows overlap, and driver and coordinator hours cost different amounts, so don't add them up.
+
+| # | Problem | Source (data) | Hours lost per month | Basis | Whose time |
+|---|---|---|---|---|---|
+| 1 | "Mark delivered" takes 3 taps on 3 screens | BUG-2055, UXR-01 | **700 h** (175 h per extra second per stop) | assumption: A6, 4 s | Driver |
+| 2 | "Start route" buried 2–3 levels deep | BUG-2079, UXR-11 | **525 h** | assumption: A7, 3 s × 30 uses a day | Driver. Partly overlaps #1 |
+| 3 | Coordinators' manual workarounds, all causes | Snapshot 3 | **542 h** | data: 31 min a day × 50 coordinators | Coordinator. Overlaps #7 and #9–12 |
+| 4 | Reassigned route takes 8–15 min to reach the driver | BUG-2044, UXR-02 | **140–525 h** | assumption: A2, 1–2 drivers per coordinator a day | Driver, on an outdated route |
+| 5 | Proof-of-delivery photos fail silently (~35% on weak signal) | BUG-2061, UXR-07 | **368 h** | assumptions: A8, A9 | Driver |
+| 6 | Route ignores closures; drivers override it | BUG-2068, UXR-05 | **175 h** | assumption: A10 | Driver |
+| 7 | Compliance step, 11.6 min over benchmark | Snapshot 1, Snapshot 2 | **97–156 h** | data: 48–77% of coordinators | Coordinator |
+| 8 | Crash past ~40 stops loses the route | BUG-2031, UXR-03 | **140 h** | assumption: A11, 2% of drivers a day | Driver. Office time to read stops back not counted |
+| 9 | Route assignment, 4.2 min over benchmark | Snapshot 2 | 52 h | data: 71% reach | Coordinator |
+| 10 | Shift handoff, 6.8 min over benchmark | Snapshot 2 | 37 h | data: 31% reach | Coordinator |
+| 11 | Daily report, 6.7 min over benchmark | Snapshot 2 | 21 h | data: 18% reach | Coordinator |
+| 12 | Opening the app and fleet view, 0.5 min over benchmark | Snapshot 2 | 8 h | data: 94% reach | Coordinator |
+| 13 | Offline blank route, dashboard lag, GPS drift, onboarding | BUG-2050, BUG-2072, BUG-2085, BUG-2090 | Can't size | No time cost in the data | Driver, coordinator |
+
+#### Decision
+
+- **Chosen: #1, "mark delivered" takes 3 taps on 3 screens** (data: BUG-2055, UXR-01). It's the largest pool of lost time at 700 h a month (assumption: A6), it happens at every stop for every driver, and BUG-2055 calls it the top frontline complaint (data).
+- **Possible extension later: #2, "start route" buried** (data: BUG-2079, UXR-11). Same users, same cause (core actions too deep), so the same fix may cover both.
+- **Golden thread** (worded the same in every file):
+  - **Persona:** the driver (Diego, data: UXR-01) is primary. The coordinator benefits second: fewer texts from drivers and a board they can trust (assumption, linked by UXR-01 and BUG-2072).
+  - **Moment of misery:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand." (data: UXR-01)
+  - **Primary metric:** close-out time per stop, from the 2-week baseline (target set after the baseline).
+  - **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target), so one tap mustn't skip the photo.
+- **Key assumption: A6, 4 s extra per stop.** Test: time 5 drivers on the current flow against a one-tap prototype. If it's 1 s, #1 drops to 175 h a month, level with the compliance step (#7), and the choice should be revisited.
+- **Gap:** the Snapshots don't measure close-out time, so the 2-week baseline must capture it. The link to coordinator pain (drivers text the dispatcher instead, data: UXR-01) still needs to be shown.
+
 ### Step 2 · Module 1, strategic map → `01-product-thinking/strategic-map.md`
 - Run the AI in 3 passes: a raw feature list first, then add jobs to be done, effort/impact and retention. Reference: `routelogic-mindmap-v0.2.md`.
 - Answer the 4 prompts.
 
 ### Step 3 · Module 1, problem hook → `01-product-thinking/problem-hook.md`
-- Write in order: crisis (NPS, churn, 31 min: data) → moment of misery (one persona, one quote) → hook → value proposition → self-review → draft hypothesis.
+- Write in order: crisis (NPS, churn, 31 min: data) → moment of misery (Diego, data: UXR-01) → hook → value proposition → self-review → draft hypothesis.
+- Show how the driver's problem reaches coordinators and churn: drivers text the dispatcher instead of closing out the stop (data: UXR-01), and the board can't be trusted (data: BUG-2072, UXR-09). The link to churn is (assumption).
 - **Done when:** the self-review answers yes to all 3 questions, with caveats labelled.
 
 ### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md`
 - Re-run the synthesis on the Step 0 evidence.
-- Name 3 red flags that lead to the chosen problem, and 2 AI errors.
+- Name 3 red flags that lead to the chosen problem (BUG-2055), and 2 AI errors.
 - Keep the critique that the AI rated routing only Medium (data: `ai-synthesis-v0.2.md`). "A bad route costs an hour" is (assumption).
 
 ### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + journey HTML
-- Persona → goal → friction → tools → 3–5 manual steps → the broken moment → a real quote → a future-state map.
+- Follow the driver through one stop: persona → goal → friction → tools → 3–5 manual steps → the broken moment (close-out) → a real quote (UXR-01) → a future-state map.
 - **Done when:** the evidence field quotes an interview note, not an assumption.
 
 ### Step 6 · Module 3, hypothesis and metrics → `03-analytics/hypothesis-and-metrics.md`
 - Test the hook against Snapshots 1–3.
-- **Primary metric:** the time and reach of one workflow step.
-- **Guardrails:** Core Dispatch CSAT ≥4.0 (target), plus a cap on driver effort (target).
+- **Primary metric:** close-out time per stop. Baseline from the 2-week baseline; the 4 s extra per stop is (assumption: A6). Set the target after the baseline.
+- **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target).
 - **Decision window:** 2-week baseline + 3-week pilot on 10% of drivers (target, carried over from v0.2), with scale, pivot and kill rules.
-- **Gate:** if the data contradicts the hook, go back to Step 1.
+- **Gate:** if the data contradicts the hook, or the baseline shows a saving of 1 s or less per stop (A6 false), go back to Step 1.
 
 ### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + roadmap HTML
 - Anchors = the golden thread.
-- Score B1–B10 on value and effort. Effort is an assumption (no engineering input).
+- Add a new backlog item, "One-tap close-out" (origin: BUG-2055, UXR-01), and make the case for it: no item in B1–B10 targets it.
+- Score it and B1–B10 on value and effort. Effort is an assumption (no engineering input).
 - Apply one quadrant rule throughout.
-- Sort into Now (one feature), Next, Later and Cut, each tied to the primary metric.
+- Sort into Now (one-tap close-out), Next ("start route" on the home screen, BUG-2079), Later and Cut, each tied to the primary metric.
 
 ### Step 8 · Module 4, MoSCoW and PRD → `04-roadmap/prd-and-prototype.md` + `04-roadmap/prd.md`
-- MoSCoW (Must / Should / Could / Won't) on the Now feature. Record what you overrode in the AI's list, and why.
+- MoSCoW (Must / Should / Could / Won't) on one-tap close-out. Record what you overrode in the AI's list, and why.
+- The photo step stays in the flow (guardrail).
 - Fill in `04-roadmap/prd.md`, following the course template's section order:
   - **Big Picture:** vision, press release, success metric, guardrail (list both of ours in that one field)
   - **Details:** user stories, 3 screens, 5–8 functional requirements (data: PRD template), smart behaviours (situation → outcome), technical constraints (useState only, mock data, no backend)
