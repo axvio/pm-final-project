@@ -15,34 +15,37 @@
 | Scenario brief | `00-scenario/Scenario2.txt` | In the repo |
 | Working rules | `.github/copilot-instructions.md` | In the repo |
 | Interview notes UXR-01–12, bug reports BUG-2031–2090 | `00-scenario/evidence.md` | In the repo, verbatim |
-| Snapshots 1–3 | none | **Not in the repo.** Only quoted in the v0.1/v0.2 files |
+| Snapshots 1–3 | `00-scenario/evidence.md`, screenshots in `00-scenario/snapshots/` | In the repo, transcribed |
 | Backlog B1–B10 | `00-scenario/evidence.md` | In the repo, verbatim |
 | Course PRD template | `00-scenario/prd-template.md` | In the repo, verbatim. Working copy: `04-roadmap/prd.md` |
 | AI synthesis, mindmap | `02-discovery/ai-synthesis-v0.2.md`, `01-product-thinking/routelogic-mindmap-v0.2.md` | Use as reference |
 | Pilot design, guardrails, PRD structure, evals | `03-analytics/hypothesis-and-metrics-v0.2.md`, `04-roadmap/prd-v0.2.md` | Reuse the structure, not the content |
 
-## 2. Evidence already quoted in the repo
+## 2. Key evidence
 
-All of it is (data). The interview and bug figures below have been checked against `00-scenario/evidence.md` and match. The Snapshot figures are still only quoted from the v0.1/v0.2 files, so check them once the Snapshots are added.
+All of it is (data), checked against `00-scenario/evidence.md`. Full tables are there.
 
 - **Snapshot 1, adoption:**
   - Compliance Checklist used daily by 64% of drivers and 77% of coordinators.
-  - Route Optimizer used by 72% of drivers.
+  - Live Dispatch Board used by 88% of drivers and 91% of coordinators.
+  - Route Optimizer used by 72% of drivers and 85% of coordinators.
   - Scheduling used by 42% of coordinators.
   - AI ETAs used by 11% of drivers.
   - Financial Reporting used by 3% of drivers.
 - **Snapshot 2, coordinator workflow** (time against the course benchmark; reach = share of coordinators who get to the step):
   - Route assignment: 8.2 min vs 4.0, 71% reach.
   - **Compliance: 14.6 min vs 3.0, 48% reach.**
-  - Shift handoff: 6.8 min over benchmark, 31% reach.
-  - Daily report: 6.7 min over benchmark, 18% reach.
+  - Shift handoff: 11.3 min vs 4.5, 31% reach.
+  - Daily report: 9.7 min vs 3.0, 18% reach.
 - **Snapshot 3, satisfaction (CSAT, out of 5) and urgency:**
   - Compliance CSAT: 2.2 coordinators, 2.8 drivers, 3.9 managers.
-  - Core Dispatch CSAT: 4.3 drivers, 4.1 coordinators.
-  - Reporting CSAT: 4.5 managers. Daily report CSAT: 1.3.
+  - Core Dispatch CSAT: 4.3 drivers, 4.1 coordinators, 3.6 managers. The frontline's only Strong cluster.
+  - Scheduling CSAT: 1.9 drivers, 2.6 coordinators.
+  - Reporting CSAT: 4.5 managers, 1.3 coordinators, 1.1 drivers.
   - Coordinator NPS fell from +18 to −12.
   - Workarounds cost 31 min a day, 3.4× more than two years ago.
-  - 4 of 5 churning accounts cite complexity (small sample).
+  - 4 of 5 churning accounts cite complexity, up from 1 of 8 (small samples).
+  - Velocity pilot sped up route assignment by 34% ("hypothesis supported"; the pilot design isn't given).
 - **Interviews and bug reports:**
   - The app crashes and loses the remaining stops past about 40 stops on Android 12/13 (BUG-2031, UXR-03). How many drivers this affects is unknown.
   - About 35% of photo uploads fail silently (BUG-2061, UXR-07).
@@ -83,9 +86,8 @@ All of it is (data). The interview and bug figures below have been checked again
 ## 5. Steps
 
 ### Step 0 · Evidence base
-- Interview notes, bug reports and the B1–B10 backlog are in `00-scenario/evidence.md`; the PRD template is in `00-scenario/prd-template.md`. Still to add: Snapshots 1–3.
-- Table columns: ID · persona · pain · number · source.
-- **Done when:** every number in section 2 points to a line in that file.
+- **Done.** Interview notes, bug reports, the B1–B10 backlog and Snapshots 1–3 are in `00-scenario/evidence.md`; the PRD template is in `00-scenario/prd-template.md`.
+- Every number in section 2 points to that file.
 
 ### Step 1 · Choose the problem (gate)
 Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data: Snapshot 3).
@@ -95,8 +97,8 @@ Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data:
 | **A. Stop close-out and proof of delivery, which feed the compliance step** | UXR-01, UXR-07, UXR-12, BUG-2055, BUG-2061 | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | None directly. B1 only if close-out feeds compliance (assumption) | **Recommended.** The pain is backed by data, but no backlog item targets it. The link to the Compliance Checklist is (assumption). |
 | B. Pre-departure check (v0.2) | None | Same compliance data | B1, reframed | Reject: rests on A1 (assumption) |
 | C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Contradicted: Core Dispatch CSAT 4.1–4.3 | B6 | Reject |
-| D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach | None | Bold alternative. Needs a case for adding it to the backlog. |
-| E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 6.8 min over benchmark, 31% reach | B3 | Weak: snapshot data only |
+| D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach; Velocity pilot already +34% | None | Bold alternative. Needs a case for adding it to the backlog. |
+| E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 11.3 vs 4.5 min, 31% reach | B3 | Weak: snapshot data only |
 | F. Crash and offline reliability | BUG-2031, BUG-2050, UXR-03, UXR-06 | None | None | A must-fix, not the initiative |
 
 - **Output:** a short decision note covering the problem, why it was chosen, what was rejected, and the one assumption with its test.

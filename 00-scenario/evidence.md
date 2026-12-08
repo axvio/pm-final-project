@@ -1,9 +1,8 @@
 # Evidence base: RouteLogic (Scenario 2)
 
-> Course input data, copied verbatim. Everything in sections 1–3 is fact: cite it as (data: UXR-xx), (data: BUG-xxxx) or (data: B1).
-> Section 4 is our index and analysis, not course data.
-> The course PRD template is in [`prd-template.md`](./prd-template.md).
-> Still missing: Snapshots 1–3.
+> Course input data, copied verbatim. Everything in sections 1–4 is fact: cite it as (data: UXR-xx), (data: BUG-xxxx), (data: B1) or (data: Snapshot n).
+> Section 5 is our index and analysis, not course data.
+> The course PRD template is in [`prd-template.md`](./prd-template.md). Screenshots of the Snapshots are in [`snapshots/`](./snapshots/).
 
 ## 1. User research notes
 
@@ -73,7 +72,69 @@
 | B9 | Compliance Audit Trail Export | One-click PDF for regulatory audits | Legal/CS |
 | B10 | In-App Coordinator Training | Guided onboarding for new Coordinators | CS |
 
-## 4. Index: who feels which pain (our grouping)
+## 4. Data snapshots (Module 3, Scenario B · RouteLogic)
+
+### Snapshot 1 of 3 · Feature Adoption by Role (Daily Active Users)
+Percentage of Daily Active Users who used each feature, broken down by role. [Screenshot](./snapshots/snapshot-1-adoption.png)
+
+| Feature | Drivers | Coordinators | Managers | Strategic note |
+|---|---|---|---|---|
+| Live Dispatch Board | 88% | 91% | 34% | Core, used daily by frontline |
+| Route Optimizer | 72% | 85% | 28% | Core, high frontline adoption |
+| Compliance Checklist | 64% | 77% | 18% | High friction (see Snapshot 2) |
+| Financial Reporting Suite | 3% | 8% | 86% | Manager-only universe |
+| Shift Scheduling Module | 15% | 42% | 79% | Adoption gap at coordinator level |
+| AI Predictive ETAs | 11% | 23% | 9% | Headline feature, low adoption |
+
+**Critical signal (course):** Drivers and Coordinators cluster on 3 core features. Everything else is below 25%. AI Predictive ETAs, a headline investment, is used by only 11% of drivers.
+
+### Snapshot 2 of 3 · Coordinator Daily Dispatch Workflow Completion
+Drop-off at each stage, plus time spent on every task vs. best-in-class benchmarks. [Screenshot](./snapshots/snapshot-2-workflow.png)
+
+| Stage | Reach |
+|---|---|
+| Open RouteLogic | 100% |
+| Load Today's Fleet View | 94% |
+| Assign Routes via Optimizer | 71% |
+| Log Compliance Checks | 48% |
+| Complete Shift Handoff | 31% |
+| File Daily Report | 18% |
+
+| Workflow step | Avg time (min) | Benchmark | Gap |
+|---|---|---|---|
+| Open RouteLogic → Load Fleet | 1.5 | 1.0 | +0.5 min |
+| Assign Routes via Optimizer | 8.2 | 4.0 | +4.2 min |
+| Log Compliance Checks | 14.6 | 3.0 | +11.6 min |
+| Complete Shift Handoff | 11.3 | 4.5 | +6.8 min |
+| File Daily Report | 9.7 | 3.0 | +6.7 min |
+
+**Critical signal (course):** 69% of Coordinators abandon the workflow after Route Assignment. Compliance Checks take 14.6 min vs. a 3-min benchmark, nearly 5× longer. This is the primary driver of the 31 minutes of daily wasted time surfaced in the NPS data.
+
+### Snapshot 3 of 3 · Account Health & CSAT by Segment
+High-level sentiment (NPS) and feature-specific satisfaction (CSAT). The CSAT heatmap is scored on a 5.0 scale. [Screenshot](./snapshots/snapshot-3-csat.png)
+
+| KPI | Current | 2 years ago | Signal |
+|---|---|---|---|
+| Coordinator NPS | −12 | +18 | 30-point collapse |
+| Avg daily time lost (manual workarounds) | 31 min | ~9 min | 3.4× increase |
+| Accounts citing complexity as churn reason | 4 of 5 | 1 of 8 | Structural shift |
+| Velocity pilot: route-assign speed | +34% | · | Hypothesis supported |
+
+**CSAT score by role × feature cluster (5.0 scale)**
+
+| Role | Core Dispatch | Compliance | Scheduling | Reporting | AI / Predictions |
+|---|---|---|---|---|---|
+| Drivers | 4.3 | 2.8 | 1.9 | 1.1 | 2.1 |
+| Coordinators | 4.1 | 2.2 | 2.6 | 1.3 | 2.4 |
+| Managers | 3.6 | 3.9 | 3.4 | 4.5 | 3.1 |
+
+Bands: Strong (4.0+) · OK (3.5 to 3.9) · Watch (3.0 to 3.4) · Weak (2.0 to 2.9) · Critical (<2.0).
+
+**Critical signal (course):** Compliance and Scheduling are the lowest-rated clusters for Drivers and Coordinators. Managers are satisfied with Reporting (4.5) and Compliance (3.9), but the frontline is struggling, driving the NPS collapse from +18 to −12.
+
+**Pivot check (course, cut off in the screenshot):** "If your persona is currently satisfied (green) in the heatmap, review the red cells. Reconsider whether your initiative is targeting the…"
+
+## 5. Index: who feels which pain (our grouping)
 
 | Theme | Persona | Pain (data) | Sources |
 |---|---|---|---|
@@ -98,4 +159,13 @@
 - B3's origin is "M2 UXR", yet none of UXR-01–12 mentions shift handoff.
 - B6 matches UXR-02 and BUG-2044 (route changes take 8–15 min, no push notification).
 - B4 and B10 target coordinators. The navigation and onboarding pain in UXR-08, UXR-11 and BUG-2079 comes from drivers.
-- The backlog's 14.6 min (B1), ~6.8 min (B3) and 11% (B7) match the Snapshot figures quoted in v0.1/v0.2. The Snapshots themselves still need checking.
+- The backlog's 14.6 min (B1), ~6.8 min (B3) and 11% (B7) match Snapshots 1–2.
+
+**Snapshots against the rest (fact, from comparing sections 1–4):**
+- **Every Snapshot figure quoted in v0.1/v0.2 matches,** with one correction: the "daily report CSAT 1.3" quote is the Coordinator **Reporting** cluster score, not a daily report score.
+- **The course's own signals don't add up exactly.** "69% abandon after Route Assignment" equals 100% − 31% (the Shift Handoff reach). The drop from Route Assignment (71%) to Compliance (48%) is 23 points.
+- **"Primary driver of the 31 minutes" is the course's interpretation.** The Snapshot doesn't break the 31 min down by step.
+- **Core Dispatch is the only Strong cluster for the frontline** (4.3 drivers, 4.1 coordinators). Managers rate it 3.6.
+- **Compliance is used daily but rated Weak by the frontline:** 64% of drivers and 77% of coordinators use it, with CSAT 2.8 and 2.2.
+- **Scheduling is rated Critical by drivers (1.9).** Only 15% of drivers use it, so the score rests on few users.
+- **Route assignment is still 4.2 min over its benchmark,** although the Velocity pilot sped it up by 34% (the Snapshot doesn't give the pilot's design).
