@@ -1,6 +1,6 @@
 # Mindmap: RouteLogic Foundations
 
-> Evidence sources: user research notes `UXR-01`–`UXR-12`, bug reports `BUG-2031`–`BUG-2090`, the RouteLogic scenario brief, and [problem-hook.md](./problem-hook.md).
+> Evidence sources: user research notes `UXR-01`–`UXR-12`, bug reports `BUG-2031`–`BUG-2090`, the RouteLogic scenario brief, and [problem-hook-v0.2.md](./problem-hook-v0.2.md).
 > ⚠ = strategic tension to debate. *Assumption* = no supporting data in the evidence set.
 > Effort ratings are PM estimates without engineering input. Impact ratings come from bug severity and how often an issue recurs in interviews.
 
@@ -142,7 +142,7 @@ mindmap
 ## ⚠ Strategic tensions to debate
 
 1. **Enterprise depth vs. field simplicity.** The scenario requires keeping the depth enterprise customers pay for, but frontline users find only 5% of it useful and can't find that 5% (UXR-04). Who is the primary customer: the buyer (UXR-10) or the daily user?
-2. **Sync loop vs. driver core actions.** The [problem hook](./problem-hook.md) now targets the broken dispatcher–driver loop (sync, offline and crash resilience). Core-action speed, such as one-tap Mark Delivered, is the top frontline complaint (UXR-01, UXR-12, BUG-2055), but it only sits partly inside that hook. Does the initiative take on both, or sequence them?
+2. **Sync loop vs. driver core actions.** The [problem hook](./problem-hook-v0.2.md) now targets the broken dispatcher–driver loop (sync, offline and crash resilience). Core-action speed, such as one-tap Mark Delivered, is the top frontline complaint (UXR-01, UXR-12, BUG-2055), but it only sits partly inside that hook. Does the initiative take on both, or sequence them?
 3. **Stabilize vs. ship new value.** All 7 drivers in the focus group said speed of core actions matters more than any new feature (UXR-12). Leadership may still expect a visible new capability for the Foundations initiative.
 4. **Separate driver app vs. a mode within one product.** A separate app is cleaner for drivers but opens up the cannibalization question in monetization (path 2).
 5. **Algorithm vs. driver local knowledge.** Saving driver overrides fixes daily frustration (UXR-05), but it moves authority away from the optimizer and could fragment routing quality.
