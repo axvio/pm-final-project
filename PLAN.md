@@ -16,7 +16,8 @@
 | Working rules | `.github/copilot-instructions.md` | In the repo |
 | Interview notes UXR-01–12, bug reports BUG-2031–2090 | `00-scenario/evidence.md` | In the repo, verbatim |
 | Snapshots 1–3 | none | **Not in the repo.** Only quoted in the v0.1/v0.2 files |
-| Backlog B1–B10 | `04-roadmap/roadmap-prd-prototype-v0.2.md` | Names and scores only; original course descriptions not in the repo |
+| Backlog B1–B10 | `00-scenario/evidence.md` | In the repo, verbatim |
+| Course PRD template | `00-scenario/prd-template.md` | In the repo, verbatim. Working copy: `04-roadmap/prd.md` |
 | AI synthesis, mindmap | `02-discovery/ai-synthesis-v0.2.md`, `01-product-thinking/routelogic-mindmap-v0.2.md` | Use as reference |
 | Pilot design, guardrails, PRD structure, evals | `03-analytics/hypothesis-and-metrics-v0.2.md`, `04-roadmap/prd-v0.2.md` | Reuse the structure, not the content |
 
@@ -82,7 +83,7 @@ All of it is (data). The interview and bug figures below have been checked again
 ## 5. Steps
 
 ### Step 0 · Evidence base
-- Interview notes and bug reports are in `00-scenario/evidence.md`. Still to add: Snapshots 1–3, the B1–B10 backlog and the course PRD template.
+- Interview notes, bug reports and the B1–B10 backlog are in `00-scenario/evidence.md`; the PRD template is in `00-scenario/prd-template.md`. Still to add: Snapshots 1–3.
 - Table columns: ID · persona · pain · number · source.
 - **Done when:** every number in section 2 points to a line in that file.
 
@@ -91,9 +92,9 @@ Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data:
 
 | Candidate | Interview / bug evidence (data) | Snapshot evidence (data) | Backlog | Call |
 |---|---|---|---|---|
-| **A. Stop close-out and proof of delivery, which feed the compliance step** | UXR-01, UXR-07, UXR-12, BUG-2055, BUG-2061 | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | B1 | **Recommended.** The pain is backed by data. The link to the Compliance Checklist is (assumption). |
+| **A. Stop close-out and proof of delivery, which feed the compliance step** | UXR-01, UXR-07, UXR-12, BUG-2055, BUG-2061 | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | None directly. B1 only if close-out feeds compliance (assumption) | **Recommended.** The pain is backed by data, but no backlog item targets it. The link to the Compliance Checklist is (assumption). |
 | B. Pre-departure check (v0.2) | None | Same compliance data | B1, reframed | Reject: rests on A1 (assumption) |
-| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09 | Contradicted: Core Dispatch CSAT 4.1–4.3 | B6 only | Reject |
+| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Contradicted: Core Dispatch CSAT 4.1–4.3 | B6 | Reject |
 | D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach | None | Bold alternative. Needs a case for adding it to the backlog. |
 | E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 6.8 min over benchmark, 31% reach | B3 | Weak: snapshot data only |
 | F. Crash and offline reliability | BUG-2031, BUG-2050, UXR-03, UXR-06 | None | None | A must-fix, not the initiative |
@@ -133,20 +134,15 @@ Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data:
 
 ### Step 8 · Module 4, MoSCoW and PRD → `04-roadmap/prd-and-prototype.md` + `04-roadmap/prd.md`
 - MoSCoW (Must / Should / Could / Won't) on the Now feature. Record what you overrode in the AI's list, and why.
-- PRD contents:
-  - vision and press release
-  - success metrics
-  - user stories
-  - 3 screens
-  - functional requirements and smart behaviours
-  - constraints: useState only, mock data, no backend
-  - edge cases, including a guard against invented data
-  - decision log
-  - test targets ("evals")
-- **Done when:** every requirement maps to a Must, and every test target maps to the primary metric or a guardrail.
+- Fill in `04-roadmap/prd.md`, following the course template's section order:
+  - **Big Picture:** vision, press release, success metric, guardrail (list both of ours in that one field)
+  - **Details:** user stories, 3 screens, 5–8 functional requirements (data: PRD template), smart behaviours (situation → outcome), technical constraints (useState only, mock data, no backend)
+  - **Logistics:** features out, edge cases and safety guard (including a guard against invented data), decision log, evals
+  - **MoSCoW scope**
+- **Done when:** there are 5–8 functional requirements, each maps to a Must, and every eval maps to the primary metric or a guardrail.
 
 ### Step 9 · Prototype
-- Build it from the PRD (single HTML file, Lovable or Bolt).
+- Build it from the PRD with the template's builder hook prompt (single HTML file, Lovable or Bolt).
 - Test the main path and the edge cases, and time the core path against the test targets.
 - Log the PRD gaps the prototype exposed, and fix the PRD.
 - Publish it with GitHub Pages or Netlify Drop (GitHub shows `.html` files as source code), and link it in `prd-and-prototype.md`.
