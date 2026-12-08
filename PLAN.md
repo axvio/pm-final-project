@@ -83,6 +83,7 @@ All of it is (data), checked against `00-scenario/evidence.md`. Full tables are 
 - Label every number and claim: (data: source), (assumption) or (target).
 - For every assumption, say how it will be tested and what changes if it's false.
 - Each step ends with the value for the customer and for the business.
+- **Project constraints (given):** team of 2 engineers, 1 designer and 1 CS lead. Pilot: 4 weeks on 3 accounts, after a 2-week baseline. Use them in every file.
 
 ## 5. Steps
 
@@ -163,20 +164,23 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Test the hook against Snapshots 1–3.
 - **Primary metric:** close-out time per stop. Baseline from the 2-week baseline; the 4 s extra per stop is (assumption: A6). Set the target after the baseline.
 - **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target).
-- **Decision window:** 2-week baseline + 3-week pilot on 10% of drivers (target, carried over from v0.2), with scale, pivot and kill rules.
+- **Decision window:** 2-week baseline + 4-week pilot on 3 accounts (project constraint), with scale, pivot and kill rules.
 - **Gate:** if the data contradicts the hook, or the baseline shows a saving of 1 s or less per stop (A6 false), go back to Step 1.
 - **Output:** the Snapshots neither confirm nor contradict the hook, because none measures close-out, so the gate isn't triggered. Core Dispatch is read as not covering close-out (assumption: A12). Rules (target, proposed): scale at ≥4 s saved per stop with guardrails held; pivot at 1–4 s by extending to "start route" (BUG-2079); kill at ≤1 s or a guardrail breach.
 
-### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + roadmap HTML
-- Anchors = the golden thread.
-- Add a new backlog item, "One-tap close-out" (origin: BUG-2055, UXR-01), and make the case for it: no item in B1–B10 targets it.
-- Score it and B1–B10 on value and effort. Effort is an assumption (no engineering input).
+### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + roadmap HTML · Done (draft, to review)
+- **Exercise goal (given):** cut compliance friction. Use backlog B1–B10 as given; don't add or change items.
+- **Anchors:** the dispatch coordinator; compliance-check time per coordinator, 14.6 min (data: Snapshot 2); Core Dispatch CSAT ≥4.0 as the guardrail (target). This is the only step that doesn't use the golden thread.
+- **Mismatch note:** the roadmap must say that the project's initiative stays one-tap close-out, which no backlog item covers.
+- Score B1–B10 on value and effort. Effort is an assumption (no engineering input).
 - Apply one quadrant rule throughout.
-- Sort into Now (one-tap close-out), Next ("start route" on the home screen, BUG-2079), Later and Cut, each tied to the primary metric.
+- Sort into Now, Next, Later and Cut, each tied to the compliance metric, within the team and pilot constraints.
+- **Output:** B1 One-Click Compliance Checklist in Now (Major Project, 5/3), B4 Mobile-First Coordinator Dashboard in Next (Major Project, 4/5), B6 and B9 in Later, and B2, B3, B5, B7, B8, B10 cut. Effort is an assumption. The roadmap includes the mismatch note.
 
 ### Step 8 · Module 4, MoSCoW and PRD → `04-roadmap/prd-and-prototype.md` + `04-roadmap/prd.md`
 - MoSCoW (Must / Should / Could / Won't) on one-tap close-out. Record what you overrode in the AI's list, and why.
 - The photo step stays in the flow (guardrail).
+- **Solution options:** a one-tap button, and an arrival alert that opens that stop's "Delivered" button when the driver reaches the stop. Choose between them with the A6 timing test (3 versions). The alert must fire from the phone, because the route is blank offline (data: BUG-2050).
 - Fill in `04-roadmap/prd.md`, following the course template's section order:
   - **Big Picture:** vision, press release, success metric, guardrail (list both of ours in that one field)
   - **Details:** user stories, 3 screens, 5–8 functional requirements (data: PRD template), smart behaviours (situation → outcome), technical constraints (useState only, mock data, no backend)
