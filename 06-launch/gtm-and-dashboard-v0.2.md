@@ -10,7 +10,7 @@ _A concise overview of your launch plan: channels, launch size, and overall stra
 
 > **Labelling rule:** **(data: source)** = input data, **(target)** / **(assumption)** = ours.
 
-**Feature:** Mobile Pre-Departure Check (B1). Drivers check the van on mobile, starting from its last known state, and coordinators review only the exceptions. See [prd.md](../04-roadmap/prd.md) and [predeparture-prototype.html](../04-roadmap/predeparture-prototype.html).
+**Feature:** Mobile Pre-Departure Check (B1). Drivers check the van on mobile, starting from its last known state, and coordinators review only the exceptions. See [prd-v0.2.md](../04-roadmap/prd-v0.2.md) and [predeparture-prototype-v0.2.html](../04-roadmap/predeparture-prototype-v0.2.html).
 
 **Goal: adoption, not awareness.** Pilot drivers replace the paper checklist with the in-app check (assumption A1), so coordinator compliance time falls from 14.6 min (data: Snapshot 2) toward ≤7.3 min (target). The longer-term aim is retention, because 4 of 5 churning accounts cite complexity (data: Snapshot 3).
 

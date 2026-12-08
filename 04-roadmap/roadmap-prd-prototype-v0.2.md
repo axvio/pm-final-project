@@ -1,6 +1,6 @@
 # Feature Roadmap, Module 4 · RouteLogic Velocity · v2: pre-departure check
 
-> **v2. Previous version: [roadmap-prd-prototype-v0.1.md](./roadmap-prd-prototype-v0.1.md).** B1 is reframed from proof-of-delivery compliance to a **mobile pre-departure vehicle check**, and the other features are re-scored against the v2 anchors. Interactive version: [velocity-roadmap.html](./velocity-roadmap.html).
+> **v2. Previous version: [roadmap-prd-prototype-v0.1.md](./roadmap-prd-prototype-v0.1.md).** B1 is reframed from proof-of-delivery compliance to a **mobile pre-departure vehicle check**, and the other features are re-scored against the v2 anchors. Interactive version: [velocity-roadmap-v0.2.html](./velocity-roadmap-v0.2.html).
 >
 > **Labelling rule:** **(data: source)** = input data, **(target)** / **(assumption)** = ours. Effort scores are PM estimates without engineering input.
 
