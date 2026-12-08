@@ -40,6 +40,8 @@ The unsuffixed files are the **working version (v0.3)**, started from blank temp
 - `-v0.1`: first pass (dispatcher–driver sync, then proof-of-delivery compliance).
 - `-v0.2`: mobile pre-departure vehicle check, including the PRD (`prd-v0.2.md`), mindmap, journey map, roadmap and prototype HTML.
 
+The step-by-step plan for v0.3 is in [PLAN.md](./PLAN.md).
+
 ## Repo structure
 
 ```
