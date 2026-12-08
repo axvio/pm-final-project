@@ -137,9 +137,10 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - **Key assumption: A6, 4 s extra per stop.** Test: time 5 drivers on the current flow against a one-tap prototype. If it's 1 s, #1 drops to 175 h a month, level with the compliance step (#7), and the choice should be revisited.
 - **Gap:** the Snapshots don't measure close-out time, so the 2-week baseline must capture it. The link to coordinator pain (drivers text the dispatcher instead, data: UXR-01) still needs to be shown.
 
-### Step 2 · Module 1, strategic map → `01-product-thinking/strategic-map.md`
+### Step 2 · Module 1, strategic map → `01-product-thinking/strategic-map.md` · Done
 - Run the AI in 3 passes: a raw feature list first, then add jobs to be done, effort/impact and retention. Reference: `routelogic-mindmap-v0.2.md`.
 - Answer the 4 prompts.
+- **Output:** `01-product-thinking/routelogic-mindmap.md` holds the V3 map with one-tap close-out under Now, plus the V1 baseline in its appendix. `strategic-map.md` answers the 4 prompts.
 
 ### Step 3 · Module 1, problem hook → `01-product-thinking/problem-hook.md`
 - Write in order: crisis (NPS, churn, 31 min: data) → moment of misery (Diego, data: UXR-01) → hook → value proposition → self-review → draft hypothesis.
