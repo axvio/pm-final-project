@@ -148,10 +148,11 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - **Done when:** the self-review answers yes to all 3 questions, with caveats labelled.
 - **Output:** v0.3 hook on one-tap close-out. The self-review answers yes for the driver and partly for the coordinator: dashboard lag (data: BUG-2072) can keep drivers texting, so it's named as a risk, not fixed.
 
-### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md`
+### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md` · Done (draft, to review)
 - Re-run the synthesis on the Step 0 evidence.
 - Name 3 red flags that lead to the chosen problem (BUG-2055), and 2 AI errors.
 - Keep the critique that the AI rated routing only Medium (data: `ai-synthesis-v0.2.md`). "A bad route costs an hour" is (assumption).
+- **Output:** fresh run on sections 1–2 of `evidence.md`. It caught BUG-2055 but ranked it High, below the crash (BUG-2031). AI errors: severity copied from bug labels, and single quotes turned into general facts. The prompt is in the appendix.
 
 ### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + journey HTML
 - Follow the driver through one stop: persona → goal → friction → tools → 3–5 manual steps → the broken moment (close-out) → a real quote (UXR-01) → a future-state map.
