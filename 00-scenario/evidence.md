@@ -2,6 +2,7 @@
 
 > Course input data, copied verbatim. Everything in sections 1–4 is fact: cite it as (data: UXR-xx), (data: BUG-xxxx), (data: B1) or (data: Snapshot n).
 > Section 5 is our index and analysis, not course data.
+> Section 6 lists our working assumptions. Cite them as (assumption), never as data.
 > The course PRD template is in [`prd-template.md`](./prd-template.md). Screenshots of the Snapshots are in [`snapshots/`](./snapshots/).
 
 ## 1. User research notes
@@ -169,3 +170,9 @@ Bands: Strong (4.0+) · OK (3.5 to 3.9) · Watch (3.0 to 3.4) · Weak (2.0 to 2.
 - **Compliance is used daily but rated Weak by the frontline:** 64% of drivers and 77% of coordinators use it, with CSAT 2.8 and 2.2.
 - **Scheduling is rated Critical by drivers (1.9).** Only 15% of drivers use it, so the score rests on few users.
 - **Route assignment is still 4.2 min over its benchmark,** although the Velocity pilot sped it up by 34% (the Snapshot doesn't give the pilot's design).
+
+## 6. Working assumptions (not course data)
+
+| ID | Assumption | Basis | How to test | If false |
+|---|---|---|---|---|
+| A1 | **1 coordinator per 20 drivers** at a typical RouteLogic customer site. | No course data gives coordinator or driver headcounts. We found no published last-mile benchmark. Closest web references (unverified secondary sources): ~1 dispatcher per 28 drivers in long-haul trucking (MIT CTL, 2021, one carrier, quoted by ainora.lt); 5–19 drivers per dispatcher from a model on the Locus blog, depending on how often drivers need help; Amazon delivery partners run 20–40 vans with 30–70 drivers (Amazon UK DSP page). | Ask 3–5 pilot customers for their coordinator and driver headcounts. | Coordinators per account = drivers ÷ 20, and the 14.6 min compliance step (data: Snapshot 2) is measured per coordinator. Fewer drivers per coordinator (e.g. 1:10) means more coordinators per account, so time saved per account goes up. More drivers per coordinator (e.g. 1:28) means it goes down. Recalculate any per-account savings. |
