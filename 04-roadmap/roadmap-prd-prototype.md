@@ -97,4 +97,4 @@ Full PRD: [prd.md](./prd.md). Scoping notes: [prd-and-prototype.md](./prd-and-pr
 
 ## Prototype
 
-[compliance-prototype.html](./compliance-prototype.html): one HTML file built from the PRD with the course's builder hook. Three screens: today's compliance, the checklist, check submitted. Mock checklist items only, labelled in the UI, because the real content isn't in the data. Open it in a browser; GitHub shows `.html` files as source code.
+[compliance-prototype.html](./compliance-prototype.html): one HTML file built from the PRD with the course's builder hook. Three screens: today's compliance, the checklist, check submitted. Mock checklist items only, labelled in the UI, because the real content isn't in the data. **Live prototype: https://axvio.github.io/pm-final-project/04-roadmap/compliance-prototype.html**
