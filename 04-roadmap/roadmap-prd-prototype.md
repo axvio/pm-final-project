@@ -9,7 +9,7 @@
 ## Strategic anchors
 - **Persona:** the dispatch coordinator who logs compliance checks daily. 77% of coordinators use the Compliance Checklist every day (data: Snapshot 1).
 - **Primary metric:** average compliance-check time per coordinator falls from 14.6 min (data: Snapshot 2) to ≤7.3 min (target: −50%, carried over from v0.2), against a 3.0 min benchmark (data: Snapshot 2). Supporting signal: in-app compliance reach rises from 48% (data: Snapshot 2) to ≥65% (target, carried over from v0.2).
-- **Moment of misery:** logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview note or bug report describes it (data: `evidence.md`), so there's no quote. The data also never says what the checklist contains.
+- **Moment of misery:** logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview note or bug report describes it (data: evidence.md), so there's no quote. The data also never says what the checklist contains.
 - **Guardrails:** Core Dispatch CSAT ≥4.0 for drivers and coordinators (target; current 4.3 and 4.1, data: Snapshot 3), and the share of checks with at least one issue flagged doesn't fall below the baseline (target).
 - **Runner-up, outside B1–B10:** one-tap stop close-out for drivers (data: BUG-2055, UXR-01). The strongest interview evidence; the fallback if B1 is re-scoped, and a candidate for the next cycle.
 
@@ -37,7 +37,7 @@
 | B6 Driver Alert Notifications | 3 | 2 | Fill-In | Later | Pushes compliance flags to drivers, but doesn't cut coordinator time on the step. Also covers route-change alerts (data: BUG-2044, UXR-02). |
 | B9 Compliance Audit Trail Export | 3 | 2 | Fill-In | Later | A compliance output for audits (Legal/CS), not the step itself. More useful once B1 makes the records complete. |
 | B5 Step Progress Indicator | 2 | 1 | Fill-In | Cut | Reach drops from 71% to 48% at compliance (data: Snapshot 2), but the step is slow (14.6 min), and nothing shows coordinators get lost. |
-| B3 Shift Handoff Wizard | 2 | 3 | Time Sinker | Cut | A real gap in the next step (+6.8 min, 31% reach, data: Snapshot 2), but not compliance. Its origin is "M2 UXR", yet no interview note mentions handoff (data: `evidence.md`). |
+| B3 Shift Handoff Wizard | 2 | 3 | Time Sinker | Cut | A real gap in the next step (+6.8 min, 31% reach, data: Snapshot 2), but not compliance. Its origin is "M2 UXR", yet no interview note mentions handoff (data: evidence.md). |
 | B10 In-App Coordinator Training | 2 | 2 | Fill-In | Cut | Would teach the current 14.6-min flow that B1 replaces. No interview note supports it for coordinators. |
 | B2 Smart Daily Report Auto-Fill | 1 | 4 | Time Sinker | Cut | The last step in the funnel (18% reach, data: Snapshot 2), not compliance. A costly AI build. |
 | B7 Contextual AI ETA Display | 1 | 2 | Fill-In | Cut | Unrelated to compliance, and only 11% of drivers use AI ETAs (data: Snapshot 1). |
@@ -50,7 +50,7 @@
 
 ## AI baseline and overrides
 
-The course's "Senior PM" scoring prompt, run in a fresh AI session with the anchors above, the team and pilot constraints, and B1–B10 as given. Failure patterns are from [PLAN.md](../PLAN.md), section 3: (1) the AI doesn't separate signal from noise; (2) it doesn't ask for missing data.
+The course's "Senior PM" scoring prompt, run in a fresh AI session with the anchors above, the team and pilot constraints, and B1–B10 as given. Failure patterns are from PLAN.md, section 3: (1) the AI doesn't separate signal from noise; (2) it doesn't ask for missing data.
 
 | # | AI Value | AI Effort | AI Quadrant | Ours |
 |---|---|---|---|---|
@@ -86,7 +86,7 @@ The course's "Senior PM" scoring prompt, run in a fresh AI session with the anch
 
 ## PRD highlights
 
-Full PRD: [prd.md](./prd.md). Scoping notes: [prd-and-prototype.md](./prd-and-prototype.md).
+Full PRD: https://github.com/axvio/pm-final-project/blob/main/04-roadmap/prd.md
 
 - **Feature:** B1 One-Click Compliance Checklist, for the dispatch coordinator.
 - **Vision:** coordinators spend their compliance time on what changed, not on re-entering what didn't.
@@ -97,4 +97,6 @@ Full PRD: [prd.md](./prd.md). Scoping notes: [prd-and-prototype.md](./prd-and-pr
 
 ## Prototype
 
-[compliance-prototype.html](./compliance-prototype.html): one HTML file built from the PRD with the course's builder hook. Three screens: today's compliance, the checklist, check submitted. Mock checklist items only, labelled in the UI, because the real content isn't in the data. **Live prototype: https://axvio.github.io/pm-final-project/04-roadmap/compliance-prototype.html**
+**Live prototype: https://axvio.github.io/pm-final-project/04-roadmap/compliance-prototype.html**
+
+One HTML file built from the PRD with the course's builder hook. Three screens: today's compliance, the checklist, check submitted. Mock checklist items only, labelled in the UI, because the real content isn't in the data.

@@ -17,7 +17,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | 3 | **Hypothesis & Success Metrics** | M3 | ✓ draft | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ✓ draft | `04-roadmap/roadmap-prd-prototype.md` |
 | 4 | **PRD & Prototype Sprint** | M4 | ✓ draft | `04-roadmap/prd-and-prototype.md` |
-| 5 | **Experimentation Plan** | M5 | Skipped | `05-experimentation/experimentation-plan.md` |
+| 5 | **Experimentation Plan** | M5 | Lab skipped; pilot summary | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ✓ draft | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ✓ draft | `06-launch/individual-insights.md`, pasted into the Final Project Deliverables Builder |
 | ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
