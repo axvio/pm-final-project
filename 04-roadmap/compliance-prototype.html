@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic · One-Click Compliance Checklist (B1 prototype)</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --ink: #1d2330; --muted: #5d6675; --line: #dde1e8;
+    --primary: #1f56b8; --primary-dark: #17438f; --focus: #8fb4f0;
+    --ok: #1c7444; --ok-bg: #e5f3eb;
+    --issue: #8f5300; --issue-bg: #fff1db;
+    --warn: #b42318; --warn-bg: #fdecea;
+    --neutral-bg: #eceff3;
+    --mock: #6b5800; --mock-bg: #fff7c2; --mock-line: #e4d273;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.45; }
+  .banner { background: var(--mock-bg); border-bottom: 1px solid var(--mock-line); color: var(--mock); padding: 10px 16px; text-align: center; font-weight: 600; font-size: 14px; }
+  .appbar { max-width: 920px; margin: 0 auto; padding: 12px 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand { font-weight: 800; color: var(--primary); }
+  .user { color: var(--muted); font-size: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 12px 16px 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .ok-text { color: var(--ok); }
+  .issue-text { color: var(--issue); }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+  .hint { margin-bottom: 12px; }
+
+  .btn { min-height: 44px; min-width: 44px; padding: 10px 16px; border-radius: 8px; border: 1px solid #c9cfd8; background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  .btn:hover:not(:disabled) { border-color: #9aa3b1; }
+  .btn:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn.big { width: 100%; min-height: 52px; font-size: 17px; }
+  .btn.link { border: none; background: none; color: var(--primary); text-decoration: underline; padding: 10px 8px; font-weight: 500; }
+  .btn.selected.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .btn.selected.issue { background: var(--issue-bg); border-color: var(--issue); color: var(--issue); }
+
+  .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .chip.neutral { background: var(--neutral-bg); color: var(--muted); }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); }
+  .chip.issue { background: var(--issue-bg); color: var(--issue); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .05em; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 6px; }
+  .tag.mock { background: var(--mock-bg); color: var(--mock); border: 1px solid var(--mock-line); }
+  .tag.now { background: var(--primary); color: #fff; }
+  .tag.open { background: var(--issue-bg); color: var(--issue); }
+  .tag.new { background: var(--warn-bg); color: var(--warn); }
+
+  /* Screen 1 */
+  .flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fafbfc; }
+  .flow-step.current { border: 2px solid var(--primary); background: #eef3fc; }
+  .flow-name { font-weight: 600; font-size: 15px; }
+  .flow-icon { display: inline-block; width: 18px; }
+  .flow-step.done .flow-icon { color: var(--ok); }
+  .flow-step.current .flow-icon { color: var(--primary); }
+  .flow-step.later { color: var(--muted); }
+  .flow-time { font-size: 14px; margin-top: 4px; }
+  .facts { margin: 12px 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .facts div { background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .facts dt { font-size: 13px; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-weight: 700; }
+  .prompt { font-size: 15px; }
+  .demo-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; padding: 4px 10px; border: 1px dashed #b9c0cc; border-radius: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .demo-toggle input { width: 22px; height: 22px; margin: 0; }
+
+  /* Screen 2 */
+  .check-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .stats { display: flex; gap: 16px; }
+  .stat-label { display: block; font-size: 13px; color: var(--muted); }
+  .stat-value { font-size: 20px; font-weight: 700; }
+  .progress { width: 100%; height: 8px; background: var(--neutral-bg); border-radius: 999px; overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--primary); transition: width .2s; }
+  .card.open-issues { border-color: #e9c98f; }
+  .items { list-style: none; padding: 0; margin: 0; }
+  .item { border-top: 1px solid var(--line); padding: 12px 0; }
+  .item:first-child { border-top: none; }
+  .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .item-name { font-weight: 600; }
+  .item-last { margin-top: 2px; }
+  .item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .item-actions .choice { min-width: 132px; }
+  .note-field { margin-top: 8px; }
+  .note-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .note-field input { width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; border: 1px solid #c9cfd8; border-radius: 8px; }
+  .item.needs-note .note-field input { border-color: var(--warn); }
+  .warn { color: var(--warn); font-weight: 600; margin-top: 4px; }
+  .first-note { background: var(--neutral-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px; }
+  .confirm-all { margin-bottom: 8px; }
+  .confirm-all p { margin-top: 6px; }
+  .submit-bar { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px 12px 0 0; box-shadow: 0 -4px 14px rgba(20, 30, 50, .08); padding: 10px 16px; }
+  .submit-bar .btn { min-width: 180px; }
+
+  /* Screen 3 */
+  .success { text-align: center; }
+  .success-mark { width: 48px; height: 48px; line-height: 48px; margin: 0 auto 8px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); font-size: 26px; font-weight: 800; }
+  .big-num { font-size: 32px; font-weight: 800; }
+  .bars { margin-top: 12px; display: grid; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 14px; }
+  .bar-track { grid-column: 1 / -1; height: 12px; background: var(--neutral-bg); border-radius: 999px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; border-radius: 999px; }
+  .bar-fill.ok { background: var(--ok); }
+  .bar-fill.issue { background: var(--issue); }
+  .bar-fill.target { background: #6f93d6; }
+  .bar-fill.base { background: #9aa3b1; }
+  .verdict { margin-top: 12px; font-weight: 600; }
+  .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+  .count { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fafbfc; }
+  .count-num { display: block; font-size: 28px; font-weight: 800; }
+  .count.issue { border-color: #e9c98f; background: var(--issue-bg); }
+  .flag-list li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .flag-list li:first-child { border-top: none; }
+  details.card summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  .record-list li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .actions .btn { flex: 1 1 220px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 16px 28px; }
+
+  @media (max-width: 640px) {
+    .appbar, .wrap { padding-left: 12px; padding-right: 12px; }
+    .card { padding: 12px; }
+    .flow { grid-template-columns: 1fr; gap: 6px; }
+    .flow-step { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; }
+    .flow-time { margin-top: 0; text-align: right; }
+    .facts { grid-template-columns: 1fr; }
+    .item-actions .choice { flex: 1 1 0; min-width: 0; }
+    .counts { grid-template-columns: 1fr; }
+    .submit-bar { padding: 10px 12px; }
+    .submit-bar .btn { min-width: 0; flex: 0 0 auto; }
+    .actions .btn { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>This prototype needs JavaScript (React from unpkg).</noscript>
+
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState } = React;
+
+const COORDINATOR = "Sam (coordinator)";
+const BASELINE_MIN = 14.6; // data: Snapshot 2
+const TARGET_MIN = 7.3; // target
+const MIN_NOTE_CHARS = 5;
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+function mmss(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60);
+}
+function clock(ms, withSeconds) {
+  const d = new Date(ms);
+  const hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  return withSeconds ? hm + ":" + pad2(d.getSeconds()) : hm;
+}
+
+// Mock data: the real checklist items aren't in the data, so names are deliberately generic.
+const ITEMS = "ABCDEFGHIJKL".split("").map((letter, i) => ({
+  id: "item" + pad2(i + 1),
+  name: "Item " + pad2(i + 1) + " · Generic check " + letter,
+}));
+
+const MOCK_OPEN_NOTES = { item04: "Follow-up pending", item09: "Waiting on a fix" };
+
+const MOCK_LAST_RECORD = {
+  by: COORDINATOR,
+  day: "yesterday",
+  time: "07:42",
+  answers: Object.fromEntries(ITEMS.map((it) => [
+    it.id,
+    MOCK_OPEN_NOTES[it.id] ? { value: "Issue", note: MOCK_OPEN_NOTES[it.id] } : { value: "OK" },
+  ])),
+};
+
+// Avg. minutes per step vs benchmark (data: Snapshot 2)
+const WORKFLOW = [
+  { name: "Fleet view", min: 1.5, bench: 1.0, status: "done" },
+  { name: "Route assignment", min: 8.2, bench: 4.0, status: "done" },
+  { name: "Compliance", min: 14.6, bench: 3.0, status: "current" },
+  { name: "Shift handoff", min: 11.3, bench: 4.5, status: "later" },
+  { name: "Daily report", min: 9.7, bench: 3.0, status: "later" },
+];
+
+function isAnswered(a) {
+  return !!a && (a.kind !== "flag" || a.note.trim().length >= MIN_NOTE_CHARS);
+}
+
+function isOpenIssue(base, id) {
+  return !!base && base.answers[id].value === "Issue";
+}
+
+// What gets saved: only the previous answer or what the coordinator entered on this check.
+function savedAnswer(a, last) {
+  if (a.kind === "nochange" || a.kind === "resolved") return { value: "OK" };
+  if (a.kind === "stillopen") return { value: "Issue", note: last.note };
+  return { value: "Issue", note: a.note.trim() };
+}
+
+function chipFor(a, firstCheck) {
+  if (!a) return { label: "Not confirmed", tone: "neutral" };
+  if (a.kind === "nochange") return { label: firstCheck ? "OK" : "No change", tone: "ok" };
+  if (a.kind === "resolved") return { label: "Resolved", tone: "ok" };
+  if (a.kind === "stillopen") return { label: "Still open", tone: "issue" };
+  return { label: "Issue flagged", tone: "issue" };
+}
+
+function actionLabel(row, firstCheck) {
+  if (row.kind === "nochange") return firstCheck ? "OK (first check)" : "No change";
+  if (row.kind === "resolved") return "Resolved";
+  if (row.kind === "stillopen") return "Still open";
+  return "New issue flagged";
+}
+
+/* ---------- Screen 1 · Today's compliance ---------- */
+function EntryScreen({ lastRecord, firstCheckDemo, onToggleFirstCheck, onStart }) {
+  const openCount = ITEMS.filter((it) => lastRecord.answers[it.id].value === "Issue").length;
+  return (
+    <>
+      <h1>Today</h1>
+      <p className="muted small" style={{ marginBottom: 12 }}>Your daily dispatch workflow.</p>
+
+      <section className="card" aria-labelledby="flow-title">
+        <div className="section-head">
+          <h2 id="flow-title">Daily workflow</h2>
+          <span className="muted small">Display only · avg. min per step vs benchmark (data: Snapshot 2)</span>
+        </div>
+        <ol className="flow">
+          {WORKFLOW.map((s) => (
+            <li key={s.name} className={"flow-step " + s.status} aria-current={s.status === "current" ? "step" : undefined}>
+              <div className="flow-name">
+                <span className="flow-icon" aria-hidden="true">{s.status === "done" ? "✓" : s.status === "current" ? "●" : "○"}</span>
+                {s.name}
+                {s.status === "done" && <span className="sr-only"> (done)</span>}
+                {s.status === "current" && <span className="tag now">NOW</span>}
+              </div>
+              <div className="flow-time">
+                <strong>{s.min.toFixed(1)} min</strong> <span className="muted">vs {s.bench.toFixed(1)}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="card" aria-labelledby="check-title">
+        <h2 id="check-title">Today's compliance check</h2>
+        <p className="prompt muted" style={{ marginTop: 4 }}>
+          {firstCheckDemo
+            ? "12 items · first check, every item needs its own answer"
+            : `12 items · ${openCount} ${openCount === 1 ? "issue" : "issues"} still open from the last check`}
+        </p>
+        <dl className="facts">
+          <div><dt>Items</dt><dd>12 <span className="tag mock">MOCK</span></dd></div>
+          <div><dt>Open issues from last check</dt><dd className={!firstCheckDemo && openCount > 0 ? "issue-text" : ""}>{firstCheckDemo ? "None (first check)" : openCount}</dd></div>
+          <div><dt>Last check submitted</dt><dd>{firstCheckDemo ? "No previous record" : `${lastRecord.by} · ${lastRecord.day}, ${lastRecord.time}`}</dd></div>
+        </dl>
+        <button type="button" className="btn primary big" onClick={onStart}>Start check</button>
+        <label className="demo-toggle">
+          <input type="checkbox" checked={firstCheckDemo} onChange={(e) => onToggleFirstCheck(e.target.checked)} />
+          Demo: first check (no previous record)
+        </label>
+      </section>
+    </>
+  );
+}
+
+/* ---------- Screen 2 · The checklist ---------- */
+function ItemRow({ item, base, isOpen, answer, locked, onSet, onClear, onNote }) {
+  const first = !base;
+  const last = base ? base.answers[item.id] : null;
+  const chip = chipFor(answer, first);
+  const noteLen = answer && answer.kind === "flag" ? answer.note.trim().length : 0;
+  const needsNote = !!answer && answer.kind === "flag" && noteLen < MIN_NOTE_CHARS;
+  const noteId = "note-" + item.id;
+  const choice = (kind, label, tone) => {
+    const selected = !!answer && answer.kind === kind;
+    return (
+      <button
+        type="button"
+        className={"btn choice" + (selected ? " selected " + tone : "")}
+        aria-pressed={selected}
+        disabled={locked}
+        onClick={() => onSet(item.id, kind)}
+      >
+        {selected ? "✓ " : ""}{label}
+      </button>
+    );
+  };
+
+  return (
+    <li className={"item" + (needsNote ? " needs-note" : "")}>
+      <div className="item-top">
+        <span className="item-name">{item.name}</span>
+        <span className={"chip " + chip.tone}>{chip.label}</span>
+      </div>
+      <div className="item-last small">
+        {first ? (
+          <span className="muted">First check: no previous answer</span>
+        ) : (
+          <>
+            Last answer: <strong className={last.value === "Issue" ? "issue-text" : "ok-text"}>{last.value}</strong>
+            {last.value === "Issue" && <> · “{last.note}”</>}
+            <span className="muted"> · by {base.by}, {base.day} {base.time}</span>
+          </>
+        )}
+      </div>
+      <div className="item-actions">
+        {isOpen ? (
+          <>
+            {choice("stillopen", "Still open", "issue")}
+            {choice("resolved", "Resolved", "ok")}
+          </>
+        ) : (
+          <>
+            {choice("nochange", first ? "OK" : "No change", "ok")}
+            {choice("flag", "Flag issue", "issue")}
+          </>
+        )}
+        {answer && !locked && (
+          <button type="button" className="btn link" onClick={() => onClear(item.id)} aria-label={"Clear answer for " + item.name}>Clear</button>
+        )}
+      </div>
+      {answer && answer.kind === "flag" && (
+        <div className="note-field">
+          <label htmlFor={noteId}>Issue note (at least {MIN_NOTE_CHARS} characters)</label>
+          <input
+            id={noteId}
+            type="text"
+            autoFocus
+            maxLength={200}
+            placeholder="What's the issue?"
+            value={answer.note}
+            disabled={locked}
+            onChange={(e) => onNote(item.id, e.target.value)}
+          />
+          {needsNote ? (
+            <p className="warn small">Add a note ({noteLen}/{MIN_NOTE_CHARS}). Until then this item isn't answered.</p>
+          ) : (
+            <p className="ok-text small" style={{ marginTop: 4 }}>Note added: counts as answered.</p>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+function CheckScreen({ base, answers, elapsedSec, submitting, onSet, onClear, onNote, onConfirmAll, onSubmit, onDiscard }) {
+  const first = !base;
+  const openItems = ITEMS.filter((it) => isOpenIssue(base, it.id));
+  const otherItems = ITEMS.filter((it) => !isOpenIssue(base, it.id));
+  const answered = ITEMS.filter((it) => isAnswered(answers[it.id])).length;
+  const left = ITEMS.length - answered;
+  // Eligible for bulk confirm: last answer OK and not touched on this check (open issues never count).
+  const eligible = first ? 0 : otherItems.filter((it) => base.answers[it.id].value === "OK" && !answers[it.id]).length;
+  const rowProps = (it) => ({
+    item: it, base, isOpen: isOpenIssue(base, it.id), answer: answers[it.id], locked: submitting, onSet, onClear, onNote,
+  });
+
+  return (
+    <>
+      <section className="card">
+        <div className="check-head">
+          <div>
+            <h1>Today's compliance check</h1>
+            <p className="muted small">
+              {first ? "First check: no previous record." : `Starts from the check by ${base.by}, ${base.day} ${base.time}.`}
+            </p>
+          </div>
+          <div className="stats">
+            <div>
+              <span className="stat-label">Time</span>
+              <span className="stat-value mono" role="timer">{mmss(elapsedSec)}</span>
+            </div>
+            <div>
+              <span className="stat-label">Progress</span>
+              <span className="stat-value">{answered} of {ITEMS.length} answered</span>
+            </div>
+          </div>
+          <div className="progress" aria-hidden="true">
+            <span style={{ width: (answered / ITEMS.length) * 100 + "%" }} />
+          </div>
+        </div>
+        <div style={{ marginTop: 4 }}>
+          <button type="button" className="btn link" onClick={onDiscard} disabled={submitting}>Discard check</button>
+        </div>
+      </section>
+
+      {!first && (
+        <section className="card open-issues" aria-labelledby="open-title">
+          <div className="section-head">
+            <h2 id="open-title">Open from last check ({openItems.length})</h2>
+          </div>
+          <p className="muted small hint">Each needs <strong>Still open</strong> or <strong>Resolved</strong>. Never included in Confirm all unchanged.</p>
+          {openItems.length === 0 ? (
+            <p className="muted small">No issues were open after the last check.</p>
+          ) : (
+            <ul className="items">{openItems.map((it) => <ItemRow key={it.id} {...rowProps(it)} />)}</ul>
+          )}
+        </section>
+      )}
+
+      <section className="card" aria-labelledby="items-title">
+        <div className="section-head">
+          <h2 id="items-title">
+            {first ? "Checklist items" : "Other items"} ({otherItems.length})
+            <span className="tag mock" title="Generic mock items: the real checklist isn't in the data">MOCK</span>
+          </h2>
+        </div>
+        {first ? (
+          <p className="first-note">First check: there are no previous answers, so every item needs its own answer.</p>
+        ) : (
+          <div className="confirm-all">
+            <button type="button" className="btn primary big" disabled={eligible === 0 || submitting} onClick={onConfirmAll}>
+              Confirm all unchanged ({eligible})
+            </button>
+            <p className="muted small">
+              {eligible === 0
+                ? "Nothing left to confirm in bulk: every item last answered OK has an answer."
+                : `Sets the ${eligible} unanswered ${eligible === 1 ? "item" : "items"} last answered OK to "No change". Open issues aren't included. You can still change any item.`}
+            </p>
+          </div>
+        )}
+        <ul className="items">{otherItems.map((it) => <ItemRow key={it.id} {...rowProps(it)} />)}</ul>
+      </section>
+
+      <div className="submit-bar" role="region" aria-label="Submit check">
+        <div>
+          <span className="mono">{mmss(elapsedSec)}</span>{" · "}
+          {left > 0 ? <strong>{left} left</strong> : <strong className="ok-text">All {ITEMS.length} answered</strong>}
+        </div>
+        <button type="button" className="btn primary" disabled={left > 0 || submitting} onClick={onSubmit}>
+          {submitting ? "Submitting…" : left > 0 ? `Submit · ${left} left` : "Submit check"}
+        </button>
+      </div>
+    </>
+  );
+}
+
+/* ---------- Screen 3 · Check submitted ---------- */
+function TimeBars({ durMin }) {
+  const max = Math.max(BASELINE_MIN, durMin);
+  const rows = [
+    { label: "This check", value: durMin, cls: durMin <= TARGET_MIN ? "ok" : "issue", prefix: "", note: "" },
+    { label: "Target", value: TARGET_MIN, cls: "target", prefix: "≤", note: " (target)" },
+    { label: "Baseline", value: BASELINE_MIN, cls: "base", prefix: "", note: " (data: Snapshot 2)" },
+  ];
+  return (
+    <div className="bars">
+      {rows.map((r) => (
+        <div className="bar-row" key={r.label}>
+          <span>{r.label}</span>
+          <span><strong>{r.prefix}{r.value.toFixed(1)} min</strong><span className="muted">{r.note}</span></span>
+          <span className="bar-track"><span className={"bar-fill " + r.cls} style={{ width: Math.max(1, (r.value / max) * 100) + "%" }} /></span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DoneScreen({ record, onNextCheck }) {
+  const durMin = record.durationSec / 60;
+  const withinTarget = durMin <= TARGET_MIN;
+  const diffPct = Math.round(Math.abs(1 - durMin / BASELINE_MIN) * 100);
+  const flagged = record.rows.filter((r) => r.saved.value === "Issue");
+  const c = record.counts;
+
+  return (
+    <>
+      <section className="card success">
+        <div className="success-mark" aria-hidden="true">✓</div>
+        <h1>Check submitted</h1>
+        <p className="muted">Submitted today at <strong>{clock(record.submittedAt, true)}</strong> by {record.who} · record #{record.n} saved</p>
+      </section>
+
+      <section className="card" aria-labelledby="time-title">
+        <h2 id="time-title">Time taken</h2>
+        <p style={{ marginTop: 4 }}>
+          <span className="big-num mono">{mmss(record.durationSec)}</span>{" "}
+          <span className="muted">({durMin.toFixed(1)} min, Start to Submit)</span>
+        </p>
+        <TimeBars durMin={durMin} />
+        <p className={"verdict " + (withinTarget ? "ok-text" : "issue-text")}>
+          {withinTarget ? "Within the ≤7.3-min target" : "Above the ≤7.3-min target"}
+          {" · "}
+          {durMin <= BASELINE_MIN ? `${diffPct}% less time` : `${diffPct}% more time`} than the 14.6-min baseline
+        </p>
+      </section>
+
+      <section className="card" aria-labelledby="counts-title">
+        <h2 id="counts-title">What this check saved</h2>
+        <div className="counts">
+          <div className="count"><span className="count-num">{c.unchanged}</span>Confirmed unchanged</div>
+          <div className="count"><span className="count-num">{c.edited}</span>Edited</div>
+          <div className="count issue"><span className="count-num">{c.flagged}</span>Issues flagged</div>
+        </div>
+        <p className="muted small">
+          Edited = answer differs from the last answer (resolved or newly flagged). Issues flagged = still open + new flags.
+          {record.firstCheck ? " First check: there were no previous answers, so every answer counts as edited." : " Still-open issues keep their last answer, so they aren't counted as edited."}
+        </p>
+      </section>
+
+      <section className="card" aria-labelledby="flags-title">
+        <h2 id="flags-title">Flagged issues ({flagged.length})</h2>
+        {flagged.length === 0 ? (
+          <p className="muted small" style={{ marginTop: 6 }}>No issues flagged on this check.</p>
+        ) : (
+          <ul className="items flag-list" style={{ marginTop: 6 }}>
+            {flagged.map((r) => (
+              <li key={r.id}>
+                <strong>{r.name}</strong>
+                <span className={"tag " + (r.kind === "stillopen" ? "open" : "new")}>{r.kind === "stillopen" ? "STILL OPEN" : "NEW"}</span>
+                <div className="small">“{r.saved.note}”</div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <details className="card">
+        <summary>View the saved record ({record.rows.length} answers)</summary>
+        <p className="muted small" style={{ margin: "6px 0" }}>
+          By {record.who} · started {clock(record.startedAt, true)} · submitted {clock(record.submittedAt, true)} · duration {mmss(record.durationSec)}
+          {record.firstCheck ? " · first check" : ` · started from the check by ${record.baseLabel}`}
+        </p>
+        <ul className="items record-list">
+          {record.rows.map((r) => (
+            <li key={r.id}>
+              <span>{r.name}</span>
+              <span>
+                <strong className={r.saved.value === "Issue" ? "issue-text" : "ok-text"}>{r.saved.value}</strong>
+                {r.saved.note ? ` · “${r.saved.note}”` : ""}
+                <span className="muted"> · {actionLabel(r, record.firstCheck)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      <div className="actions">
+        <button type="button" className="btn" disabled title="Not part of this prototype">Next: shift handoff</button>
+        <button type="button" className="btn primary" onClick={onNextCheck}>Demo: open the next check</button>
+      </div>
+      <p className="muted small" style={{ marginTop: 8 }}>
+        The next check starts from this record: each item's last answer is the answer saved above, by {record.who}, today {clock(record.submittedAt)}.
+      </p>
+    </>
+  );
+}
+
+/* ---------- App ---------- */
+function App() {
+  const [screen, setScreen] = useState("entry");
+  const [lastRecord, setLastRecord] = useState(MOCK_LAST_RECORD);
+  const [firstCheckDemo, setFirstCheckDemo] = useState(false);
+  const [base, setBase] = useState(null);
+  const [answers, setAnswers] = useState({});
+  const [startedAt, setStartedAt] = useState(0);
+  const [now, setNow] = useState(Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const [records, setRecords] = useState([]);
+
+  // Timer tick while a check is open.
+  React.useEffect(() => {
+    if (screen !== "check") return undefined;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [screen]);
+
+  // The draft lives in memory only: warn before leaving mid-check.
+  React.useEffect(() => {
+    if (screen !== "check") return undefined;
+    const warn = (e) => { e.preventDefault(); e.returnValue = ""; return ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [screen]);
+
+  const startCheck = (fromRecord) => {
+    const t = Date.now();
+    setBase(fromRecord);
+    setAnswers({});
+    setStartedAt(t);
+    setNow(t);
+    setSubmitting(false);
+    setScreen("check");
+    window.scrollTo(0, 0);
+  };
+
+  const setAnswer = (id, kind) => setAnswers((prev) => {
+    if (prev[id] && prev[id].kind === kind) return prev;
+    return { ...prev, [id]: kind === "flag" ? { kind, note: "" } : { kind } };
+  });
+
+  const clearAnswer = (id) => setAnswers((prev) => {
+    const next = { ...prev };
+    delete next[id];
+    return next;
+  });
+
+  const setNote = (id, note) => setAnswers((prev) => ({ ...prev, [id]: { kind: "flag", note } }));
+
+  const confirmAllUnchanged = () => setAnswers((prev) => {
+    if (!base) return prev;
+    const next = { ...prev };
+    ITEMS.forEach((it) => {
+      if (base.answers[it.id].value === "OK" && !next[it.id]) next[it.id] = { kind: "nochange" };
+    });
+    return next;
+  });
+
+  const submit = () => {
+    if (submitting) return;
+    if (!ITEMS.every((it) => isAnswered(answers[it.id]))) return;
+    setSubmitting(true);
+    const submittedAt = Date.now();
+    const rows = ITEMS.map((it) => {
+      const last = base ? base.answers[it.id] : null;
+      const a = answers[it.id];
+      const saved = savedAnswer(a, last);
+      return { id: it.id, name: it.name, kind: a.kind, last, saved, edited: !last || last.value !== saved.value };
+    });
+    const record = {
+      n: records.length + 1,
+      who: COORDINATOR,
+      startedAt,
+      submittedAt,
+      durationSec: Math.floor((submittedAt - startedAt) / 1000),
+      firstCheck: !base,
+      baseLabel: base ? `${base.by}, ${base.day} ${base.time}` : null,
+      rows,
+      counts: {
+        unchanged: rows.filter((r) => r.last && r.kind === "nochange").length,
+        edited: rows.filter((r) => r.edited).length,
+        flagged: rows.filter((r) => r.saved.value === "Issue").length,
+      },
+    };
+    setRecords((prev) => [...prev, record]);
+    // The saved answers become the last answers for the next check.
+    setLastRecord({
+      by: COORDINATOR,
+      day: "today",
+      time: clock(submittedAt),
+      answers: Object.fromEntries(rows.map((r) => [r.id, r.saved])),
+    });
+    setTimeout(() => { setScreen("done"); window.scrollTo(0, 0); }, 400);
+  };
+
+  const discard = () => {
+    if (window.confirm("Discard this check? Your answers so far will be lost.")) {
+      setScreen("entry");
+      window.scrollTo(0, 0);
+    }
+  };
+
+  return (
+    <>
+      <div className="banner" role="note">Mock checklist: the real items aren't in the data.</div>
+      <header className="appbar">
+        <span className="brand">RouteLogic · Core Dispatch</span>
+        <span className="user">{COORDINATOR}</span>
+      </header>
+      <main className="wrap">
+        {screen === "entry" && (
+          <EntryScreen
+            lastRecord={lastRecord}
+            firstCheckDemo={firstCheckDemo}
+            onToggleFirstCheck={setFirstCheckDemo}
+            onStart={() => startCheck(firstCheckDemo ? null : lastRecord)}
+          />
+        )}
+        {screen === "check" && (
+          <CheckScreen
+            base={base}
+            answers={answers}
+            elapsedSec={(now - startedAt) / 1000}
+            submitting={submitting}
+            onSet={setAnswer}
+            onClear={clearAnswer}
+            onNote={setNote}
+            onConfirmAll={confirmAllUnchanged}
+            onSubmit={submit}
+            onDiscard={discard}
+          />
+        )}
+        {screen === "done" && records.length > 0 && (
+          <DoneScreen record={records[records.length - 1]} onNextCheck={() => startCheck(lastRecord)} />
+        )}
+      </main>
+      <footer>Prototype of B1 One-Click Compliance Checklist · built from 04-roadmap/prd.md · mock data only</footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

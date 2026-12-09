@@ -10,23 +10,23 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
-| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
-| 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
-| 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
-| 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
+| 1 | **Strategic Discovery Map** (groundwork) | M1 | ✓ draft | `01-product-thinking/strategic-map.md` |
+| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ✓ draft | `01-product-thinking/problem-hook.md` |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ✓ draft | `02-discovery/ai-synthesis.md` |
+| 2 | **Competitive Analysis & Journey Map** | M2 | ✓ draft | `02-discovery/competitive-and-journey.md` |
+| 3 | **Hypothesis & Success Metrics** | M3 | ✓ draft | `03-analytics/hypothesis-and-metrics.md` |
+| 4 | **Roadmap, PRD & Prototype** | M4 | ✓ draft | `04-roadmap/roadmap-prd-prototype.md` |
+| 4 | **PRD & Prototype Sprint** | M4 | ✓ draft | `04-roadmap/prd-and-prototype.md` |
+| 5 | **Experimentation Plan** | M5 | Skipped | `05-experimentation/experimentation-plan.md` |
+| 6 | **GTM Strategy & Success Dashboard** | M6 | ✓ draft | `06-launch/gtm-and-dashboard.md` |
+| 6 | **Individual Insights** (reflection) | M6 | ✓ draft | `06-launch/individual-insights.md`, pasted into the Final Project Deliverables Builder |
 | ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
 
 ## The project in one sentence
 
 _What is your product concept, who is it for, and what's the single bet you're making?_
 
-___
+**RouteLogic Velocity · B1 One-Click Compliance Checklist.** For dispatch coordinators, who spend 14.6 min a day on compliance against a 3-min benchmark (data: Snapshot 2), each check opens with every item's last answer so they confirm "no change" in one tap and edit only the exceptions. The bet: that halves the step (≤7.3 min, target) without making checks worse (flagged-issue share held, target).
 
 ## How to submit
 
@@ -39,6 +39,7 @@ The unsuffixed files are the **working version (v0.3)**, started from blank temp
 
 - `-v0.1`: first pass (dispatcher–driver sync, then proof-of-delivery compliance).
 - `-v0.2`: mobile pre-departure vehicle check, including the PRD (`prd-v0.2.md`), mindmap, journey map, roadmap and prototype HTML.
+- **v0.3** (unsuffixed): the coordinator's compliance step, built as backlog item B1. A first v0.3 draft targeted the driver's stop close-out; it pivoted to compliance on 8 Dec 2026 (see `PLAN.md`, section 0). The close-out drafts are in git history at commit `54180bc`.
 
 The step-by-step plan for v0.3 is in [PLAN.md](./PLAN.md).
 

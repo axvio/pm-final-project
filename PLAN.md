@@ -1,25 +1,51 @@
-# v0.3 plan: from a blank page to a prototype
+# v0.3 plan: from a blank page to a launch plan
 
-> RouteLogic, Scenario 2 (B2B).
+> RouteLogic Velocity, Scenario 2 (B2B).
 >
 > **Labels:**
-> - **(data: source):** course input data.
+> - **(data: source):** course input data. "Course pages" = the Product School LMS (brief, lab guides, generator).
 > - **(assumption):** ours, not yet validated.
 > - **(target):** a goal we set.
 > - Unlabelled statements are PM judgement.
+
+## 0. Pivot (8 Dec 2026) and decisions
+
+**The pivot.** The initiative moves from the driver's stop close-out to the **coordinator's compliance step, built as backlog item B1 as the course words it**. It keeps v0.2's persona, metric and targets, and drops v0.2's "pre-departure vehicle check" story (v0.2-A1). The close-out drafts stay in git history at commit `54180bc`.
+
+**Why** (data: course pages, unless marked):
+- The course sets the RouteLogic goal: "cut compliance friction" (Module 4 Lab 1). Module 5 tests the feature "on compliance/dispatch workflow"; Module 6 launches it "to dispatchers and operations leads".
+- The Module 3 pivot check says: "If your persona is currently satisfied (green) in the heatmap, review the red cells." Drivers rate Core Dispatch 4.3 (Strong); coordinators rate Compliance 2.2 (Weak) (data: Snapshot 3). Close-out needed assumption A12 to get round this.
+- The generator builds one deck from the problem hook, hypothesis, journey and roadmap. The roadmap was already on B1, so close-out would have shown two initiatives in one deck.
+- **What we give up:** close-out had an interview and a bug report behind it (data: UXR-01, BUG-2055). Compliance has none (data: `evidence.md`). We state that gap; we don't fill it with a story.
+
+**Decisions (confirmed 8 Dec 2026):**
+
+| # | Decision | Chosen | Why | Rejected |
+|---|---|---|---|---|
+| D1 | How B1 pre-fills the form | **Carry over each item's last answer.** The coordinator confirms "no change" in one tap and edits only the exceptions. | Works whatever the checklist contains, fits 2 engineers and a 4-week pilot, and is easy to prototype. If most items change every day, there's little to carry over and −50% is out of reach (see the Step 1 key unknown). | Pre-fill from RouteLogic data (assumes the fields match data it holds). Exceptions reported by drivers (assumes drivers do part of the check, shifts effort to them). |
+| D2 | Second guardrail | **Compliance quality:** the share of checks with at least one issue flagged doesn't fall below the baseline (target). | One-tap "no change" invites rubber-stamping. A drop in flagged issues would mean checks got faster by getting worse. It protects what managers value (Compliance CSAT 3.9, data: Snapshot 3). The baseline comes from the 2-week window. | Driver effort (only fits if drivers do part of the check). No second guardrail. |
+| D3 | The workaround in the journey map | **State the gap.** The status quo to beat is the current 14.6-min form. 52% of coordinators don't reach the compliance step in the app (data: Snapshot 2, 100% − 48%), and the data doesn't say whether they log it elsewhere or skip it. That becomes the first baseline-interview question. | No new assumption, and the course accepts behaviour data as evidence. | Citing paper and chat patterns from other tasks (UXR-02, UXR-12) as context. A new assumption about where compliance is logged. |
 
 ## 1. What the repo has, and what it's missing
 
 | Input | Where | Status |
 |---|---|---|
-| Scenario brief | `00-scenario/Scenario2.txt` | In the repo |
+| Course pages: brief, rubric, lab guides, generator | Product School LMS, not in the repo | Key facts below |
+| Scenario brief | `00-scenario/Scenario2.txt` | In the repo, but it conflicts with the course (see below) |
 | Working rules | `.github/copilot-instructions.md` | In the repo |
 | Interview notes UXR-01–12, bug reports BUG-2031–2090 | `00-scenario/evidence.md` | In the repo, verbatim |
 | Snapshots 1–3 | `00-scenario/evidence.md`, screenshots in `00-scenario/snapshots/` | In the repo, transcribed |
 | Backlog B1–B10 | `00-scenario/evidence.md` | In the repo, verbatim |
 | Course PRD template | `00-scenario/prd-template.md` | In the repo, verbatim. Working copy: `04-roadmap/prd.md` |
 | AI synthesis, mindmap | `02-discovery/ai-synthesis-v0.2.md`, `01-product-thinking/routelogic-mindmap-v0.2.md` | Use as reference |
-| Pilot design, guardrails, PRD structure, evals | `03-analytics/hypothesis-and-metrics-v0.2.md`, `04-roadmap/prd-v0.2.md` | Reuse the structure, not the content |
+| Pilot design, guardrails, PRD structure, evals | `03-analytics/hypothesis-and-metrics-v0.2.md`, `04-roadmap/prd-v0.2.md` | Reuse the structure and the compliance metric, not the vehicle story |
+
+**Course requirements** (data: course pages):
+- **Grading:** 4 criteria, each scored 1 Poor (0–49), 2 Sufficient (50–79) or 3 Excellent (80–100): Application of Concepts, Credibility & Reasoning, Clarity, Strategic Thinking.
+- **Generator:** the Final Presentation Deliverables Builder reads 6 files only: `problem-hook.md`, `hypothesis-and-metrics.md`, `competitive-and-journey.md`, `roadmap-prd-prototype.md`, `experimentation-plan.md` and `gtm-and-dashboard.md`. For Module 4 it reads **only `roadmap-prd-prototype.md`**, so the roadmap, PRD highlights and prototype link must all be there. The repo must be public for the pull (it is). Individual insights are typed into the generator.
+- **Scenario:** every course page frames it as **RouteLogic Velocity**, "reclaim operational simplicity" ("Strip & accelerate"). `Scenario2.txt` describes a "RouteLogic Foundations" initiative instead. Follow the course.
+- **Deadline:** the instructor review period closes **Thu 10 Dec 2026**. Later submissions still earn the certificate, but get no written feedback.
+- **Module 5** (experimentation plan) is skipped: see Step 10.
 
 ## 2. Key evidence
 
@@ -60,28 +86,47 @@ All of it is (data), checked against `00-scenario/evidence.md`. Full tables are 
 - **Gaps (fact):**
   - No interview or bug report mentions vehicle or pre-departure checks, compliance or shift handoff (`evidence.md`).
   - The data never says what the Compliance Checklist contains.
-  - No Snapshot measures stop close-out time or taps. The 2-week baseline has to.
+  - The Snapshot 2 caption calls compliance "the primary driver" of the 31 min a day, but the data doesn't break the 31 min down by step. Quote it as the course's reading, not as a measured share.
+  - No Snapshot measures stop close-out time or taps.
 
-## 3. Lessons from v0.1 and v0.2
+## 3. Lessons from v0.1, v0.2 and the first v0.3 pass
 
-- **The problem changed 3 times** (dispatcher–driver sync → proof of delivery → pre-departure check). Each time it was chosen in Module 1, before the Module 3 data was checked.
+- **The problem changed 4 times** (dispatcher–driver sync → proof of delivery → pre-departure check → stop close-out → compliance step). Each time it was chosen before checking all the evidence.
   - **Sync:** contradicted by Core Dispatch CSAT of 4.1–4.3 (data: Snapshot 3).
   - **Proof of delivery and pre-departure check:** both depend on what the Compliance Checklist contains, which the data never says.
-- **v0.2 rests on one untested assumption,** v0.2-A1: vehicle checks happen on paper and in chat (assumption). Not the same as A1 in `evidence.md`, section 6.
+  - **Close-out:** chosen on hours lost (700 h a month, assumption: A6) without checking the course's stated goal or its Module 3 pivot check.
+- **v0.2 rests on one untested assumption,** v0.2-A1: vehicle checks happen on paper and in chat (assumption). Not the same as A1 in `evidence.md`, section 6. v0.3 keeps v0.2's anchors, not this story.
 - **Keep from v0.1/v0.2:**
   - the labelling rule
   - one primary metric on one step
-  - two guardrails, one on driver effort
+  - two guardrails: Core Dispatch CSAT, plus compliance quality (D2) in place of v0.2's driver walk-around cap
   - scale, pivot and kill rules, plus a 2-week baseline
   - the self-review, decision log and test targets ("evals")
-  - the list of AI errors
+  - the list of AI errors, now grouped under the 2 patterns below
+
+### How the AI fails: our assessment (PM judgement, 8 Dec 2026)
+
+Use these 2 patterns in every field that audits AI output (Steps 2, 4, 7, 8 and 9).
+
+1. **It doesn't separate the signal from the noise.** It treats most inputs as equally important and misses the hierarchy between them. Seen in this project:
+   - **Severity copied from bug labels,** not judged on how often or how long users suffer: the crash past ~40 stops ranks top (data: BUG-2031) though nothing says how many routes pass 40 stops.
+   - **Single quotes turned into general facts:** one regional manager becomes "buyers" (data: UXR-10).
+   - **Every theme gets equal weight,** whether it rests on one quote or on a pattern across notes and bugs, and whether users say it or do it. The course ranks what users do above what they say (data: Class 1 notes).
+2. **It doesn't ask for missing data.** It works only with what it's given and never says what's absent or what would change its answer. Seen in this project:
+   - It never asks how often a problem happens (how many routes pass 40 stops, how many drivers keep paper), though the notes give almost no frequencies (data: `evidence.md`).
+   - It never notices that the notes and bugs are silent on the coordinator's workflow steps (compliance, handoff, daily report), so it can't flag that the evidence base is lopsided toward drivers.
+   - It never asks for the business goal or the usage data before ranking, so it can't tell which problem matters most.
+
+**Review rule:** every AI-audit answer is drafted, then reviewed by you before it's final.
 
 ## 4. Rules for v0.3
 
-- Choose the problem against all the evidence **before** writing any deliverable.
+- Choose the problem against all the evidence **and the course's stated goal** before writing any deliverable.
 - **Golden thread:** the persona, moment of misery, primary metric and guardrails are worded the same in every file.
 - Label every number and claim: (data: source), (assumption) or (target).
 - For every assumption, say how it will be tested and what changes if it's false.
+- **Never invent what the checklist contains.** Mock content in the PRD and prototype is labelled as mock.
+- Fill each deliverable with its lab guide's fields: the generator reads these files.
 - Each step ends with the value for the customer and for the business.
 - **Project constraints (given):** team of 2 engineers, 1 designer and 1 CS lead. Pilot: 4 weeks on 3 accounts, after a 2-week baseline. Use them in every file.
 
@@ -91,20 +136,20 @@ All of it is (data), checked against `00-scenario/evidence.md`. Full tables are 
 - **Done.** Interview notes, bug reports, the B1–B10 backlog and Snapshots 1–3 are in `00-scenario/evidence.md`; the PRD template is in `00-scenario/prd-template.md`.
 - Every number in section 2 points to that file.
 
-### Step 1 · Choose the problem (gate) · Done
+### Step 1 · Choose the problem (gate) · Done, pivoted 8 Dec
 Shared fact for every candidate: 4 of 5 churning accounts cite complexity (data: Snapshot 3). Hours per month are from the table below (assumptions A1–A11).
 
 | Candidate | Interview / bug evidence (data) | Snapshot evidence (data) | Backlog | Call |
 |---|---|---|---|---|
-| **A. Stop close-out: "mark delivered" takes 3 taps on 3 screens** | UXR-01, UXR-12, BUG-2055 | None. Gap: close-out time is measured in the 2-week baseline | None. Needs a new item | **Chosen.** 700 h a month (assumption: A6), the largest pool of lost time. See Decision. |
-| B. Pre-departure check (v0.2) | None | Compliance 14.6 vs 3.0 min, 48% reach, CSAT 2.2 | B1, reframed | Reject: rests on v0.2-A1 (assumption). Compliance costs 97–156 h a month |
-| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Core Dispatch CSAT 4.1–4.3 | B6 | **Runner-up.** High CSAT, but reassignment delays cost 140–525 h a month (assumption: A2) |
+| A. Stop close-out: "mark delivered" takes 3 taps on 3 screens | UXR-01, UXR-12, BUG-2055 | None. Drivers rate Core Dispatch 4.3, Strong | None. Needs a new item | **Runner-up** (chosen until 8 Dec). The strongest interview evidence; 700 h a month rests on A6 (assumption). Candidate for the next cycle. |
+| **B. Compliance step, built as B1 as given** | None (gap) | 14.6 vs 3.0 min, 48% reach; CSAT 2.2 coordinators, 2.8 drivers; used daily by 77% of coordinators and 64% of drivers | B1, as given | **Chosen.** The course's goal, the frontline's weakest daily-used cluster, 97–156 h a month. See Decision. |
+| C. Dispatcher–driver sync (v0.1) | UXR-02, UXR-09, BUG-2044, BUG-2072 | Core Dispatch CSAT 4.1–4.3 | B6 | Parked. High CSAT, but reassignment delays cost 140–525 h a month (assumption: A2) |
 | D. Routing quality | UXR-04, UXR-05, BUG-2068 | Route assignment 8.2 vs 4.0 min, 71% reach; Velocity pilot already +34% | None | Bold alternative. Needs a case for adding it to the backlog. |
 | E. Shift handoff | None: no note or bug report mentions it (`evidence.md`) | 11.3 vs 4.5 min, 31% reach | B3 | Weak: snapshot data only |
 | F. Crash and offline reliability | BUG-2031, BUG-2050, UXR-03, UXR-06 | None | None | A must-fix, not the initiative |
 
-- **Output:** a short decision note covering the problem, why it was chosen, what was rejected, and the one assumption with its test.
-- **Done when:** the chosen problem has both interview and snapshot data, or the gap is labelled (assumption) with a validation plan.
+- **Output:** a short decision note covering the problem, why it was chosen, what was rejected, and the one unknown with its test.
+- **Done when:** the chosen problem has both interview and snapshot data, or the gap is labelled with a validation plan.
 
 #### Time lost per problem, per month
 
@@ -128,79 +173,117 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 
 #### Decision
 
-- **Chosen: #1, "mark delivered" takes 3 taps on 3 screens** (data: BUG-2055, UXR-01). It's the largest pool of lost time at 700 h a month (assumption: A6), it happens at every stop for every driver, and BUG-2055 calls it the top frontline complaint (data).
-- **Possible extension later: #2, "start route" buried** (data: BUG-2079, UXR-11). Same users, same cause (core actions too deep), so the same fix may cover both.
+- **Chosen: #7, the compliance step**, built as **B1 One-Click Compliance Checklist**: "collapse the 14.6-min compliance step into a smart pre-filled form" (data: B1).
+  - **The course's goal:** "cut compliance friction" (data: Module 4 Lab 1).
+  - **The frontline's weakest daily-used cluster:** 77% of coordinators use it every day and rate it 2.2 out of 5 (data: Snapshots 1, 3).
+  - **The biggest gap in the coordinator workflow:** +11.6 min, nearly 5× the 3-min benchmark (data: Snapshot 2). The course calls it "the primary driver" of the 31 min a day lost to workarounds (data: Snapshot 2 caption, not broken down by step).
+  - **Size:** 97–156 h of coordinator time a month (data: Snapshots 1–2; assumptions: A1, A4, A5). Smaller than close-out's 700 h, but that figure rests on A6, untested.
+  - **Strategic fit:** managers rate Compliance 3.9 (data: Snapshot 3), so it's enterprise depth they value. Cutting the frontline's effort while keeping that depth is the brief's ask: keep "the high-end enterprise capabilities available so they stay out of the everyday user's way" (data: course brief).
+- **Runner-up: #1, "mark delivered" in 3 taps** (data: UXR-01, BUG-2055). The strongest interview evidence, outside backlog B1–B10. The fallback if B1 is re-scoped (see the key unknown), and the case for the next cycle.
 - **Golden thread** (worded the same in every file):
-  - **Persona:** the driver (Diego, data: UXR-01) is primary. The coordinator benefits second: fewer texts from drivers and a board they can trust (assumption, linked by UXR-01 and BUG-2072).
-  - **Moment of misery:** "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand." (data: UXR-01)
-  - **Primary metric:** close-out time per stop, from the 2-week baseline (target set after the baseline).
-  - **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target), so one tap mustn't skip the photo.
-- **Key assumption: A6, 4 s extra per stop.** Test: time 5 drivers on the current flow against a one-tap prototype. If it's 1 s, #1 drops to 175 h a month, level with the compliance step (#7), and the choice should be revisited.
-- **Gap:** the Snapshots don't measure close-out time, so the 2-week baseline must capture it. The link to coordinator pain (drivers text the dispatcher instead, data: UXR-01) still needs to be shown.
+  - **Persona:** the dispatch coordinator who logs compliance checks every day. 77% of coordinators use the Compliance Checklist daily (data: Snapshot 1).
+  - **Moment of misery:** logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview or bug report describes it, so there's no quote (data: `evidence.md`).
+  - **Primary metric:** average compliance-check time per coordinator, from 14.6 min (data: Snapshot 2) to ≤7.3 min (target: −50%, carried over from v0.2). Supporting signal: in-app reach, from 48% (data: Snapshot 2) to ≥65% (target).
+  - **Guardrails:** Core Dispatch CSAT ≥4.0 for drivers and coordinators (target; now 4.3 and 4.1, data: Snapshot 3), and the share of checks with at least one issue flagged doesn't fall below the baseline (target, D2).
+  - **Solution:** B1 as given. Each item opens with its last answer; the coordinator confirms "no change" in one tap and edits only the exceptions (D1).
+- **Key unknown (fact, not an assumption):** the data never says what the checklist contains or what could be pre-filled. **Test:** during the 2-week baseline, go through the checklist with coordinators in the 3 pilot accounts, and time the step. **If few items carry over from one check to the next,** B1 can't reach −50%: re-scope before building, with close-out as the fallback.
+- **Gap:** no quote. The baseline interviews are the first chance to get one.
+- **Value:** for the coordinator, ≥7.3 min back on every check (target). For the business, 61–98 h of coordinator time a month at target (7.3 min × 50 coordinators × 21 days × 48–77% reach; assumptions: A1, A4, A5), on the persona whose NPS fell from +18 to −12 (data: Snapshot 3). The link from compliance time to churn is (assumption).
 
 ### Step 2 · Module 1, strategic map → `01-product-thinking/strategic-map.md` · Done
-- Run the AI in 3 passes: a raw feature list first, then add jobs to be done, effort/impact and retention. Reference: `routelogic-mindmap-v0.2.md`.
-- Answer the 4 prompts.
-- **Output:** `01-product-thinking/routelogic-mindmap.md` holds the V3 map with one-tap close-out under Now, plus the V1 baseline in its appendix. `strategic-map.md` answers the 4 prompts.
+- Keep the 3 AI passes and the V1 baseline in the appendix of `routelogic-mindmap.md`.
+- Re-run the V3 pass with B1 under Now, and close-out kept as a parked opportunity.
+- Answer the 4 prompts against the compliance step.
+- **Done when:** the V3 map and the 4 answers name the golden-thread persona and the compliance step.
 
 ### Step 3 · Module 1, problem hook → `01-product-thinking/problem-hook.md` · Done (draft, to review)
-- Write in order: crisis (NPS, churn, 31 min: data) → moment of misery (Diego, data: UXR-01) → hook → value proposition → self-review → draft hypothesis.
-- Show how the driver's problem reaches coordinators and churn: drivers text the dispatcher instead of closing out the stop (data: UXR-01), and the board can't be trusted (data: BUG-2072, UXR-09). The link to churn is (assumption).
-- **Done when:** the self-review answers yes to all 3 questions, with caveats labelled.
-- **Output:** v0.3 hook on one-tap close-out. The self-review answers yes for the driver and partly for the coordinator: dashboard lag (data: BUG-2072) can keep drivers texting, so it's named as a risk, not fixed.
+- Use the structure of `problem-hook-v0.2.md` (the repo template's headings), without v0.2-A1 or the vehicle story.
+- Write in order: chosen scenario → strategic crisis (NPS, churn, 31 min, data: Snapshot 3; UXR-04, UXR-10) → moment of misery (golden thread) → hook → value proposition → cold-read self-review → draft hypothesis.
+- Keep enterprise depth in the hook: managers value Compliance (3.9, data: Snapshot 3), so the hook cuts the frontline's effort, not the capability.
+- **Done when:** the self-review answers yes to all 3 questions, with the missing quote and the checklist's unknown content named as caveats.
 
-### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md` · Done (draft, to review)
-- Re-run the synthesis on the Step 0 evidence.
-- Name 3 red flags that lead to the chosen problem (BUG-2055), and 2 AI errors.
-- Keep the critique that the AI rated routing only Medium (data: `ai-synthesis-v0.2.md`). "A bad route costs an hour" is (assumption).
-- **Output:** fresh run on sections 1–2 of `evidence.md`. It caught BUG-2055 but ranked it High, below the crash (BUG-2031). AI errors: severity copied from bug labels, and single quotes turned into general facts. The prompt is in the appendix.
+### Step 4 · Module 2, AI synthesis → `02-discovery/ai-synthesis.md` · Done
+- Keep the run and the prompt. Rewrite the audit answers around the 2 failure patterns in section 3.
+- Replace the red flags that led to BUG-2055 with the complexity red flags behind the crisis: "use maybe 5%" (UXR-04), core actions buried (UXR-11, BUG-2079), renewal at risk (UXR-10).
+- **Add the audit's main finding:** the notes and bugs never mention compliance, so no synthesis of them could surface the chosen problem. It shows up only in the Module 3 data. This is why the course weighs behaviour data over what users say.
+- **Done when:** the file's red flags and audit match the chosen problem, and nothing in it argues for close-out as the initiative.
 
-### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + journey HTML · Done (draft, to review)
-- Follow the driver through one stop: persona → goal → friction → tools → 3–5 manual steps → the broken moment (close-out) → a real quote (UXR-01) → a future-state map.
-- **Done when:** the evidence field quotes an interview note, not an assumption.
-- **Output:** one stop, today vs future. The evidence field quotes UXR-01 and BUG-2055. The map is `02-discovery/future-state-journey.html`, with 4 stages: hand over, one tap with the photo kept, a status instead of a text, repeated ~30 times. Dashboard lag (BUG-2072) and photo failures (BUG-2061) are out of scope.
+### Step 5 · Module 2, journey map → `02-discovery/competitive-and-journey.md` + `future-state-journey.html` · Done (draft, to review)
+- Follow the coordinator through Snapshot 2's daily workflow (open → fleet view → assign routes → **compliance** → handoff → report), zooming in on compliance.
+- Fill the lab's fields: persona (role, goal, friction) → external tools → 3–5 manual steps → the broken moment → the evidence → a 4-stage future state in "Action → Benefit" form → 3 advantages over the status quo.
+- **Evidence:** the course accepts "a specific quote or behavior". Use behaviour: 14.6 min against 3.0, and only 48% reach the step in the app (data: Snapshot 2). Say there's no quote.
+- **Workaround (D3):** not in the data. The external-tools and manual-steps fields say so: 52% of coordinators don't reach the step in the app (data: Snapshot 2), and whether they log compliance elsewhere or skip it is the first baseline-interview question. Don't cite other tasks' workarounds (UXR-02, UXR-12) here.
+- **Status quo to beat:** the current 14.6-min form. The leaner rival in UXR-04 is the external competitor.
+- **Done when:** the evidence field cites behaviour data, and the missing quote is stated, not filled.
 
 ### Step 6 · Module 3, hypothesis and metrics → `03-analytics/hypothesis-and-metrics.md` · Done (draft, to review)
-- Test the hook against Snapshots 1–3.
-- **Primary metric:** close-out time per stop. Baseline from the 2-week baseline; the 4 s extra per stop is (assumption: A6). Set the target after the baseline.
-- **Guardrails:** Core Dispatch CSAT ≥4.0 (target), and the proof-of-delivery capture rate doesn't drop (target).
-- **Decision window:** 2-week baseline + 4-week pilot on 3 accounts (project constraint), with scale, pivot and kill rules.
-- **Gate:** if the data contradicts the hook, or the baseline shows a saving of 1 s or less per stop (A6 false), go back to Step 1.
-- **Output:** the Snapshots neither confirm nor contradict the hook, because none measures close-out, so the gate isn't triggered. Core Dispatch is read as not covering close-out (assumption: A12). Rules (target, proposed): scale at ≥4 s saved per stop with guardrails held; pivot at 1–4 s by extending to "start route" (BUG-2079); kill at ≤1 s or a guardrail breach.
+- Fill the lab's fields: the pre-work table, one reflection per Snapshot, then the Step 3 table and the hypothesis sentence. Structure from `hypothesis-and-metrics-v0.2.md`, without v0.2-A1.
+- **Reflections:** Snapshot 1 confirms the step is daily core work (77%); Snapshot 2 gives the gap (14.6 vs 3.0, 48% reach); Snapshot 3 passes the pivot check (Compliance 2.2 is Weak, not green). Quote the "primary driver" caption as the course's reading, and the "69% abandon" signal only with its caveat (it's 100% − 31%, data: `evidence.md`).
+- **Success metrics table** (repo template):
+  - North star: coordinator time lost to workarounds, 31 min a day (data: Snapshot 3). Target set after the baseline.
+  - Leading indicator: the golden-thread primary metric and supporting signal.
+  - Guardrails: Core Dispatch CSAT ≥4.0 (target), and the flagged-issue share at or above the baseline (target, D2).
+- **Decision window:** 2-week baseline + 4-week pilot on 3 accounts (project constraint). Compare them with similar accounts outside the pilot over the same weeks, or before and after if there are none. The course offers both when there's too little traffic for an A/B test (data: Class 3 notes).
+- **Rules** (target, from v0.2):
+  - **Scale:** coordinator time down ≥50%, reach ≥65%, and both guardrails hold.
+  - **Iterate:** coordinator time down 30–50% with both guardrails holding: keep the pilot running or sharpen the pre-fill.
+  - **Pivot:** coordinator time down <30%, or reach doesn't move.
+  - **Kill:** either guardrail is breached.
+  - **Minimum to proceed:** −30% coordinator time.
+  - **Re-scope before the pilot:** if the baseline shows few checklist items carry over (Step 1 key unknown).
+- **Done when:** the hypothesis follows the course sentence and names the persona, metric, guardrails and window.
 
-### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + roadmap HTML · Done (draft, to review)
-- **Exercise goal (given):** cut compliance friction. Use backlog B1–B10 as given; don't add or change items.
-- **Anchors:** the dispatch coordinator; compliance-check time per coordinator, 14.6 min (data: Snapshot 2); Core Dispatch CSAT ≥4.0 as the guardrail (target). This is the only step that doesn't use the golden thread.
-- **Mismatch note:** the roadmap must say that the project's initiative stays one-tap close-out, which no backlog item covers.
-- Score B1–B10 on value and effort. Effort is an assumption (no engineering input).
-- Apply one quadrant rule throughout.
-- Sort into Now, Next, Later and Cut, each tied to the compliance metric, within the team and pilot constraints.
-- **Output:** B1 One-Click Compliance Checklist in Now (Major Project, 5/3), B4 Mobile-First Coordinator Dashboard in Next (Major Project, 4/5), B6 and B9 in Later, and B2, B3, B5, B7, B8, B10 cut. Effort is an assumption. The roadmap includes the mismatch note.
+### Step 7 · Module 4, roadmap → `04-roadmap/roadmap-prd-prototype.md` + `velocity-roadmap.html` · Done
+- **Already done:** B1–B10 scored as given against the compliance metric. B1 in Now (Major Project, 5/3), B4 in Next (4/5), B6 and B9 in Later, B2, B3, B5, B7, B8 and B10 cut. Effort is an assumption.
+- **Update:**
+  - Remove the "Mismatch with the project's initiative" note. The roadmap now carries the golden thread; close-out is mentioned only as the runner-up.
+  - Add the second guardrail: the flagged-issue share at or above the baseline (target, D2).
+  - Add 2 sections the generator needs: **PRD highlights** (from Step 8) and **Prototype link** (from Step 9).
+  - Make the same changes in `velocity-roadmap.html`.
 
-### Step 8 · Module 4, MoSCoW and PRD → `04-roadmap/prd-and-prototype.md` + `04-roadmap/prd.md`
-- MoSCoW (Must / Should / Could / Won't) on one-tap close-out. Record what you overrode in the AI's list, and why.
-- The photo step stays in the flow (guardrail).
-- **Solution options:** a one-tap button, and an arrival alert that opens that stop's "Delivered" button when the driver reaches the stop. Choose between them with the A6 timing test (3 versions). The alert must fire from the phone, because the route is blank offline (data: BUG-2050).
+### Step 8 · Module 4, MoSCoW and PRD → `04-roadmap/prd-and-prototype.md` + `04-roadmap/prd.md` · Done
+- MoSCoW (Must / Should / Could / Won't) on B1, with the course's MoSCoW prompt. Record what you overrode in the AI's list, and why.
+- **Must-haves follow D1:** carry over last answers, one-tap "no change", edit the exceptions. Every Must cuts compliance-check time or protects a guardrail.
 - Fill in `04-roadmap/prd.md`, following the course template's section order:
   - **Big Picture:** vision, press release, success metric, guardrail (list both of ours in that one field)
-  - **Details:** user stories, 3 screens, 5–8 functional requirements (data: PRD template), smart behaviours (situation → outcome), technical constraints (useState only, mock data, no backend)
-  - **Logistics:** features out, edge cases and safety guard (including a guard against invented data), decision log, evals
+  - **Details:** 3 user stories with acceptance criteria; exactly 3 screens (entry point, feature core, confirmation); 5–8 functional requirements (data: PRD template); smart behaviours (situation → outcome); technical constraints (no external APIs, no login, useState only, mock data)
+  - **Logistics:** features out; edge cases and safety guard: no item is marked "OK" without the coordinator confirming it, and the checklist items are labelled mock data because the real content is unknown; a decision log with 2 scope-protecting choices; 3 evals
   - **MoSCoW scope**
+- Copy the PRD highlights into `roadmap-prd-prototype.md` (the generator reads only that file for Module 4).
 - **Done when:** there are 5–8 functional requirements, each maps to a Must, and every eval maps to the primary metric or a guardrail.
 
-### Step 9 · Prototype
-- Build it from the PRD with the template's builder hook prompt (single HTML file, Lovable or Bolt).
-- Test the main path and the edge cases, and time the core path against the test targets.
+### Step 9 · Prototype → `04-roadmap/compliance-prototype.html` · Built; PRD fixed; Submit and screen 3 checked in code only; not published
+- Build it from the PRD with the course's builder hook (single HTML file, Lovable or Bolt). The core flow: open today's check → items pre-filled → confirm "no change" in one tap → edit the exceptions → submit.
+- Test the main path and the edge cases, and time the core path against the evals.
 - Log the PRD gaps the prototype exposed, and fix the PRD.
-- Publish it with GitHub Pages or Netlify Drop (GitHub shows `.html` files as source code), and link it in `prd-and-prototype.md`.
-- **Done when:** the test targets pass and the PRD matches what was built.
+- Publish it with GitHub Pages or Netlify Drop (GitHub shows `.html` files as source code). Link it in `roadmap-prd-prototype.md` (generator) and `prd-and-prototype.md`.
+- **Done when:** the evals pass and the PRD matches what was built.
 
 ### Step 10 · Module 5, experimentation plan → `05-experimentation/experimentation-plan.md` · Skipped
 - Out of scope for v0.3. Leave the file as the blank template.
 - The pilot's scale, pivot and kill rules stay in Step 6 (Module 3).
 - The Final Presentation Generator still reads this file for its Validation slide (data: Module 6 generator page), so that card will show as "still the template".
 
+### Step 11 · Module 6, GTM and success dashboard → `06-launch/gtm-and-dashboard.md` · Done (draft, to review)
+- Launch B1, the feature from the PRD. Follow the lab's 7 parts (data: Module 6 guide):
+  - **Goal, then audience.** Pick one: engagement or conversion. The course warns against awareness for a feature inside the existing product. Conversion here would mean keeping at-risk accounts (data: UXR-10).
+  - **Launch tier:** S, M, L or XL, justified by reach, revenue impact and the risk of saying nothing.
+  - **3 channels**, across owned, earned and paid, where the coordinators already are.
+  - **Enablement:** a brief for the CS lead and account teams: what B1 is, how it works, objections, what changes and what doesn't.
+  - **Ownership and budget:** a named person per activity, from the team of 2 engineers, 1 designer, 1 CS lead and the PM.
+  - **Timeline:** beta (the 4-week pilot on 3 accounts) → launch → post-launch.
+  - **Success metrics:** 2–3 that match the goal, each with the bad signal that would show it isn't working.
+- **"What the experiment told you":** Module 5 is skipped, so say so and point to the Step 6 pilot rules.
+- **Success dashboard** (repo template): KPI, baseline, target, window. Reuse the golden-thread metrics and labels.
+- **Done when:** every KPI has a labelled baseline, target and window, and each activity has a named owner.
+
+### Step 12 · Final presentation and submission · Insights written; generator and submission are yours, by Thu 10 Dec 2026
+- Write `06-launch/individual-insights.md`: friction points, aha moment, key learnings. Paste them into the generator.
+- Run the generator on the public repo URL. Check that all 5 deliverable cards fill (no "not found"), and expect the Module 5 card to show "still the template".
+- Download `final-presentation.html`, commit it, and submit the repo URL plus the presentation on the learning platform.
+
 ## 6. Before Module 6
-- Check the golden thread across the 8 deliverable files.
+- Check the golden thread across every deliverable file: `strategic-map.md`, `routelogic-mindmap.md`, `problem-hook.md`, `ai-synthesis.md`, `competitive-and-journey.md` + `future-state-journey.html`, `hypothesis-and-metrics.md`, `roadmap-prd-prototype.md` + `velocity-roadmap.html`, `prd-and-prototype.md`, `prd.md`, `gtm-and-dashboard.md`.
+- Check that close-out appears only as the runner-up.
 - Check that all links work.
 - Check that every number is labelled.

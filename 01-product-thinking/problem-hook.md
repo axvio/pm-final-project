@@ -1,6 +1,6 @@
 # Problem Hook & Value Proposition: RouteLogic Velocity · v0.3
 
-> **v0.3. Previous version: [problem-hook-v0.2.md](./problem-hook-v0.2.md).** It moves the initiative from the pre-departure vehicle check (rested on v0.2-A1, with no interview or bug report behind it) to **one-tap stop close-out**. That's the largest pool of lost time in the [Step 1 sizing](../PLAN.md) and the top frontline complaint (data: BUG-2055).
+> **v0.3. Previous version: [problem-hook-v0.2.md](./problem-hook-v0.2.md).** v0.3 keeps v0.2's persona, metric and targets: the dispatch coordinator's compliance step, 14.6 → ≤7.3 min. It drops v0.2's pre-departure vehicle-check story (v0.2-A1), which had no interview or bug report behind it. A first v0.3 draft targeted the driver's stop close-out; it moved to compliance on 8 Dec 2026, because that's the course's stated goal and the frontline's weakest daily-used cluster ([PLAN.md](../PLAN.md), section 0).
 >
 > **Labelling rule:** **(data: source)** = course input data, **(assumption: A#)** = working assumptions in `00-scenario/evidence.md` section 6, **(target)** = goals we set.
 
@@ -10,45 +10,45 @@
 
 It's close to my day job (fulfilment and replenishment planning at scale), so I can judge a usability crisis in an ops tool from experience.
 
-> _Grounded in the user research notes (UXR-01–12), bug reports (BUG-2031–2090) and Snapshots 1–3, all in `00-scenario/evidence.md`. No Snapshot measures stop close-out, so the 2-week baseline has to._
+> _Grounded in Snapshots 1–3 and the user research notes and bug reports, all in `00-scenario/evidence.md`. **No interview or bug report mentions compliance,** and the data never says what the Compliance Checklist contains. Both gaps are tested in the 2-week baseline._
 
 ## 2. The strategic crisis
 
-> If we do nothing for 12 months, we lose the enterprise accounts that bought RouteLogic for its reporting, because the frontline won't use it.
+> If we do nothing for 12 months, we lose the enterprise accounts that bought RouteLogic for its depth, because the frontline finds it too slow to use.
 > - Coordinator NPS has fallen 30 points in two years, from +18 to −12 (data: Snapshot 3).
 > - 4 of 5 churning accounts cite complexity, up from 1 of 8 (data: Snapshot 3, small sample).
 > - Frontline teams lose 31 min a day to manual workarounds, 3.4× more than two years ago (data: Snapshot 3).
-> - "The daily driver experience is dragging down adoption and now renewal is at risk" (data: UXR-10). An enterprise account is evaluating a leaner competitor (data: UXR-04).
-> - All 7 drivers in the focus group said speed of the core actions matters more than any new feature (data: UXR-12).
+> - "The daily driver experience is dragging down adoption and now renewal is at risk" (data: UXR-10). An enterprise account is evaluating a leaner competitor that "just does routing well" (data: UXR-04).
 >
-> The most frequent core action is closing out a stop. It takes 3 taps on 3 screens (data: BUG-2055) and happens at every stop: about 30,000 times a day for 1,000 drivers (assumptions: A3, A5), or **700 h of driver time a month** (assumptions: A4, A6).
+> The slowest step in the coordinator's day is compliance: 14.6 min against a 3-min benchmark, nearly 5× (data: Snapshot 2). The course calls it "the primary driver" of the 31 min (data: Snapshot 2 caption; the data doesn't break the 31 min down by step). It's also depth managers value: they rate Compliance 3.9 (data: Snapshot 3). So the fix has to cut the frontline's effort, not the capability.
 
 ## 3. The moment of misery
 
-> "To mark a stop delivered I tap through three screens. In the rain, at a doorstep, with a package in one hand. I've started just texting my dispatcher instead." (data: UXR-01, Diego, driver, 3 yrs)
+> Logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3).
 >
-> - **The driver** repeats this at every stop, so a few seconds become a large share of the day. BUG-2055 calls it the top frontline complaint and says it drives off-platform workarounds (data).
-> - **The coordinator** gets texts instead of status updates, and the board shows "in progress" for stops delivered an hour ago: "I can't trust the board" (data: UXR-09, BUG-2072). That the slow close-out feeds this is an (assumption, see PLAN.md golden thread), to be shown in the baseline.
+> - **It's daily core work,** not a side feature: 77% of coordinators and 64% of drivers use the Compliance Checklist every day (data: Snapshot 1).
+> - **No interview or bug report describes it,** so there's no quote (data: `evidence.md`). The evidence is behaviour: time, reach and satisfaction.
+> - **What coordinators do instead isn't in the data.** 52% don't reach the step in the app (data: Snapshot 2); whether they log compliance elsewhere or skip it is the first question for the baseline interviews.
 
 ## 4. Problem hook
 
-> We must stop enterprise accounts churning over complexity by making "mark delivered" a single tap at the doorstep, so drivers close out every stop in the app instead of texting the dispatcher, and coordinators get a board they can trust.
+> We must stop enterprise accounts churning over complexity by cutting the coordinator's 14.6-minute compliance step in half, so coordinators get time back on the step they use daily and rate lowest, without losing the compliance depth managers value.
 
 ## 5. Value proposition
 
-> For **delivery drivers at regional fleets, and the dispatch coordinators who track them**, we will **let drivers close out a stop with one tap from the stop screen, with the proof-of-delivery photo still captured in the same flow** because **three screens at a doorstep, repeated at every stop, push drivers to text the dispatcher instead, which costs drivers time and leaves coordinators with a board they can't trust**.
+> For **dispatch coordinators at regional delivery fleets**, we will **open each compliance check with every item's last answer already filled in, so they confirm "no change" in one tap and edit only the exceptions** because **a step they repeat every day takes nearly 5× the benchmark, and complexity is now the reason accounts churn**.
 
 ## 6. Cold-read self-review
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | Yes. Coordinator NPS fell 30 points and 4 of 5 churning accounts cite complexity (data: Snapshot 3). A renewal is at risk because of driver adoption (data: UXR-10). **Caveat:** the churn figures are very small samples, and the link from close-out to churn is (assumption, see PLAN.md). |
-| Is the moment of misery systemic, or just an edge case? | Systemic. Every stop needs a close-out, so every driver hits it all day, and it's the top frontline complaint (data: BUG-2055), and all 7 drivers in the focus group ranked core-action speed first (data: UXR-12). **Caveat:** the size, 4 s per stop or 700 h a month, rests on assumption A6. **To verify:** time 5 drivers on the current flow against a one-tap prototype. If the saving is 1 s or less, it drops to 175 h a month and we go back to Step 1. |
-| Does the value proposition actually remove the obstacle? | For the driver, yes: it removes two screens from every stop. For the coordinator, only partly. Drivers may still text if dashboard status lags 20–60 min (data: BUG-2072), which this change doesn't fix. **Risks:** one tap mustn't skip the photo, so the proof-of-delivery capture rate is a guardrail (target); photo uploads failing silently (data: BUG-2061) stays a separate problem. **Out of scope for now:** "start route" buried (data: BUG-2079; possible extension later), dispatcher–driver sync and routing quality. |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Coordinator NPS fell 30 points and 4 of 5 churning accounts cite complexity (data: Snapshot 3). A renewal is at risk (data: UXR-10), and an enterprise account is evaluating a rival (data: UXR-04). **Caveats:** the churn figures are very small samples, and the data doesn't show that compliance time causes churn. The course links compliance to the 31 min (data: Snapshot 2 caption), and Snapshot 3 shows the 31 min and the churn reasons side by side. |
+| Is the moment of misery systemic, or just an edge case? | Systemic. 77% of coordinators use the checklist daily (data: Snapshot 1), it takes nearly 5× the benchmark (data: Snapshot 2), and it's the frontline's weakest daily-used cluster, 2.2 for coordinators (data: Snapshot 3). **Caveat:** there's no quote, and the data never says what the checklist contains. **To verify:** during the 2-week baseline, go through the checklist with coordinators in the 3 pilot accounts, time the step, and ask where the 52% who don't reach it in the app log compliance. |
+| Does the value proposition actually remove the obstacle? | If enough items carry over from one check to the next, yes: unchanged items take one tap instead of being re-entered. If few carry over, it can't reach −50%, so we re-scope before building, with the driver's stop close-out as the fallback. **Risks:** one-tap "no change" invites rubber-stamping, so the share of checks with at least one issue flagged must not fall below the baseline (guardrail, target); Core Dispatch CSAT stays ≥4.0 (guardrail, target). **Out of scope:** shift handoff (B3), the daily report (B2), route assignment, and the driver's stop close-out (runner-up, data: BUG-2055, UXR-01). |
 
 ## 7. Finalized hypothesis
 
-> Based on data showing that "mark delivered" takes 3 taps on 3 screens and is the top frontline complaint (data: BUG-2055), that drivers text the dispatcher instead (data: UXR-01), and that all 7 drivers in the focus group put core-action speed first (data: UXR-12), and on the assumption that this costs 4 s per stop, or 700 h of driver time a month across 1,000 drivers (assumptions: A3–A6), I believe that a one-tap close-out from the stop screen, with the proof-of-delivery photo kept in the flow, will let drivers close out every stop in the app instead of texting the dispatcher. This will be measured by close-out time per stop (target set after the 2-week baseline). I will protect Core Dispatch CSAT (≥4.0, target) and the proof-of-delivery capture rate (no drop, target), and will make a go/no-go decision after a 4-week pilot on 3 accounts (project constraint), following a 2-week baseline.
+> Based on data showing coordinators spend 14.6 min on compliance checks against a 3-min benchmark, with only 48% reaching the step in the app (data: Snapshot 2) and a CSAT of 2.2 (data: Snapshot 3), I believe that a compliance checklist that opens with each item's last answer, so coordinators confirm "no change" in one tap and edit only the exceptions, will give dispatch coordinators time back on the step they use daily and rate lowest. This will be measured by a 50% reduction in average compliance-check time per coordinator (14.6 → ≤7.3 min, target), with in-app reach rising from 48% to ≥65% (target). I will protect Core Dispatch CSAT (≥4.0 for drivers and coordinators, target) and the share of checks with at least one issue flagged (no fall below the baseline, target), and will make a go/no-go decision after a 4-week pilot on 3 accounts (project constraint), following a 2-week baseline.
 
 ## Link to full artifact
 
