@@ -252,7 +252,7 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Copy the PRD highlights into `roadmap-prd-prototype.md` (the generator reads only that file for Module 4).
 - **Done when:** there are 5–8 functional requirements, each maps to a Must, and every eval maps to the primary metric or a guardrail.
 
-### Step 9 · Prototype → `04-roadmap/compliance-prototype.html` · Built; PRD fixed; Submit and screen 3 checked in code only; not published
+### Step 9 · Prototype → `04-roadmap/compliance-prototype.html` · Done; live on GitHub Pages (https://axvio.github.io/pm-final-project/04-roadmap/compliance-prototype.html)
 - Build it from the PRD with the course's builder hook (single HTML file, Lovable or Bolt). The core flow: open today's check → items pre-filled → confirm "no change" in one tap → edit the exceptions → submit.
 - Test the main path and the edge cases, and time the core path against the evals.
 - Log the PRD gaps the prototype exposed, and fix the PRD.
