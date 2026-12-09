@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Future-State Journey v0.3 · One-Tap Stop Close-Out · RouteLogic Velocity</title>
+<title>Future-State Journey v0.3 · One-Click Compliance Checklist · RouteLogic Velocity</title>
 <style>
   :root {
     --ink: #1d2433;
@@ -105,21 +105,21 @@
 
   <header>
     <div>
-      <h1>Future-State Journey v0.3 · One-Tap Stop Close-Out</h1>
-      <p class="subtitle">One stop, start to finish: the driver closes out at the doorstep in one tap, the photo stays in the flow, and the stop reaches dispatch as a status, not a text.</p>
+      <h1>Future-State Journey v0.3 · One-Click Compliance Checklist</h1>
+      <p class="subtitle">One compliance check, start to finish: items open with their last answers, the coordinator confirms what hasn't changed in one tap, edits the exceptions and gets back to dispatch.</p>
     </div>
     <div class="meta">
       <div class="box">
         <div class="label">Personas</div>
-        <div class="value"><span class="chip driver">Driver · primary</span><span class="chip dispatcher">Coordinator</span></div>
+        <div class="value"><span class="chip dispatcher">Coordinator · primary</span><span class="chip manager">Manager</span></div>
       </div>
       <div class="box">
         <div class="label">Shared goal</div>
-        <div class="value">Every stop recorded once, with proof</div>
+        <div class="value">Compliance logged once, fast, in the app</div>
       </div>
       <div class="box">
         <div class="label">Primary metric</div>
-        <div class="value">Close-out time per stop</div>
+        <div class="value">Compliance-check time per coordinator</div>
       </div>
     </div>
   </header>
@@ -129,26 +129,26 @@
     <article class="stage">
       <div class="node">1</div>
       <div class="stage-head">
-        <div class="stage-phase">At the Doorstep</div>
-        <div class="stage-name">Hand Over</div>
+        <div class="stage-phase">After Route Assignment</div>
+        <div class="stage-name">Open Today's Check</div>
       </div>
       <div>
         <div class="section-title">User Action</div>
         <ul>
-          <li><span class="chip driver">Driver</span>Hands over the package, phone in the other hand <span class="arrow">&rarr;</span> <span class="benefit">"Delivered" is on the stop screen</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>Opens the compliance check <span class="arrow">&rarr;</span> <span class="benefit">every item shows its last answer</span></li>
         </ul>
       </div>
       <div class="state">
         <div class="section-title">Internal State</div>
         <ul>
-          <li><span class="chip driver">Driver</span>"I don't need to dig for it" <span class="arrow">&rarr;</span> <span class="benefit">no menus at the door</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>"I'm not starting from a blank form" <span class="arrow">&rarr;</span> <span class="benefit">no re-entry</span></li>
         </ul>
       </div>
       <div class="pain">
         <div class="section-title">Pain Point Addressed</div>
         <ul>
-          <li>Rain, doorstep, one hand full <span class="arrow">&rarr;</span> <span class="benefit">the action is where the hand already is</span> <span class="ev">UXR-01</span></li>
-          <li>Core actions 2&ndash;3 levels deep <span class="arrow">&rarr;</span> <span class="benefit">close-out on the stop screen</span> <span class="ev">BUG-2079</span></li>
+          <li>14.6 min against a 3-min benchmark <span class="arrow">&rarr;</span> <span class="benefit">start from the last answers</span> <span class="ev">Snapshot 2</span></li>
+          <li>Checklist content unknown <span class="arrow">&rarr;</span> <span class="benefit">items confirmed in the baseline</span> <span class="ev">evidence.md</span></li>
         </ul>
       </div>
     </article>
@@ -156,27 +156,26 @@
     <article class="stage">
       <div class="node">2</div>
       <div class="stage-head">
-        <div class="stage-phase">Close-Out</div>
-        <div class="stage-name">One Tap, Photo Kept</div>
+        <div class="stage-phase">Confirm</div>
+        <div class="stage-name">One Tap for "No Change"</div>
       </div>
       <div>
         <div class="section-title">User Action</div>
         <ul>
-          <li><span class="chip driver">Driver</span>Taps "Delivered" once <span class="arrow">&rarr;</span> <span class="benefit">replaces 3 taps on 3 screens</span></li>
-          <li><span class="chip driver">Driver</span>Takes the proof-of-delivery photo in the same flow <span class="arrow">&rarr;</span> <span class="benefit">proof isn't skipped</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>Confirms unchanged items in one tap <span class="arrow">&rarr;</span> <span class="benefit">only the exceptions are left</span></li>
         </ul>
       </div>
       <div class="state">
         <div class="section-title">Internal State</div>
         <ul>
-          <li><span class="chip driver">Driver</span>"Faster than texting dispatch" <span class="arrow">&rarr;</span> <span class="benefit">no reason to leave the app</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>"Only what changed needs me" <span class="arrow">&rarr;</span> <span class="benefit">attention on exceptions</span></li>
         </ul>
       </div>
       <div class="pain">
         <div class="section-title">Pain Point Addressed</div>
         <ul>
-          <li>3 taps on 3 screens, top frontline complaint <span class="arrow">&rarr;</span> <span class="benefit">one tap</span> <span class="ev">BUG-2055</span></li>
-          <li>Est. 4 s extra per stop <span class="arrow">&rarr;</span> <span class="benefit">700 h a month at 1,000 drivers</span> <span class="ev">Assumption A6</span></li>
+          <li>Nearly 5&times; the benchmark <span class="arrow">&rarr;</span> <span class="benefit">&le;7.3 min per check</span> <span class="ev">Snapshot 2 &middot; Target</span></li>
+          <li>Daily core work for 77% of coordinators <span class="arrow">&rarr;</span> <span class="benefit">time back every day</span> <span class="ev">Snapshot 1</span></li>
         </ul>
       </div>
     </article>
@@ -184,27 +183,26 @@
     <article class="stage">
       <div class="node">3</div>
       <div class="stage-head">
-        <div class="stage-phase">Status Sent</div>
-        <div class="stage-name">A Status, Not a Text</div>
+        <div class="stage-phase">Exceptions</div>
+        <div class="stage-name">Edit and Flag What Changed</div>
       </div>
       <div>
         <div class="section-title">User Action</div>
         <ul>
-          <li><span class="chip driver">Driver</span>Sees the stop closed and moves on <span class="arrow">&rarr;</span> <span class="benefit">no follow-up message</span></li>
-          <li><span class="chip dispatcher">Coordinator</span>Gets "delivered" from the app, not a text <span class="arrow">&rarr;</span> <span class="benefit">one channel to watch</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>Edits changed items and flags issues <span class="arrow">&rarr;</span> <span class="benefit">issues still recorded</span></li>
         </ul>
       </div>
       <div class="state">
         <div class="section-title">Internal State</div>
         <ul>
-          <li><span class="chip dispatcher">Coordinator</span>Fewer texts to reconcile <span class="arrow">&rarr;</span> <span class="benefit">board starts to match reality</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>"Fast doesn't mean skipped" <span class="arrow">&rarr;</span> <span class="benefit">quality kept</span></li>
         </ul>
       </div>
       <div class="pain">
         <div class="section-title">Pain Point Addressed</div>
         <ul>
-          <li>Drivers text the dispatcher instead <span class="arrow">&rarr;</span> <span class="benefit">close-out stays in the app</span> <span class="ev">UXR-01</span></li>
-          <li>Board shows "in progress" for delivered stops <span class="arrow">&rarr;</span> <span class="benefit">partly: sync lag isn't fixed here</span> <span class="ev">UXR-09 · BUG-2072</span></li>
+          <li>One tap invites rubber-stamping <span class="arrow">&rarr;</span> <span class="benefit">flagged-issue share &ge; baseline</span> <span class="ev">Guardrail &middot; Target</span></li>
+          <li>Managers value compliance, 3.9 <span class="arrow">&rarr;</span> <span class="benefit">depth kept, effort cut</span> <span class="ev">Snapshot 3</span></li>
         </ul>
       </div>
     </article>
@@ -212,27 +210,27 @@
     <article class="stage">
       <div class="node">4</div>
       <div class="stage-head">
-        <div class="stage-phase">Rest of the Route</div>
-        <div class="stage-name">Repeat ~30 Times</div>
+        <div class="stage-phase">Back to Dispatch</div>
+        <div class="stage-name">Submit and Move On</div>
       </div>
       <div>
         <div class="section-title">User Action</div>
         <ul>
-          <li><span class="chip driver">Driver</span>Same one tap at every stop <span class="arrow">&rarr;</span> <span class="benefit">seconds saved add up over the day</span></li>
-          <li><span class="chip manager">Manager</span>Sees stops closed in the app <span class="arrow">&rarr;</span> <span class="benefit">adoption visible in the data</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>Submits and moves to the shift handoff <span class="arrow">&rarr;</span> <span class="benefit">time back for dispatch</span></li>
+          <li><span class="chip manager">Manager</span>Sees complete compliance records in the app <span class="arrow">&rarr;</span> <span class="benefit">the depth they bought, on full data</span></li>
         </ul>
       </div>
       <div class="state">
         <div class="section-title">Internal State</div>
         <ul>
-          <li><span class="chip driver">Driver</span>"The app is quicker, not slower" <span class="arrow">&rarr;</span> <span class="benefit">core-action speed first</span></li>
+          <li><span class="chip dispatcher">Coordinator</span>"The app is quicker, not slower" <span class="arrow">&rarr;</span> <span class="benefit">a step worth finishing in the app</span></li>
         </ul>
       </div>
       <div class="pain">
         <div class="section-title">Pain Point Addressed</div>
         <ul>
-          <li>~30 stops per route <span class="arrow">&rarr;</span> <span class="benefit">each second saved is 30 s per driver a day</span> <span class="ev">Assumption A3</span></li>
-          <li>7 of 7 drivers: speed of core actions first <span class="arrow">&rarr;</span> <span class="benefit">fix the core, add nothing new</span> <span class="ev">UXR-12</span></li>
+          <li>Only 48% reach the step in the app <span class="arrow">&rarr;</span> <span class="benefit">&ge;65% reach</span> <span class="ev">Snapshot 2 &middot; Target</span></li>
+          <li>Coordinators rate compliance 2.2 <span class="arrow">&rarr;</span> <span class="benefit">the weakest daily step, fixed first</span> <span class="ev">Snapshot 3</span></li>
         </ul>
       </div>
     </article>
@@ -240,32 +238,31 @@
   </section>
 
   <section class="advantages">
-    <h2>3 Competitive Advantages Over the Manual Workaround (texting the dispatcher)</h2>
+    <h2>3 Competitive Advantages Over the Status Quo (the current 14.6-min form)</h2>
     <div class="adv-grid">
       <div class="adv">
-        <strong>1 &middot; Quicker than a text</strong>
-        One tap on the stop screen, against typing a message at the doorstep. Not yet timed: the 2-week baseline measures it.
+        <strong>1 &middot; Half the time</strong>
+        &le;7.3 min per check (target) against 14.6 min today (Snapshot 2). Timed in the 2-week baseline and the pilot.
       </div>
       <div class="adv">
-        <strong>2 &middot; Recorded once, with proof</strong>
-        The close-out and the proof-of-delivery photo live in the same record, not split between the app and a chat thread.
+        <strong>2 &middot; Attention on the exceptions</strong>
+        Unchanged items take one tap, so the coordinator's time goes on what changed, and the share of checks with an issue flagged must hold.
       </div>
       <div class="adv">
-        <strong>3 &middot; One channel for dispatch</strong>
-        The coordinator reads a status, not a text to reconcile against the board.
+        <strong>3 &middot; Complete records, in the app</strong>
+        In-app reach &ge;65% (target) against 48% today (Snapshot 2), so managers keep the compliance depth they rate 3.9 (Snapshot 3).
       </div>
     </div>
   </section>
 
-  <div class="assume"><b>Labels:</b> UXR, BUG = course input data (<code>00-scenario/evidence.md</code>). 4 s per stop (A6), 30 stops per route (A3) and 1,000 drivers (A5) are working assumptions; test A6 by timing 5 drivers on the current flow against a one-tap prototype. That fewer texts make the board trustworthy is an assumption too. <b>Out of scope:</b> dashboard sync lag (BUG-2072) and silent photo-upload failures (BUG-2061) stay open, so the coordinator benefit is partial.</div>
+  <div class="assume"><b>Labels:</b> Snapshots 1&ndash;3 and B1 = course input data (<code>00-scenario/evidence.md</code>); &le;7.3 min, &ge;65% reach and both guardrails are targets. <b>Gaps:</b> no interview or bug report mentions compliance, and the data never says what the checklist contains, so this map shows the flow, not the items. 52% of coordinators don't reach the step in the app; whether they log compliance elsewhere or skip it is the first baseline-interview question. If few items carry over from one check to the next, B1 can't halve the time, and we re-scope before building.</div>
 
   <footer>
     <div class="legend">
-      <span class="chip driver">Driver</span> close-out at the doorstep
-      &nbsp;&middot;&nbsp; <span class="chip dispatcher">Coordinator</span> live status
-      &nbsp;&middot;&nbsp; <span class="chip manager">Manager</span> adoption
+      <span class="chip dispatcher">Coordinator</span> logs compliance
+      &nbsp;&middot;&nbsp; <span class="chip manager">Manager</span> relies on the records
     </div>
-    <div>Primary metric: close-out time per stop (target set after the 2-week baseline). Guardrails: Core Dispatch CSAT &ge;4.0 &middot; proof-of-delivery capture rate doesn't drop (targets).</div>
+    <div>Primary metric: compliance-check time per coordinator, 14.6 &rarr; &le;7.3 min. Guardrails: Core Dispatch CSAT &ge;4.0 &middot; flagged-issue share &ge; baseline (targets).</div>
   </footer>
 
 </div>
