@@ -10,9 +10,9 @@ _A concise overview of your launch plan: channels, launch size, and overall stra
 
 > **v0.3. Previous version: [gtm-and-dashboard-v0.2.md](./gtm-and-dashboard-v0.2.md)** (mobile pre-departure check). **Labelling rule:** **(data: source)** = course input data, **(assumption: A#)** = working assumptions in `00-scenario/evidence.md` section 6, **(target)** = goals we set. Unlabelled statements are PM judgement.
 
-**Feature:** B1 One-Click Compliance Checklist. Each item opens with its last answer; the coordinator confirms "no change" in one tap, decides on any issue still open, and flags what's new. See [prd.md](../04-roadmap/prd.md) and the [prototype](../04-roadmap/compliance-prototype.html).
+**Feature:** B1 One-Click Compliance Checklist. Each item opens with its last answer; the coordinator confirms "no change" in one tap, decides on any issue still open, and flags what's new. Live prototype: https://axvio.github.io/pm-final-project/04-roadmap/compliance-prototype.html
 
-**What the experiment told us:** Module 5 was skipped, so there's no experiment brief. The launch evidence is the 4-week pilot, read against the rules in [hypothesis-and-metrics.md](../03-analytics/hypothesis-and-metrics.md): **Scale** (time down ≥50%, reach ≥65%, both guardrails hold) opens GA; **Iterate** (−30% to −50%) extends the pilot; **Pivot** or **Kill** stops it.
+**What the experiment told us:** Module 5 was skipped, so there's no experiment brief. The launch evidence is the 4-week pilot, read against the rules in the Module 3 hypothesis: **Scale** (time down ≥50%, reach ≥65%, both guardrails hold) opens GA; **Iterate** (−30% to −50%) extends the pilot; **Pivot** or **Kill** stops it.
 
 **Goal: engagement.** B1 lives inside the product, for people who already open the checklist every day (77% of coordinators, data: Snapshot 1). The job is to get them to finish compliance in the app, in half the time: 14.6 → ≤7.3 min, and in-app reach 48% → ≥65% (data: Snapshot 2; targets). Awareness would be the wrong goal for a feature inside the existing product. Keeping at-risk accounts (data: UXR-10) is the longer-term payoff, not this launch's goal.
 

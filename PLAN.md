@@ -259,10 +259,9 @@ Base: 1,000 drivers (assumption: A5), 50 coordinators (assumption: A1), 30 stops
 - Publish it with GitHub Pages or Netlify Drop (GitHub shows `.html` files as source code). Link it in `roadmap-prd-prototype.md` (generator) and `prd-and-prototype.md`.
 - **Done when:** the evals pass and the PRD matches what was built.
 
-### Step 10 · Module 5, experimentation plan → `05-experimentation/experimentation-plan.md` · Skipped
-- Out of scope for v0.3. Leave the file as the blank template.
-- The pilot's scale, pivot and kill rules stay in Step 6 (Module 3).
-- The Final Presentation Generator still reads this file for its Validation slide (data: Module 6 generator page), so that card will show as "still the template".
+### Step 10 · Module 5, experimentation plan → `05-experimentation/experimentation-plan.md` · Lab skipped; file summarises the pilot
+- The Module 5 lab (A/B experiment brief) is out of scope for v0.3: 3 pilot accounts are too few for an A/B test.
+- The file says so and summarises the Step 6 pilot (design, metrics, guardrails, scale / iterate / pivot / kill rules), so the generator's Validation slide isn't blank.
 
 ### Step 11 · Module 6, GTM and success dashboard → `06-launch/gtm-and-dashboard.md` · Done (draft, to review)
 - Launch B1, the feature from the PRD. Follow the lab's 7 parts (data: Module 6 guide):

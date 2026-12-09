@@ -7,7 +7,7 @@
 ## Responses
 - **Role, who are you solving for? (the specific user segment or profile):** The dispatch coordinator who logs compliance checks every day. 77% of coordinators use the Compliance Checklist daily (data: Snapshot 1). Their NPS fell from +18 to −12 in two years (data: Snapshot 3).
 - **Goal, what is this user ultimately trying to achieve?:** Get through the daily dispatch workflow inside RouteLogic, with compliance logged once and correctly, and get back to running the fleet.
-- **Friction, the main barrier (moment of misery) stopping them from succeeding:** Logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview or bug report describes it, so there's no quote (data: `evidence.md`).
+- **Friction, the main barrier (moment of misery) stopping them from succeeding:** Logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview or bug report describes it, so there's no quote (data: evidence.md).
 - **External tools, the outside platforms or tools the user is forced to use:** Not in the data. 52% of coordinators don't reach the compliance step in the app (data: Snapshot 2), and the data doesn't say whether they log it elsewhere or skip it. That's the first question for the baseline interviews. Until then, the status quo to beat is the current in-app form, at 14.6 min (data: Snapshot 2). The external competitor is the leaner rival an enterprise account is evaluating (data: UXR-04).
 - **The process, the 3 to 5 manual steps the user takes to get the job done:** (today, in the app; time against the course benchmark, and the share of coordinators who reach the step, data: Snapshot 2)
   1. Opens RouteLogic and loads today's fleet view: 1.5 min vs 1.0, 94% reach.
@@ -16,8 +16,8 @@
   4. Completes the shift handoff: 11.3 min vs 4.5, 31% reach.
   5. Files the daily report: 9.7 min vs 3.0, 18% reach.
 - **Core frustration, the exact moment the process feels most "broken":** Step 3. It's the largest time gap in the coordinator's day, +11.6 min or nearly 5× the benchmark, and it ties for the largest drop in reach, 71% → 48% (data: Snapshot 2). It's also the lowest-rated cluster that coordinators use daily, 2.2 out of 5 (data: Snapshots 1, 3). The course calls it "the primary driver" of the 31 min a day lost to workarounds (data: Snapshot 2 caption; the data doesn't break the 31 min down by step).
-- **The evidence, a specific quote or behavior from the research that proves this:** There's no quote: no interview or bug report mentions compliance (data: `evidence.md`). The evidence is behaviour: 14.6 min against a 3.0-min benchmark and 48% reach (data: Snapshot 2), daily use by 77% of coordinators and 64% of drivers (data: Snapshot 1), and a CSAT of 2.2 for coordinators and 2.8 for drivers (data: Snapshot 3). The course ranks what users do above what they say (data: Class 1 notes).
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** [future-state-journey.html](./future-state-journey.html)
+- **The evidence, a specific quote or behavior from the research that proves this:** There's no quote: no interview or bug report mentions compliance (data: evidence.md). The evidence is behaviour: 14.6 min against a 3.0-min benchmark and 48% reach (data: Snapshot 2), daily use by 77% of coordinators and 64% of drivers (data: Snapshot 1), and a CSAT of 2.2 for coordinators and 2.8 for drivers (data: Snapshot 3). The course ranks what users do above what they say (data: Class 1 notes).
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://axvio.github.io/pm-final-project/02-discovery/future-state-journey.html
 
 ## Future-state journey (summary of the map)
 

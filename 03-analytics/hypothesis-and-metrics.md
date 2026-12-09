@@ -7,7 +7,7 @@
 ## Pre-work · Hypothesis check
 - **Role , who you are solving for (from M2):** The dispatch coordinator who logs compliance checks every day. 77% of coordinators use the Compliance Checklist daily (data: Snapshot 1).
 - **Goal , what this user is ultimately trying to achieve:** Get through the daily dispatch workflow inside RouteLogic, with compliance logged once and correctly, and get back to running the fleet.
-- **Friction / moment of misery , the specific pain blocking their goal:** Logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview or bug report describes it, so there's no quote (data: `evidence.md`).
+- **Friction / moment of misery , the specific pain blocking their goal:** Logging compliance takes 14.6 min against a 3-min benchmark, only 48% of coordinators get that far in the app, and they rate it 2.2 out of 5 (data: Snapshots 2–3). No interview or bug report describes it, so there's no quote (data: evidence.md).
 - **Current workaround , the external tool or manual process they rely on (M2):** Not in the data. The status quo to beat is the current in-app form, at 14.6 min (data: Snapshot 2). 52% of coordinators don't reach the step in the app (data: Snapshot 2); whether they log compliance elsewhere or skip it is the first question for the baseline interviews.
 - **Problem Hook , your one-sentence framing of the business crisis (M1):** We must stop enterprise accounts churning over complexity by cutting the coordinator's 14.6-minute compliance step in half, so coordinators get time back on the step they use daily and rate lowest, without losing the compliance depth managers value.
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For dispatch coordinators at regional delivery fleets, we will open each compliance check with every item's last answer already filled in, so they confirm "no change" in one tap and edit only the exceptions, because a step they repeat every day takes nearly 5× the benchmark, and complexity is now the reason accounts churn.
@@ -23,7 +23,7 @@
 - **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:**
   - **Yes, on time and reach.** Compliance is the largest time gap in the coordinator's day: 14.6 min against 3.0, +11.6 min or nearly 5× (data: Snapshot 2). Reach falls from 71% to 48% at the step, tied for the largest drop in the funnel (data: Snapshot 2).
   - **The course calls it "the primary driver"** of the 31 min a day lost to workarounds (data: Snapshot 2 caption). The data doesn't break the 31 min down by step, so we quote it as the course's reading.
-  - **Caveat:** the course's signal "69% of Coordinators abandon the workflow after Route Assignment" doesn't match its own funnel: 69% is 100% − 31% (the handoff reach). The drop from route assignment to compliance is 23 points (data: `evidence.md`).
+  - **Caveat:** the course's signal "69% of Coordinators abandon the workflow after Route Assignment" doesn't match its own funnel: 69% is 100% − 31% (the handoff reach). The drop from route assignment to compliance is 23 points (data: evidence.md).
   - **Not in the data:** why the step takes 14.6 min, and what the 52% who don't reach it in the app do instead.
 - **Look at the CSAT heatmap. Which specific cell most directly maps to your persona's friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:**
   - **Coordinators × Compliance: 2.2, Weak** (data: Snapshot 3). Drivers rate it 2.8, also Weak. It passes the course's pivot check: the persona isn't satisfied (green) on this cluster (data: Module 3 guide).
@@ -32,7 +32,7 @@
   - **Urgency:** coordinator NPS fell from +18 to −12, workaround time rose 3.4× to 31 min a day, and 4 of 5 churning accounts cite complexity (data: Snapshot 3, small sample). A renewal is at risk (data: UXR-10).
 
 ## Step 3 · Craft your hypothesis
-- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** There's no quote: no interview or bug report mentions compliance (data: `evidence.md`). The qualitative evidence supports the crisis, not the step:
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** There's no quote: no interview or bug report mentions compliance (data: evidence.md). The qualitative evidence supports the crisis, not the step:
   - "My frontline people use maybe 5% of it and can't find that 5%. We're evaluating a leaner competitor that just does routing well." (data: UXR-04)
   - "Every update adds a button. Nothing gets removed." (data: UXR-11)
   - "The daily driver experience is dragging down adoption and now renewal is at risk." (data: UXR-10)
